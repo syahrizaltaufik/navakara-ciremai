@@ -117,7 +117,7 @@ aside{flex:none;height:calc(38dvh + 55px);max-height:none;min-height:0}
 @media(max-height:520px) and (orientation:landscape){header{padding:3px 8px}.main{flex-direction:row}.main>section{flex:1 1 58%}aside{width:42%;height:auto;flex:none}}
 
 #speed button{display:flex;align-items:center;justify-content:center;min-width:34px;padding:5px 8px}#speed svg{width:16px;height:16px;fill:currentColor}
-body.rt #speed button[data-s="2"],body.rt #speed button[data-s="4"],body.rt #speed button[data-s="8"]{display:none}
+body.wnyata #speed button[data-s="2"],body.wnyata #speed button[data-s="4"],body.wnyata #speed button[data-s="8"]{display:none}
 #speed.wait button[data-s="1"]{animation:pulse 1.1s ease-in-out infinite;border-color:var(--cy)}@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(196,227,38,.35)}}
 .hbtns{display:flex;gap:4px}.hbtns button{width:30px;height:30px;border-radius:7px;border:1px solid var(--line);background:var(--p2);display:flex;align-items:center;justify-content:center}.hbtns svg{width:16px;height:16px;fill:var(--tx)}
 .ph{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}.ph b{font-family:Silkscreen,"Barlow Condensed",sans-serif;font-size:.8rem;color:var(--tx)}.ibtn{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--cy);background:transparent;color:var(--cy);font-weight:700;font-style:italic;font-family:Georgia,serif;font-size:.8rem;line-height:1;padding:0}.ibtn:hover{background:var(--cy);color:#102226}
@@ -233,7 +233,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1797855681";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1797865879";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -330,7 +330,9 @@ var STORY_CITIES=[
 ];
 var CITY_META={Medan:[1945,2.5],Palembang:[1945,1.8],Padang:[1945,1.1],Pekanbaru:[1955,1.1],'Bandar Lampung':[1955,1.2],Jakarta:[1945,10.6],Bandung:[1945,2.5],Semarang:[1945,1.7],Yogyakarta:[1945,.7],Surabaya:[1945,3],Pontianak:[1945,.7],Samarinda:[1955,.9],Balikpapan:[1950,.7],Banjarmasin:[1945,.7],Makassar:[1945,1.5],Manado:[1945,.5],Palu:[1965,.4],Kendari:[1965,.4],Denpasar:[1945,.7],Mataram:[1965,.5],Kupang:[1945,.45],Maumere:[1975,.1],Ambon:[1945,.4],Sofifi:[2005,.05],Masohi:[1985,.05],Jayapura:[1950,.4],Sorong:[1960,.3],Manokwari:[1965,.2],Timika:[1975,.15],Merauke:[1960,.1]};
 var GRID_Y0={sum:1945,jaw:1945,kal:1955,sul:1955,nus:1965,mal:1975,pap:1985};
-STORY_CITIES.forEach(function(c){var m=CITY_META[c.n]||[1945,.3];c.y0=m[0];c.pop=m[1]});
+var CITY_K={Jakarta:'metro',Surabaya:'industri',Bandung:'industri',Semarang:'pelabuhan',Medan:'pelabuhan',Palembang:'migas',Pekanbaru:'migas',Padang:'pelabuhan','Bandar Lampung':'pelabuhan',Yogyakarta:'kampus',Pontianak:'agraris',Samarinda:'tambang',Balikpapan:'migas',Banjarmasin:'pelabuhan',Makassar:'pelabuhan',Manado:'wisata',Palu:'agraris',Kendari:'tambang',Denpasar:'wisata',Mataram:'wisata',Kupang:'agraris',Maumere:'agraris',Ambon:'pelabuhan',Sofifi:'tambang',Masohi:'agraris',Jayapura:'kampus',Sorong:'migas',Manokwari:'kampus',Timika:'tambang',Merauke:'agraris'};
+var CITY_IND={Jakarta:1.2,Surabaya:1.4,Bandung:1.2,Semarang:1.2,Medan:1.2,Palembang:1.5,Pekanbaru:1.6,Balikpapan:2.2,Samarinda:2,Banjarmasin:1.2,Makassar:1.1,Kendari:1.8,Sofifi:2,Sorong:1.6,Timika:4,Padang:1,'Bandar Lampung':1.1,Palu:1,Yogyakarta:.8,Denpasar:.9,Manado:.9,Pontianak:.9,Kupang:.8,Mataram:.8,Maumere:.7,Ambon:.8,Masohi:.8,Jayapura:.9,Manokwari:.8,Merauke:.7};
+STORY_CITIES.forEach(function(c){var m=CITY_META[c.n]||[1945,.3];c.y0=m[0];c.pop=m[1];c.ind=CITY_IND[c.n]||1;c.k=CITY_K[c.n]||'agraris';c.cap=true});
 Object.keys(STORY_GRIDS).forEach(function(g){STORY_GRIDS[g].y0=GRID_Y0[g]||1945});
 var STORY_CHIP={sum:[100.6,0.3],jaw:[110.2,-7.3],kal:[113.4,-0.6],sul:[121.6,-2.4],nus:[119.8,-9.6],mal:[128.6,-2.0],pap:[137.4,-4.8]};
 
@@ -521,6 +523,29 @@ var TUNLOCK={hydro:1945,dsl:1945,coal:1945,gas:1965,geo:1975,sun:1990,wind:1990,
 
 /* ---------- Peta: cerita dan acak ---------- */
 var SYL1=['Ba','Ka','Ma','Su','Pa','Lo','Ta','Si','Ra','Na','Wa','Ke','Mo','Ju','La','Ti','Be','Se','Pu','Ha'],SYL2=['ra','li','na','ku','ma','ta','sa','wi','ni','ru','lo','ti','ba','ya'],SYL3=['ng','ra','ba','ni','lo','ta','pur','jaya','an','dang','ri','man','sari','kan','nia'];
+/* ---------- Database kota (peta acak) dan klasifikasinya ---------- */
+var KLAS={
+ metro:{n:'Metropolitan',d:'Pusat pemerintahan dan bisnis. Penduduk terbanyak, listrik per penduduk sedikit di atas rata-rata.',pm:1.6,ind:1.2,gx:.9},
+ pelabuhan:{n:'Pelabuhan dan dagang',d:'Kota pesisir dengan pelabuhan dan gudang. Tumbuh stabil.',pm:1,ind:1.1,gx:1},
+ industri:{n:'Industri',d:'Kawasan pabrik. Memakai banyak listrik dan tumbuh cepat.',pm:.9,ind:1.6,gx:1.15},
+ tambang:{n:'Tambang dan industri berat',d:'Dekat tambang batu bara atau bijih. Penduduk sedikit tapi beban listrik sangat besar. Muncul saat tambang dibuka.',pm:.35,ind:3.5,gx:1.2},
+ migas:{n:'Kilang dan migas',d:'Dekat ladang gas atau minyak. Beban besar dari kilang dan pengolahan.',pm:.7,ind:2.2,gx:1},
+ wisata:{n:'Wisata dan jasa',d:'Dekat gunung atau pantai indah. Beban kecil per penduduk, tumbuh cepat setelah 1990.',pm:.6,ind:.85,gx:1.2},
+ kampus:{n:'Pendidikan dan pemerintahan',d:'Kota pelajar dan kantor pemerintah daerah. Beban rendah dan stabil.',pm:.7,ind:.8,gx:1},
+ agraris:{n:'Agraris dan hasil bumi',d:'Pusat pertanian dan perkebunan. Beban rendah, tumbuh lambat.',pm:.5,ind:.75,gx:.9}};
+var NAT_DB={
+ volc:['Vesuvia','Etnara','Fujiyu','Kilimanjura','Popokatepu','Reniera','Santa Helena','Elbrusa','Olimpos','Mauna Lowa','Cotopaksa','Akonkagua','Denalu','Heklara','Strombola','Erebusu','Araratu','Kazbeka','Teidu','Pinatuba','Kenyara','Matterhorna','Montblanka','Hualalaya'],
+ river:['Amazona','Nilu','Gangesa','Danubia','Rhena','Voliga','Mississipa','Yangtsa','Mekongo','Tamesa','Senna','Rhona','Elbara','Tigra','Eufrata','Indusa','Zambesa','Kongoa','Yukona','Oderu','Vistulo','Misura','Orinoka','Dniepra'],
+ lake:['Baikala','Viktoria Kecil','Tanganika','Superiora','Michigana','Titikaku','Jenevra','Komo','Gardu','Ladoka','Onegu','Konstansa','Lugana','Balatona','Ohrida','Tahoa','Eriya','Malawu','Cadu','Nikaragua Kecil']};
+var CITY_DB={
+ metro:['Tokyoma','Landon Raya','Pari Kota','Nyu Yorka','Beijingga','Moskowa','Mumbayu','Seoulan','Sao Paolu','Kairoh','Istanbula','Mexikota','Bangkoka','Sidneya','Torontoh','Buenos Airu','Zurikha','Madridu','Vienna Raya','Kopenhagu','Brusela','Praga Kota','Budapesta','Varsova','Atena Raya','Dublina','Helsinku','Lisbonu','Osloh','Stokholma','Edinburga','Barselona'],
+ pelabuhan:['Roterdama','Hamburga','Singapuro','Busanto','Antwerpa','Marseilla','Shanghaya','Genoa Labuan','Piraeusa','Durbana','Yokohamu','Hongkongga','Felixtowa','Gdansku','Vancuper','Lisboa Teluk','Valparaiso Bandar','Cartagena Labuan','Kobeh','Alexandria Teluk','Tanjung Haifa','Bandar Tallin','Labuan Riga','Bandar Gotenburga','Rijeka Teluk','Teluk Odessa','Bandar Napoli','Cadiza','Tanjung Brest','Bandar Bremena','Teluk Dakar','Kuala Mombasa'],
+ industri:['Detroyo','Manchestro','Essenia','Shenzena','Turino Karya','Stuttgarta','Osakaya','Pittsburga','Wolfsburga','Ulsano','Lyonia','Bochuma','Sheffilda','Glasgova','Birmingga','Dusseldorfa','Leeda','Bremenu','Kitakyushu Karya','Chongqinga','Nagoyo','Detmolda','Cleveland Baja','Milwauka','Torinu Mesin','Brnoh','Plzenu','Gdyniya Karya','Wroclawa','Magdeburga','Eindhovena','Tampere Karya'],
+ tambang:['Yohanesburg','Kalgurli','Katowisa','Kirunga','Norilska','Pilbara Kelam','Antofagasta Mas','Butte Bijih','Sudburi','Kimberli','Broken Hilla','Ruhrbatu','Zambiya Tembaga','Potosia','Chukikama','Witbanka','Kiruna Bijih','Mount Isa Kelam','Bingham Tambang','Rondonia Mas','Cobreh','Arak Tambang','Chuquiya','Salar Garam','Kolwezi Tembaga','Tsumeba','Sudbury Hitam','Lubumbaji','Mufulira Mas','Witwater','Boliden Bukit','Kaapvaal'],
+ migas:['Houstona','Stavangra','Aberdina','Baku Minyak','Basrah Kilang','Dahrana','Calgari','Tulsana','Maracaiba','Kuwaita Sumur','Abadanu','Pot Harkat','Aramcoa','Bergenia Gas','Doha Gasa','Perta Gas','Prudoa Teluk','Kirkuka','Mosulu Sumur','Tengiza','Surguta','Aktaw Kilang','Port Gentila','Luandu Minyak','Bakken Lapang','Permian Sumur','Tampiko','Cabindu','Rumaila','Ghawara','Zakuma','Gasa Urengoy'],
+ wisata:['Nisse','Venesia Kecil','Ibisa','Santorina','Phuketu','Cancunia','Maldipa','Zermata','Honolulo','Rivieri','Kapri','Aspena','Interlaka','Dubrovnika','Mykonosa','Marakesha','Bora Boraya','Cinque Terra Kecil','Algarvu','Costa Brava Indah','Seychella','Amalfa','Banffu','Lucerna','Chamonixa','Bruges Kecil','Salzburga Indah','Hallstatu','Positana','Ravelo','Lago Mayora','Tyrola'],
+ kampus:['Oxfordu','Kambrij','Harvarda','Heidelbergu','Leidena','Salamanka','Bolonya','Uppsalo','Stanforda','Lovena','Yalee','Coimbrah','Tubingga','Princetona','Kyotoh Ilmu','Padwa','Gottingu','Lundu','Aarhusa','Tartuh','Krakowa','Cambridga','Durhama','Bernu Ilmu','Zurich Ilmu','Edinburg Ilmu','Ghenta','Louvaina','Basela','Salerna','Sienna Ilmu','Uppsala Kecil'],
+ agraris:['Iowana','Normandi','Tuscanya','Punjabu','Bordoh','Kansasa','Tasmaniya','Pampa Subur','Provensa','Champanya','Umbria Tani','Ontario Tani','Andalusa','Mekongga','Nilu Delta','Kentucka','Alentejo Tani','Bordeaux Kebun','Rioja Subur','Mendozu','Marlboru','Piemonta','Bekaa Tani','Nilgira','Darjelinga','Assama Teh','Kerala Tani','Cordoba Kebun','Pampas Ladang','Savoya Tani','Lombardi Padi','Steppa Gandum']};
 function genName(rng,used){var n,t=0;do{n=SYL1[Math.floor(rng()*SYL1.length)]+SYL2[Math.floor(rng()*SYL2.length)]+(rng()<.7?SYL3[Math.floor(rng()*SYL3.length)]:SYL2[Math.floor(rng()*SYL2.length)]);}while(used[n]&&t++<60);used[n]=1;return n}
 function fillArr(d,s){d.length=0;for(var i=0;i<s.length;i++)d.push(s[i])}
 function clearObj(o){for(var k in o)delete o[k]}
@@ -583,6 +608,30 @@ function genMap(seed,opt){
   var gs=gkeys.slice().sort(function(a,b){return grids[b].d-grids[a].d});
   gs.forEach(function(g,ix){if(!(ix<(TH==='bbm'?1:2)||(TH!=='bbm'&&grids[g].d>=40)))return;var cs=cities.filter(function(c){return c.g===g}).sort(function(a,b){return (b.big?1:0)-(a.big?1:0)}),c=cs[0];if(!c)return;fuel.push(['Depo '+c.n,'oil',c.lon,c.lat,Math.max(1945,ix<2?1945:grids[g].y0)])})}
  if(legacy){mkHydro();mkY0()}else{mkHydro();mkY0();newFuel()}
+ /* klasifikasi kota menurut letaknya (rng terpisah supaya bentuk peta untuk seed yang sama tidak berubah) */
+ (function(){var rc=mb((((seed>>>0)^0x9e3779b9)>>>0)||1),ren={};
+  function pickName(k,old){var q=CITY_DB[k].filter(function(x){return !used[x]});if(!q.length)return old==='~'?genName(rc,used):old;var nm=q[Math.floor(rc()*q.length)];used[nm]=1;return nm}
+  function near(list,x,y,xi,yi,max,pred){var b=null,bd=max;list.forEach(function(f){if(pred&&!pred(f))return;var d=dist(x,y,f[xi],f[yi]);if(d<bd){bd=d;b=f}});return b}
+  /* kota tambahan: sedang dan kecil, untuk hierarki SUTET (kota besar) dan SUTT (kota sedang dan kecil) */
+  mains.forEach(function(o){var tgt=o.rx>5?11:o.rx>3?8:o.rx>1.8?5:3,have=cities.filter(function(c){return c.g===o.key}).length,tot=grids[o.key].d;
+   for(var t=0,added=0;added<tgt-have&&t<500;t++){var x=o.x+(rc()*2-1)*o.rx*1.1,y=o.y+(rc()*2-1)*o.ry*1.1;if(!inLand(x,y,o.key,.25))continue;var okp=true;for(var q=0;q<cities.length;q++)if(dist(x,y,cities[q].lon,cities[q].lat)<.5){okp=false;break}if(!okp)continue;
+    var gy=grids[o.key].y0;cities.push({n:'~',g:o.key,lon:+x.toFixed(2),lat:+y.toFixed(2),big:false,pop:Math.max(.03,+(tot/100*(.12+.2*rc())).toFixed(2)),y0:Math.min(2018,gy+10+Math.floor(rc()*50))});added++}});
+  gkeys.forEach(function(g){var cs=cities.filter(function(c){return c.g===g}).sort(function(a,b){return b.pop-a.pop});
+   cs.forEach(function(c,rank){var coast=!inLand(c.lon,c.lat,g,.6),k;
+    var mine=near(fuel,c.lon,c.lat,2,3,1.1,function(f){return f[1]==='coal'&&f[0].indexOf('Depo ')!==0}),gas=near(fuel,c.lon,c.lat,2,3,1.1,function(f){return(f[1]==='gas'||f[1]==='oil')&&f[0].indexOf('Depo ')!==0}),vol=near(volc,c.lon,c.lat,1,2,.9);
+    if(rank===0)k=grids[g].d>=45?'metro':coast?'pelabuhan':'kampus';
+    else if(rank===1&&coast)k='pelabuhan';
+    else if(mine)k='tambang';else if(gas)k='migas';else if(vol)k='wisata';else if(coast)k='pelabuhan';
+    else{var r=rc();k=r<.3?'industri':r<.5?'kampus':'agraris'}
+    var K=KLAS[k],old=c.n;c.k=k;c.n=pickName(k,old);if(c.n!==old)ren[old]=c.n;
+    c.pop=Math.max(.05,+(c.pop*K.pm/(c.big?1.2:.4)*(c.big?1.2:.4)).toFixed(2));c.ind=+(K.ind*(.9+.2*rc())).toFixed(2);c.gx=+(K.gx*(.95+.1*rc())).toFixed(2);
+    if(rank>0&&(k==='tambang'||k==='migas')){var src=k==='tambang'?mine:gas;if(src)c.y0=Math.min(2010,Math.max(c.y0,src[4]-3))}})});
+  fuel.forEach(function(f){var m=/^Depo (.+)$/.exec(f[0]);if(m&&ren[m[1]])f[0]='Depo '+ren[m[1]]})})();
+ /* nama gunung, sungai, dan danau: nama dunia yang diplesetkan (rng terpisah, peta tidak berubah) */
+ (function(){var rn=mb((((seed>>>0)^0x7f4a7c15)>>>0)||1);
+  function pn(k,old){var q=NAT_DB[k].filter(function(x){return !used[x]});if(!q.length)return null;var nm=q[Math.floor(rn()*q.length)];used[nm]=1;return nm}
+  volc.forEach(function(v){var nm=pn('volc');if(nm)v[0]=nm});
+  hydro.forEach(function(h){if(h[1]==='lake'){var nm=pn('lake');if(nm)h[0]=nm+' (danau)'}else{var nm2=pn('river');if(nm2)h[0]='Sungai '+nm2}})})();
  return {grids:grids,gkeys:gkeys,raw:raw,volc:volc,cities:cities,ridges:ridges,fuel:fuel,borders:[],borneo:null,chip:chip,hydro:hydro}}
 function mapOk(m,opt){var c=0,g=0,o=0;m.fuel.forEach(function(f){if(f[1]==='coal')c++;else if(f[1]==='gas')g++;else if(f[4]<=1950)o++});return m.gkeys.length>=MTY[opt.type].n0&&c>=3&&g>=2&&o>=2}
 function genMapT(seed,opt){var m=null;for(var k=0;k<8;k++){m=genMap(seed+k*7919,opt);if(mapOk(m,opt))return m}return m}
@@ -694,7 +743,14 @@ function sfNow(){return sf(yNow())}
 function gOn(g){return !!GRIDS[g]&&yNow()>=(GRIDS[g].y0||1945)}
 function gSoon(g){return !!GRIDS[g]&&!gOn(g)&&yNow()>=(GRIDS[g].y0||1945)-1}
 function cityOn(c){return yNow()>=(c.y0||1945)}
-function popOf(c){return (c.pop||.1)*Math.pow(dgrow(yNow()),.45)}
+function cHash(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return (h%1000)/1000}
+function cityGx(c){var p=c.pop||.1,K=KLAS[c.k],b=c.gx||(K?K.gx:(p<.5?1.3:p<2?1.1:.9));return b*(.92+.16*cHash(c.n))}
+function popOf(c){return (c.pop||.1)*Math.pow(dgrow(yNow()),.45*cityGx(c))}
+function cityTier(c){if(c.cap)return 1;var n=0,r=0,p=c.pop||0;for(var i=0;i<CITIES.length;i++){var x=CITIES[i];if(x.g!==c.g)continue;n++;if(x!==c&&((x.pop||0)>p||((x.pop||0)===p&&x.n<c.n)))r++}var f=n?r/n:0;return r<Math.max(1,Math.ceil(n*.2))?1:f<.55?2:3}
+var TIERN={1:'Ibu kota provinsi',2:'Kota sedang',3:'Kota kecil'};
+function cityInd(c){return c.ind||(c.big?1.15:1)}
+function cityW(c){return popOf(c)*cityInd(c)}
+function citySec(c){if(KLAS[c.k])return KLAS[c.k].n;var i=cityInd(c);return i>=3?'Tambang dan industri berat':i>=1.5?'Industri':i<.95?'Jasa dan perdagangan':'Campuran'}
 function gShare(g){var a=0,n=0;CITIES.forEach(function(c){if(c.g===g){n++;if(cityOn(c))a++}});return n?a/n:1}
 function gf(g){return gOn(g)?.8+.2*gShare(g):0}
 function gPop(g){var t=0;CITIES.forEach(function(c){if(c.g===g&&cityOn(c))t+=popOf(c)});return t}
@@ -954,7 +1010,7 @@ function isoP(key,auto){var c=S.cos[ME];if(!plnOn())return{ok:false,msg:'Sertifi
 function dgOf(g){return (S.dg&&S.dg[g])||1}
 function capReady(g){var cap=0;S.plants.forEach(function(p){if(p.g!==g||p.bl>0||p.dead)return;var q=ps(p);cap+=capW(p,q)});return cap}
 function baseDem(g){return GRIDS[g].d*gf(g)*dgrow(yNow())*gb()*(S.dm||1)}
-function cityInfo(ci){var g=ci.g,tot=0,n=0;CITIES.forEach(function(x){if(x.g===g&&cityOn(x)){tot+=popOf(x);n++}});var sh=tot>0?popOf(ci)/tot:0,avg=baseDem(g)*dgOf(g)*sh;return{share:sh,avg:avg,peak:avg*1.15,pop:popOf(ci),n:n}}
+function cityInfo(ci){var g=ci.g,tot=0,n=0;CITIES.forEach(function(x){if(x.g===g&&cityOn(x)){tot+=cityW(x);n++}});var sh=tot>0?cityW(ci)/tot:0,avg=baseDem(g)*dgOf(g)*sh;return{share:sh,avg:avg,peak:avg*1.15,pop:popOf(ci),n:n,ind:cityInd(ci),sec:citySec(ci),tier:cityTier(ci),sd:KLAS[ci.k]?KLAS[ci.k].d:'',kw:popOf(ci)>0?avg/(popOf(ci)*1000):0}}
 function supStep(){if(!S.dg)S.dg={};GKEYS.forEach(function(g){if(!gOn(g))return;var d=baseDem(g),r=d>0?capReady(g)/d:1,t=Math.max(.85,Math.min(1.25,1+.35*(r-1.15))),cur=S.dg[g]||1;S.dg[g]=cur+(t-cur)*.012})}
 function demandNow(g){var d=dateOf(S.day);var seas=1+.06*Math.sin(2*Math.PI*(S.day-60)/365);var wk=d.getUTCDay();var dow=(wk===0||wk===6)?.9:1;return GRIDS[g].d*gf(g)*dgrow(yNow())*(1+.5*hE('dem'))*gb()*dgOf(g)*seas*dow*(S.heat?1.15:1)*(S.dm||1)*pcf()*(S.demEv?S.demEv.mult:1)*(.98+R()*.04)}
 function pcf(){var n=S.nc||5;return n>5?Math.pow(n/5,PCFX):1}
@@ -1252,11 +1308,62 @@ function mkRun(g,cs,lists,A,served,D,blk){var fe=fuelEff(),n=cs.length,i,all=[],
   c.servedSum+=served[i];c.availSum+=A[i];c.mkE+=served[i];c.mkR+=served[i]*pr}
  return rem}
 function mkPrice(){S.cos.forEach(function(c){var tg=c.mkE>0?c.mkR/c.mkE:null;if(tg==null){var s=0,k=0;GKEYS.forEach(function(g){if(S.mkP&&S.mkP[g]>0&&S.grid[g]&&S.grid[g].D>0){s+=S.mkP[g];k++}});tg=k?s/k:c.price||1500}c.price=c.price>0?c.price+(tg-c.price)*.2:tg});var m=S.cos[ME];if(m)S.tariff=Math.round(m.price)}
+
+/* ===== Tahap 2: saluran antarkota ===== */
+var LCLS={sutt:{n:'SUTT',kv:'70–150 kV',cap:4,lk:.016,from:1945},sutet:{n:'SUTET',kv:'275–500 kV',cap:20,lk:.008,from:1985},sktt:{n:'SKTT',kv:'kabel tanah',cap:7,lk:.012,from:1975}};
+var NTC={};
+function netTopo(g){var Y=yNow(),cs=CITIES.filter(function(c){return c.g===g&&cityOn(c)}),key=g+'|'+cs.length,t=NTC[g];if(t&&t.key===key&&t.cur===CURMAP.seed+':'+CURMAP.mode)return t.L;
+ var L=[];if(cs.length>1){var inT=[cs[0]],rest=cs.slice(1);while(rest.length){var best=null;inT.forEach(function(a){rest.forEach(function(b){var d=dist(a.lon,a.lat,b.lon,b.lat);if(!best||d<best.d)best={a:a,b:b,d:d}})});L.push({g:g,a:best.a,b:best.b,len:best.d,k:best.a.n+'>'+best.b.n});inT.push(best.b);rest.splice(rest.indexOf(best.b),1)}}
+ NTC[g]={key:key,cur:CURMAP.seed+':'+CURMAP.mode,L:L};return L}
+function lineCls(l,Y,f){var t1=cityTier(l.a)===1&&cityTier(l.b)===1,km=l.len;
+ if(Y>=1985&&(f>LCLS.sutt.cap*1.6||(km>=1.2&&f>LCLS.sutt.cap*.9)||(t1&&f>LCLS.sutt.cap*1.1)))return'sutet';
+ if(Y>=1975&&km<.3&&(cityTier(l.a)<=2&&cityTier(l.b)<=2)&&popOf(l.a)+popOf(l.b)>0)return'sktt';return'sutt'}
+function netFlow(g,served,lists,Dtot,rem){var Y=yNow(),L=netTopo(g);if(!S.net)S.net={};var N=S.net[g]||(S.net[g]={});
+ if(!L.length){S.tl=S.tl||{};S.tl[g]=0;S.ng={};return}
+ var cs=CITIES.filter(function(c){return c.g===g&&cityOn(c)}),idx={},inj=[],i,tw=0,gen=0;cs.forEach(function(c,k){idx[c.n]=k;inj.push(0);tw+=cityW(c)});
+ var sv=Math.max(0,Dtot-rem);
+ lists.forEach(function(ls){ls.forEach(function(p){if(p.bl>0||p.dead||!(p.last>0))return;var b=null,bd=1e9;for(var k=0;k<cs.length;k++){var d=dist(p.lon,p.lat,cs[k].lon,cs[k].lat);if(d<bd){bd=d;b=k}}if(b!==null){inj[b]+=p.last;gen+=p.last}})});
+ if(gen<=0){S.tl=S.tl||{};S.tl[g]=S.tl[g]||0;return}
+ cs.forEach(function(c,k){inj[k]-=gen*cityW(c)/Math.max(1e-9,tw)});
+ /* pohon: akumulasi dari daun */
+ var par={},ord=[cs[0].n],seen={},adj={};seen[cs[0].n]=1;L.forEach(function(l){(adj[l.a.n]=adj[l.a.n]||[]).push([l,l.b.n]);(adj[l.b.n]=adj[l.b.n]||[]).push([l,l.a.n])});
+ for(i=0;i<ord.length;i++){(adj[ord[i]]||[]).forEach(function(e){if(!seen[e[1]]){seen[e[1]]=1;par[e[1]]=[ord[i],e[0]];ord.push(e[1])}})}
+ var acc=inj.slice(),fl={};for(i=ord.length-1;i>0;i--){var nm=ord[i],pr=par[nm];if(!pr)continue;fl[pr[1].k]=acc[idx[nm]]*(pr[1].b.n===nm?1:-1);acc[idx[pr[0]]]+=acc[idx[nm]]}
+ var lossMW=0,cg=0,mx=0,mxl=null,lastY=N._y;
+ L.forEach(function(l){var f=Math.abs(fl[l.k]||0),r=N[l.k];
+  if(!r){var cl=lineCls(l,Y,f);r=N[l.k]={cls:cl,n:Math.max(1,Math.ceil(f/(LCLS[cl].cap*.75))),pk:0,by:Y}}
+  var cap=LCLS[r.cls].cap*r.n,ld=f/cap,ls=f*LCLS[r.cls].lk*l.len*(.4+.6*Math.min(1.5,ld));
+  r.f=f;r.cap=cap;r.ld=ld;r.ls=ls;r.pk=Math.max(r.pk||0,f);lossMW+=ls;if(f>cap){cg+=f-cap;r.mc=(r.mc||0)+1;if(f-cap>mx){mx=f-cap;mxl=l}}});
+ var tl=sv>0?Math.min(.08,lossMW/sv):0;S.tl=S.tl||{};S.tl[g]=(S.tl[g]==null?tl:S.tl[g]*.85+tl*.15);
+ S.ng=S.ng||{};S.ng[g]={loss:S.tl[g],cg:cg,lossMW:lossMW};
+ if(cg>1e-3){var pn=cg*24*1.2/1000;S.cos.forEach(function(c,ci){if(served[ci]>0&&sv>0)c.d.pen+=pn*served[ci]/sv});S.cgDays=(S.cgDays||0)+1;
+  if(!S.cgN)S.cgN={};if(mxl&&!(S.cgN[g+mxl.k]>S.day-180)){S.cgN[g+mxl.k]=S.day;note('Saluran '+mxl.a.n+' – '+mxl.b.n+' ('+LCLS[N[mxl.k].cls].n+') macet. Sebagian listrik tidak bisa disalurkan.','warn')}}
+ /* regulator menambah sirkuit/naik kelas setahun sekali */
+ if(S.day%365===0&&N._y!==Y){N._y=Y;L.forEach(function(l){var r=N[l.k];if(!r)return;var base=LCLS[r.cls].cap,need=Math.ceil((r.pk||0)/(base*.75));if(need>r.n)r.n=need;
+  var cl=lineCls(l,Y,r.pk||0);if(cl==='sutet'&&r.cls!=='sutet'){r.cls='sutet';r.n=Math.max(1,Math.ceil((r.pk||0)/(LCLS.sutet.cap*.75)))}r.pk=(r.f||0)})}}
+function netLines(g){var N=(S.net&&S.net[g])||{};return netTopo(g).map(function(l){var r=N[l.k]||{};return{a:l.a,b:l.b,k:l.k,len:l.len,km:Math.round(l.len*111),cls:r.cls||'sutt',n:r.n||1,cap:r.cap||0,f:r.f||0,ld:r.ld||0,ls:r.ls||0}})}
+function netOfCity(c){return netLines(c.g).filter(function(l){return l.a===c||l.b===c})}
+
+/* ===== Tahap 3: kabel laut antarpulau ===== */
+var SEAC={cap:3,lk:.02,y0:2000};function seaCap(){return yNow()>=2015?10:3}var STC=null;
+function seaTopo(){var Y=yNow(),ga=GKEYS.filter(gOn),key=Y+'|'+ga.map(function(g){return CITIES.filter(function(c){return c.g===g&&cityOn(c)}).length}).join(','),cur=CURMAP.seed+':'+CURMAP.mode;if(STC&&STC.key===key&&STC.cur===cur)return STC.L;
+ var P=[];for(var i=0;i<ga.length;i++)for(var j=i+1;j<ga.length;j++){var best=null;CITIES.forEach(function(a){if(a.g!==ga[i]||!cityOn(a))return;CITIES.forEach(function(b){if(b.g!==ga[j]||!cityOn(b))return;var d=dist(a.lon,a.lat,b.lon,b.lat);if(!best||d<best.d)best={a:a,b:b,d:d}})});if(best)P.push({ga:ga[i],gb:ga[j],a:best.a,b:best.b,len:best.d,k:best.a.n+'~'+best.b.n})}
+ P.sort(function(x,y){return x.len-y.len});var par={};ga.forEach(function(g){par[g]=g});var f=function(x){while(par[x]!==x)x=par[x];return x},L=[];
+ P.forEach(function(p){var ra=f(p.ga),rb=f(p.gb),yr=p.len<2?2000:p.len<4?2010:2020;if(Y<yr)return;if(ra!==rb||p.len<1.2){if(ra!==rb)par[ra]=rb;L.push(p)}});
+ STC={key:key,cur:cur,L:L};return L}
+function seaStep(){var Y=yNow();S.xf={};if(Y<SEAC.y0)return;var L=seaTopo();if(!S.sea)S.sea={};
+ L.forEach(function(l){var r=S.sea[l.k]||(S.sea[l.k]={n:1,pk:0,t:0}),Ga=S.grid[l.ga],Gb=S.grid[l.gb];if(!Ga||!Gb||!(Ga.D0>0)||!(Gb.D0>0)){r.t=0;return}
+  var Da=Ga.D0,Db=Gb.D0,ra=(Ga.A-Da)/Da,rb=(Gb.A-Db)/Db,T=0;if(Math.min(ra,rb)<.25)T=(Ga.A*Db-Gb.A*Da)/(Da+Db);
+  var cap=seaCap()*r.n;T=Math.max(-cap,Math.min(cap,T));r.t=r.t*.6+T*.4;var f=Math.abs(r.t);r.f=f;r.cap=cap;r.ld=f/cap;r.ls=f*SEAC.lk*l.len*(.4+.6*Math.min(1.5,r.ld));r.pk=Math.max(r.pk,f);
+  var ex=r.t>0?l.ga:l.gb,im=r.t>0?l.gb:l.ga;S.xf[ex]=(S.xf[ex]||0)+f+r.ls;S.xf[im]=(S.xf[im]||0)-f;r.ex=ex});
+ if(S.day%365===0&&S.seaY!==Y){S.seaY=Y;L.forEach(function(l){var r=S.sea[l.k];if(r){var nn=Math.max(1,Math.ceil(r.pk/(seaCap()*.75)));if(Y===2015||nn>r.n)r.n=nn;r.pk=r.f||0}})}}
+function seaLines(){var Y=yNow();if(Y<SEAC.y0)return[];return seaTopo().map(function(l){var r=(S.sea&&S.sea[l.k])||{};return{a:l.a,b:l.b,ga:l.ga,gb:l.gb,k:l.k,len:l.len,km:Math.round(l.len*111),n:r.n||1,cap:(r.cap||seaCap()*(r.n||1)),f:r.f||0,ld:r.ld||0,ls:r.ls||0,ex:r.ex||null}})}
+function seaOfGrid(g){return seaLines().filter(function(l){return l.ga===g||l.gb===g})}
 function dispatchGrid(g){var Yn=yNow();
  var cs=S.cos,n=cs.length,A=[],lists=[],served=[],i,j,blk=S.act.some(function(e){return e.type==='blk'&&e.g===g});
  for(i=0;i<n;i++){A.push(0);lists.push([]);served.push(0)}
  var Apot=0;S.plants.forEach(function(p){if(p.g!==g)return;var v0=plantPot(p);Apot+=v0;var v=blk?0:v0;p.pot=v;lists[p.co].push(p);A[p.co]+=v});
- var WT=[],nf=!S.mp||yNow()>=1964,D=demandNow(g),rem=D;var Atot=0;for(i=0;i<n;i++)Atot+=A[i];var shW=function(k){if(!TN.dom&&!TN.small)return 1;var sh=Atot>0?A[k]/Atot:0,m=1;if(TN.dom&&sh>TN.dom)m*=Math.exp(-4*(sh-TN.dom));if(TN.small&&sh<(nf?.2:.12))m*=1+TN.small*(nf?Math.min(1,(.2-sh)/.08):1);return m};
+ var WT=[],nf=!S.mp||yNow()>=1964,D0=demandNow(g)*(1+((S.tl&&S.tl[g])||0)),xf=(S.xf&&S.xf[g])||0,D=Math.max(0,D0+xf),rem=D;var Atot=0;for(i=0;i<n;i++)Atot+=A[i];var shW=function(k){if(!TN.dom&&!TN.small)return 1;var sh=Atot>0?A[k]/Atot:0,m=1;if(TN.dom&&sh>TN.dom)m*=Math.exp(-4*(sh-TN.dom));if(TN.small&&sh<(nf?.2:.12))m*=1+TN.small*(nf?Math.min(1,(.2-sh)/.08):1);return m};
  MK:{if(mkOn()){rem=mkRun(g,cs,lists,A,served,D,blk);break MK}
  for(var it=0;it<6&&rem>1e-4;it++){var pm=1e9,cn=0;for(i=0;i<n;i++)if(A[i]-served[i]>1e-4){pm=Math.min(pm,cs[i].price);cn++}if(pm===1e9)break;var fsh=Math.max(rem/cn,1e-3);var att=[],sum=0;for(i=0;i<n;i++){if(A[i]-served[i]>1e-4){var wt_=[Math.exp(-(nf?4.5:(TN.se||(tarDynOn()?4:6)))*(cs[i].price-pm)/1000),plnW(cs[i]),shW(i),nf?Math.max(.85,Math.min(1.3,Math.sqrt(Math.sqrt((A[i]-served[i])/fsh)))):1];att[i]=wt_[0]*wt_[1]*wt_[2]*wt_[3];sum+=att[i];if(it===0)WT[i]=wt_}else att[i]=0}
   var given=0,r0=rem;for(i=0;i<n;i++){if(!att[i])continue;var gi=Math.min(r0*att[i]/sum,A[i]-served[i]);served[i]+=gi;given+=gi}rem-=given}
@@ -1277,7 +1384,8 @@ function dispatchGrid(g){var Yn=yNow();
  if(S.sto&&S.sto.length)stoChg(g,lists);
  agcStep(g,lists,served,A,D,rem,blk);
  S.stress[g]=D/Math.max(1,Apot);
- S.grid[g]={D:D,A:A.reduce(function(a,b){return a+b},0),sv:served,un:rem,blk:blk,wt:WT};
+ netFlow(g,served,lists,D,rem);
+ S.grid[g]={D0:D0,xf:xf,D:D,A:A.reduce(function(a,b){return a+b},0),sv:served,un:rem,blk:blk,wt:WT};
  if(!S.gh)S.gh={};var gh=S.gh[g]||(S.gh[g]=[]);gh.push([+D.toFixed(2),+S.grid[g].A.toFixed(2),+(D-rem).toFixed(2)]);if(gh.length>90)gh.shift();
 }
 
@@ -1480,7 +1588,7 @@ function dayStep(){hDay();mnStep();
  var cs=S.cos,i;
  stepWeather();stepEvents();
  cs.forEach(function(c){c.d={rev:0,fuel:0,fix:0,mnt:0,pen:0,int:0,loan:0};c.servedSum=0;c.availSum=0;c.mkE=0;c.mkR=0});
- GKEYS.forEach(dispatchGrid);if(mkOn())mkPrice();kpiStep();
+ seaStep();GKEYS.forEach(dispatchGrid);if(mkOn())mkPrice();kpiStep();
  var inf=infl();hrStep();
  fxNews();stoStep();ftStep();
  var kk=sf(yNow());cs.forEach(function(c){c.d.fix+=.012*kk*(c.h?1-.04*dirE(c.id).eco:1);if(c.lab){var sp_=c.lbs==null?1:c.lbs;c.d.fix+=LABUP*c.lab*sp_;c.rp=(c.rp||0)+LABRP*c.lab*sp_*hrK(c.id,'rsp')*(1+.15*hasRs(c.id,'tacad')+.15*hasRs(c.id,'tuni'))}rqStep(c);if(c.h&&plnOn())c.d.fix+=ISOUP*isoN(c)*kk});
@@ -1824,9 +1932,9 @@ function mpRun(evs,target,maxDays){
 function mpViewer(u){var i=coOfUid(u);if(i>=0)ME=i;return i}
 function mpHook(f){HOOK=f}
 setMap({mode:'story'});
-G.JLN={stoEraH:stoEraH,stoGrid:stoGrid,ftCapOf:ftCapOf,stoBr:stoBr,MNSH:MNSH,bppLive:bppLive,mnOwners:mnOwners,MNS:MNS,mnOpts:mnOpts,setSup:W('sup'),mn:function(){return S.mn},mnSup:mnSup,mnPrice:mnPrice,MND:MND,MNLO:MNLO,MNHI:MNHI,fiIdx:fiIdx,csr:W('csr'),csrInfo:csrInfo,csrLv:csrLv,csrPts:csrPts,disOf:disOf,DISMAX:DISMAX,zoneK:zoneK,gkNow:gkNow,protClose:protClose,balFreeze:function(){UNLG=false;S.fi={oil:1,coal:1,gas:1};S.fiEv=null;S.fuelBase=1;S.fuelEv=null;fxExt(1500);for(var i=0;i<FXC.u.length;i++){FXC.u[i]=0;FXC.g[i]=0}},dateOf:dateOf,ftInfo:ftInfo,ftServe:ftServe,ftSupL:ftSupL,ftSpecP:ftSpecP,ftReady:ftReady,ftVal:ftVal,ftBuy:W('ftb'),ftSell:W('ftx'),ftSet:W('fts'),ftSup:W('ftp'),ftAuto:W('fta'),FTK:FTK,FTPH:FTPH,FTO:FTO,FTN:FTN,FTTH:FTTH,FTAB:FTAB,worldHist:worldHist,HLV:HLV,dif:dif,MTY:MTY,THEMES:THEMES,genMapT:genMapT,dayStep:dayStep,unitLoss:unitLoss,dzUN:dzUN,awData:awData,yT:yT,regAll:regAll,hrReq:hrReq,TRAC:TRAC,hrOf:hrOf,hrAdj:W('hrAdj'),hrTrain:W('hrTrain'),hrHire:W('hrHire'),hrFc:hrFc,isoExp:isoExp,isoHas:isoHas,ISOYR:ISOYR,ISOREN:ISOREN,ISOWARN:ISOWARN,isoReq:isoReq,hrUp:hrUp,hrHireCost:hrHireCost,hrMul:hrMul,hrHead:hrHead,hrLv:hrLv,hrTrainCost:hrTrainCost,hrTrainDays:hrTrainDays,HRB:HRB,HRN:HRN,HRARCH:HRARCH,HRMAX:HRMAX,DZ:DZ,DZ_KT:DZ_KT,DZ_KE:DZ_KE,dzX:dzX,dzM:dzM,dzValid:dzValid,dzName:dzName,kpiCalc:kpiCalc,mpStart:mpStart,mpRun:mpRun,mpRollback:mpRollback,mpCp:mpCp,mpLoad:mpLoad,mpMark:mpMark,mpViewer:mpViewer,mpHook:mpHook,setAuto:W('auto'),setAutoG:W('autog'),autoGOn:autoGOn,moStart:W('mo'),linkSto:W('stl'),sellSto:W('sts'),stoReady:stoReady,stoLv:stoLv,stoCap:stoCap,stoEta:stoEta,stoVal:stoVal,rsCostOf:rsCostOf,NODES:NODES,UNL:UNL,LABMAX:LABMAX,typeOpenFor:function(t,y){return typeOpenFor(ME,t,y)},rpCap:rpCap,RBR:RBR,RQMAX:RQMAX,RSELLCAP:RSELLCAP,RSELLK:RSELLK,rpK:rpK,rsDur:rsDur,rsMax:rsMax,rpRoom:rpRoom,rqC:W('rqc'),rpS:W('rps'),rsR:W('rrs'),STOC:STOC,v6On:v6On,v6Start:W('v6'),v7Start:W('v7'),v8Start:W('v8'),v8On:v8On,setAmo:W('amo'),setIsoa:W('isoa'),setIsoak:W('isoak'),setPa:W('pa'),setLabs:W('labs'),ipoInfo:ipoInfo,coVal:coVal,IPO_CAP:IPO_CAP,IPO_GAP:IPO_GAP,ipoDo:W('ipo'),ipoBuy:W('ipob'),IPO_LOCK:IPO_LOCK,IPO_MIN:IPO_MIN,IPO_FEE:IPO_FEE,bxList:bxList,bxMine:bxMine,ipoLedger:ipoLedger,shVal:shVal,ipoHolders:ipoHolders,ipoTrend:ipoTrend,bxBuy:W('bxb'),bxSell:W('bxs'),BX_STEPS:BX_STEPS,BX_LOCK:BX_LOCK,BX_SPR:BX_SPR,isoaOn:isoaOn,ISOAF:ISOAF,v8Need:function(){return !!(S&&S.mp&&S.v8At==null)},v7On:v7On,schOn:schOn,setSch:W('sch'),v7Need:function(){return !!(S&&S.mp&&S.v7At==null)},pcInfo:function(){return{p:S.pcP,b:S.pcB,e:S.pcE,y:S.pcY}},v6Need:function(){return !!(S&&S.mp&&S.v6At==null)},v5Start:W('v5'),v5Need:function(){return !!(S&&S.mp&&S.v5At==null)},v5On:v5On,fxTrade:W('fx'),fxRel:fxRel,fxOn:fxOn,fxOpen:fxOpen,fxRaw:fxRel,goldRel:goldRel,fxVal:fxVal,fxRate:fxRate,v4Start:W('v4'),v4Need:function(){return !!(S&&S.mp&&S.v4At==null)},v4On:v4On,moNeed:function(){return !!(S&&S.mp&&S.moAt==null)},moOn:moOn,renameCo:W('cren'),removeCo:W('crm'),setCa:W('ca'),setAgc:W('ag'),setMk:W('mk'),MKC:{kap:MKKAP,cm:MKCM,rs:MKRS,fail:MKFAIL},mkCfg:mkCfg,mkCap:mkCap,mkPr:mkPr,LGCC:LGCC,LGMAX:LGMAX,lgcLv:function(){return lgcLv(ME)},me:function(){return ME},setMe:function(i){ME=i},coOfUid:coOfUid,bookValue:bookValue,pawnDue:pawnDue,debtTotal:debtTotal,worth:worth,rating:rating,creditLimit:creditLimit,loanRate:loanRate,loanPay:loanPay,takeLoan:W('loan'),repayLoan:W('repay'),pawnP:W('pawn'),redeemP:W('redeem'),pawnExt:W('pext'),bidP:W('bid'),pwMinBid:function(p){return pwMinBid(p)},pawnQuote:function(id,t,m){var p=S.plants.filter(function(x){return x.id===id})[0];return p?pawnQuote(p,t,m):null},PAWNT:PAWNT,PAWNDD:PAWNDD,PAWNMAXW:PAWNMAXW,pwNorm:pwNorm,pawnPay:function(p){return pawnPay(p)},ranking:ranking,L0:L0,L1:L1,T0:T0,T1:T1,LW:LW,LH:LH,GRIDS:GRIDS,GKEYS:GKEYS,ISL:ISL,VOLC:VOLC,CITIES:CITIES,CHIP:CHIP,TYPES:TYPES,TKEYS:TKEYS,TIDAL:TIDAL,TUNLOCK:TUNLOCK,availB:availB,typeOpen:typeOpen,yNow:yNow,yrF:yrF,sfNow:sfNow,sf:sf,eraF:eraF,fmw:fmw,fmM:fmM,SIZES:SIZES,BRANDS:BRANDS,ps:ps,plantName:plantName,setMap:setMap,getMap:getMap,previewMap:previewMap,RIDGES:RIDGES,ridgeAt:ridgeAt,elevAt:elevAt,terrLabel:terrLabel,FUELSRC:FUELSRC,FKIND:FKIND,nearestSrc:nearestSrc,srcGrid:srcGrid,engCapex:engCapex,upCost:upCost,repQuote:repQuote,upgradeP:W('upg'),relocP:W('reloc'),relocQ:relocQ,relocModes:relocModes,RELOC:RELOC,sellVal:sellVal,repowerP:W('rep'),scrapP:W('scrap'),refurbP:W('refurb'),refurbCost:refurbCost,refurbQ:refurbQ,lifeLeft:lifeLeft,wearOf:wearOf,perfOf:perfOf,BORDERS:BORDERS,
+G.JLN={seaLines:seaLines,seaOfGrid:seaOfGrid,SEAC:SEAC,netLines:netLines,netOfCity:netOfCity,LCLS:LCLS,stoEraH:stoEraH,stoGrid:stoGrid,ftCapOf:ftCapOf,stoBr:stoBr,MNSH:MNSH,bppLive:bppLive,mnOwners:mnOwners,MNS:MNS,mnOpts:mnOpts,setSup:W('sup'),mn:function(){return S.mn},mnSup:mnSup,mnPrice:mnPrice,MND:MND,MNLO:MNLO,MNHI:MNHI,fiIdx:fiIdx,csr:W('csr'),csrInfo:csrInfo,csrLv:csrLv,csrPts:csrPts,disOf:disOf,DISMAX:DISMAX,zoneK:zoneK,gkNow:gkNow,protClose:protClose,balFreeze:function(){UNLG=false;S.fi={oil:1,coal:1,gas:1};S.fiEv=null;S.fuelBase=1;S.fuelEv=null;fxExt(1500);for(var i=0;i<FXC.u.length;i++){FXC.u[i]=0;FXC.g[i]=0}},dateOf:dateOf,ftInfo:ftInfo,ftServe:ftServe,ftSupL:ftSupL,ftSpecP:ftSpecP,ftReady:ftReady,ftVal:ftVal,ftBuy:W('ftb'),ftSell:W('ftx'),ftSet:W('fts'),ftSup:W('ftp'),ftAuto:W('fta'),FTK:FTK,FTPH:FTPH,FTO:FTO,FTN:FTN,FTTH:FTTH,FTAB:FTAB,worldHist:worldHist,HLV:HLV,dif:dif,MTY:MTY,THEMES:THEMES,genMapT:genMapT,dayStep:dayStep,unitLoss:unitLoss,dzUN:dzUN,awData:awData,yT:yT,regAll:regAll,hrReq:hrReq,TRAC:TRAC,hrOf:hrOf,hrAdj:W('hrAdj'),hrTrain:W('hrTrain'),hrHire:W('hrHire'),hrFc:hrFc,isoExp:isoExp,isoHas:isoHas,ISOYR:ISOYR,ISOREN:ISOREN,ISOWARN:ISOWARN,isoReq:isoReq,hrUp:hrUp,hrHireCost:hrHireCost,hrMul:hrMul,hrHead:hrHead,hrLv:hrLv,hrTrainCost:hrTrainCost,hrTrainDays:hrTrainDays,HRB:HRB,HRN:HRN,HRARCH:HRARCH,HRMAX:HRMAX,DZ:DZ,DZ_KT:DZ_KT,DZ_KE:DZ_KE,dzX:dzX,dzM:dzM,dzValid:dzValid,dzName:dzName,kpiCalc:kpiCalc,mpStart:mpStart,mpRun:mpRun,mpRollback:mpRollback,mpCp:mpCp,mpLoad:mpLoad,mpMark:mpMark,mpViewer:mpViewer,mpHook:mpHook,setAuto:W('auto'),setAutoG:W('autog'),autoGOn:autoGOn,moStart:W('mo'),linkSto:W('stl'),sellSto:W('sts'),stoReady:stoReady,stoLv:stoLv,stoCap:stoCap,stoEta:stoEta,stoVal:stoVal,rsCostOf:rsCostOf,NODES:NODES,UNL:UNL,LABMAX:LABMAX,typeOpenFor:function(t,y){return typeOpenFor(ME,t,y)},rpCap:rpCap,RBR:RBR,RQMAX:RQMAX,RSELLCAP:RSELLCAP,RSELLK:RSELLK,rpK:rpK,rsDur:rsDur,rsMax:rsMax,rpRoom:rpRoom,rqC:W('rqc'),rpS:W('rps'),rsR:W('rrs'),STOC:STOC,v6On:v6On,v6Start:W('v6'),v7Start:W('v7'),v8Start:W('v8'),v8On:v8On,setAmo:W('amo'),setIsoa:W('isoa'),setIsoak:W('isoak'),setPa:W('pa'),setLabs:W('labs'),ipoInfo:ipoInfo,coVal:coVal,IPO_CAP:IPO_CAP,IPO_GAP:IPO_GAP,ipoDo:W('ipo'),ipoBuy:W('ipob'),IPO_LOCK:IPO_LOCK,IPO_MIN:IPO_MIN,IPO_FEE:IPO_FEE,bxList:bxList,bxMine:bxMine,ipoLedger:ipoLedger,shVal:shVal,ipoHolders:ipoHolders,ipoTrend:ipoTrend,bxBuy:W('bxb'),bxSell:W('bxs'),BX_STEPS:BX_STEPS,BX_LOCK:BX_LOCK,BX_SPR:BX_SPR,isoaOn:isoaOn,ISOAF:ISOAF,v8Need:function(){return !!(S&&S.mp&&S.v8At==null)},v7On:v7On,schOn:schOn,setSch:W('sch'),v7Need:function(){return !!(S&&S.mp&&S.v7At==null)},pcInfo:function(){return{p:S.pcP,b:S.pcB,e:S.pcE,y:S.pcY}},v6Need:function(){return !!(S&&S.mp&&S.v6At==null)},v5Start:W('v5'),v5Need:function(){return !!(S&&S.mp&&S.v5At==null)},v5On:v5On,fxTrade:W('fx'),fxRel:fxRel,fxOn:fxOn,fxOpen:fxOpen,fxRaw:fxRel,goldRel:goldRel,fxVal:fxVal,fxRate:fxRate,v4Start:W('v4'),v4Need:function(){return !!(S&&S.mp&&S.v4At==null)},v4On:v4On,moNeed:function(){return !!(S&&S.mp&&S.moAt==null)},moOn:moOn,renameCo:W('cren'),removeCo:W('crm'),setCa:W('ca'),setAgc:W('ag'),setMk:W('mk'),MKC:{kap:MKKAP,cm:MKCM,rs:MKRS,fail:MKFAIL},mkCfg:mkCfg,mkCap:mkCap,mkPr:mkPr,LGCC:LGCC,LGMAX:LGMAX,lgcLv:function(){return lgcLv(ME)},me:function(){return ME},setMe:function(i){ME=i},coOfUid:coOfUid,bookValue:bookValue,pawnDue:pawnDue,debtTotal:debtTotal,worth:worth,rating:rating,creditLimit:creditLimit,loanRate:loanRate,loanPay:loanPay,takeLoan:W('loan'),repayLoan:W('repay'),pawnP:W('pawn'),redeemP:W('redeem'),pawnExt:W('pext'),bidP:W('bid'),pwMinBid:function(p){return pwMinBid(p)},pawnQuote:function(id,t,m){var p=S.plants.filter(function(x){return x.id===id})[0];return p?pawnQuote(p,t,m):null},PAWNT:PAWNT,PAWNDD:PAWNDD,PAWNMAXW:PAWNMAXW,pwNorm:pwNorm,pawnPay:function(p){return pawnPay(p)},ranking:ranking,L0:L0,L1:L1,T0:T0,T1:T1,LW:LW,LH:LH,GRIDS:GRIDS,GKEYS:GKEYS,ISL:ISL,VOLC:VOLC,CITIES:CITIES,CHIP:CHIP,TYPES:TYPES,TKEYS:TKEYS,TIDAL:TIDAL,TUNLOCK:TUNLOCK,availB:availB,typeOpen:typeOpen,yNow:yNow,yrF:yrF,sfNow:sfNow,sf:sf,eraF:eraF,fmw:fmw,fmM:fmM,SIZES:SIZES,BRANDS:BRANDS,ps:ps,plantName:plantName,setMap:setMap,getMap:getMap,previewMap:previewMap,RIDGES:RIDGES,ridgeAt:ridgeAt,elevAt:elevAt,terrLabel:terrLabel,FUELSRC:FUELSRC,FKIND:FKIND,nearestSrc:nearestSrc,srcGrid:srcGrid,engCapex:engCapex,upCost:upCost,repQuote:repQuote,upgradeP:W('upg'),relocP:W('reloc'),relocQ:relocQ,relocModes:relocModes,RELOC:RELOC,sellVal:sellVal,repowerP:W('rep'),scrapP:W('scrap'),refurbP:W('refurb'),refurbCost:refurbCost,refurbQ:refurbQ,lifeLeft:lifeLeft,wearOf:wearOf,perfOf:perfOf,BORDERS:BORDERS,
  landAt:landAt,site:site,snap:snap,capexOf:capexOf,mcostOf:mcostOf,newGame:newGame,setState:setState,getState:getState,dayStep:dayStep,buildP:W('build'),setTariff:W('tariff'),tarFloor:function(){return tarFloorOf(ME)},tarWho:tarWho,maintP:W('maint'),sellP:W('sell'),
- dateStr:dateStr,fuelEff:fuelEff,infl:infl,plantPot:plantPot,peakDemand:peakDemand,regInfo:regInfo,feedM:feedM,STRAT:STRAT,resolveProt:W('prot'),resolveCorr:W('corr'),togP:W('tog'),renameP:W('ren'),wlRate:wlRate,isoP:W('iso'),ISOS:ISOS,ISOK:ISOK,plnOn:plnOn,isoN:isoN,plnW:plnW,cityInfo:cityInfo,popOf:popOf,dgOf:dgOf,capReady:capReady,baseDem:baseDem,weatherNow:weatherNow,forecast12:forecast12,labP:W('lab'),resP:W('res'),asP:W('as'),LABCOST:LABCOST,LABRP:LABRP,LABUP:LABUP,RSFOS:RSFOS,rsCost:rsCost,rsName:rsName,rsL:rsL,hasRs:hasRs,suOf:suOf,graceLeft:graceLeft,bppOf:bppOf,REGS:REGS,HYDRO:HYDRO,WATER:WATER,nearestHydro:nearestHydro,aucPrice:aucPrice,buyAuc:W('buyAuc'),gOn:gOn,cityOn:cityOn,popOf:popOf,gPop:gPop,mapSig:mapSig,hireDir:W('hire'),fireDir:W('fire'),dirE:dirE,dirSal:dirSal,fcDemand:fcDemand,econIdx:econIdx,dist:dist,mb:mb,hstr:hstr};
+ dateStr:dateStr,fuelEff:fuelEff,infl:infl,plantPot:plantPot,peakDemand:peakDemand,regInfo:regInfo,feedM:feedM,STRAT:STRAT,resolveProt:W('prot'),resolveCorr:W('corr'),togP:W('tog'),renameP:W('ren'),wlRate:wlRate,isoP:W('iso'),ISOS:ISOS,ISOK:ISOK,plnOn:plnOn,isoN:isoN,plnW:plnW,cityInfo:cityInfo,popOf:popOf,cityW:cityW,cityTier:cityTier,TIERN:TIERN,cityInd:cityInd,citySec:citySec,dgOf:dgOf,capReady:capReady,baseDem:baseDem,weatherNow:weatherNow,forecast12:forecast12,labP:W('lab'),resP:W('res'),asP:W('as'),LABCOST:LABCOST,LABRP:LABRP,LABUP:LABUP,RSFOS:RSFOS,rsCost:rsCost,rsName:rsName,rsL:rsL,hasRs:hasRs,suOf:suOf,graceLeft:graceLeft,bppOf:bppOf,REGS:REGS,HYDRO:HYDRO,WATER:WATER,nearestHydro:nearestHydro,aucPrice:aucPrice,buyAuc:W('buyAuc'),gOn:gOn,cityOn:cityOn,popOf:popOf,gPop:gPop,mapSig:mapSig,hireDir:W('hire'),fireDir:W('fire'),dirE:dirE,dirSal:dirSal,fcDemand:fcDemand,econIdx:econIdx,dist:dist,mb:mb,hstr:hstr};
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
@@ -2771,7 +2879,7 @@ function riversOf(){if(DRV)return DRV;DRV=[];J.HYDRO.forEach(function(h){if(h.k!
   var ax=h.lon+ux,ay=h.lat+uy,nx=-(ey-ay),ny=ex-ax,L=Math.hypot(nx,ny)||1;nx/=L;ny/=L;
   for(var i=0;i<=n;i++){var t=i/n,m=Math.sin(t*9.4+sd)*.045*L*(.4+t*.6);pts.push([ax+(ex-ax)*t+nx*m,ay+(ey-ay)*t+ny*m])}DRV.push(pts)});return DRV}
 function buildDetail(){
- var P=Math.max(3,Math.round(CW/200)),w=Math.ceil(CW/P),h=Math.ceil(CH/P);
+ var P=Math.max(3,Math.round(CW/200));if(mob.matches)P=Math.max(P,Math.round(Math.sqrt(CW*CH/15000)));var w=Math.ceil(CW/P),h=Math.ceil(CH/P);
  if(!DET.cv)DET.cv=document.createElement('canvas');var c=DET.cv;if(c.width!==w||c.height!==h){c.width=w;c.height=h}DET.P=P;
  var d=c.getContext('2d');d.setTransform(1/P,0,0,1/P,0,0);d.clearRect(0,0,CW+P,CH+P);
  d.fillStyle='#78b0c4';d.fillRect(0,0,CW+P,CH+P);
@@ -2831,9 +2939,12 @@ function buildDetail(){
  d.restore();
  d.strokeStyle='#e4d8aa';d.lineWidth=P*1.4;d.stroke(coast);
 }
+function buildDetailM(m){var cw=CW,ch=CH,v=V,mw=v.w*m,mh=v.h*m;V={l0:v.l0-mw,t0:v.t0+mh,w:v.w+2*mw,h:v.h+2*mh};CW=cw*(1+2*m);CH=ch*(1+2*m);try{buildDetail()}finally{DET.v=V;V.k=V.w/CW;CW=cw;CH=ch;V=v}}
 function drawDetail(){var z=view.z;if(z<=DZ0)return;var a=Math.min(1,(z-DZ0)/(DZ1-DZ0));
- var key=[V.l0.toFixed(6),V.t0.toFixed(6),V.w.toFixed(6),CW,CH,lastSig,AG().join(',')].join('|');if(key!==DET.key||!DET.cv){if(DETLITE&&DET.cv&&DET.v&&Math.abs(DET.v.w/V.w-1)<.05&&Math.abs(px(DET.v.l0))<CW*.035&&Math.abs(py(DET.v.t0))<CH*.035){cx.save();cx.globalAlpha=a;cx.imageSmoothingEnabled=false;var sc=DET.v.w/V.w;cx.drawImage(DET.cv,px(DET.v.l0),py(DET.v.t0),DET.cv.width*DET.P*sc,DET.cv.height*DET.P*sc);cx.restore();return}buildDetail();DET.key=key;DET.v={l0:V.l0,t0:V.t0,w:V.w}}
- cx.save();cx.globalAlpha=a;cx.imageSmoothingEnabled=false;cx.drawImage(DET.cv,0,0,DET.cv.width*DET.P,DET.cv.height*DET.P);cx.restore()}
+ var kb=[CW,CH,lastSig,AG().join(',')].join('|'),D=DET.v,ok=false;
+ if(DET.cv&&D&&DET.key===kb){var sc0=D.k/(V.w/CW),ex=Math.abs(sc0-1);ok=px(D.l0)<=1&&py(D.t0)<=1&&px(D.l0+D.w)>=CW-1&&py(D.t0-D.h)>=CH-1&&(ex<.002||(DETLITE&&ex<.05))}
+ if(!ok){buildDetailM(.25);DET.key=kb;D=DET.v}
+ var sc=D.k/(V.w/CW);cx.save();cx.globalAlpha=a;cx.imageSmoothingEnabled=false;cx.drawImage(DET.cv,px(D.l0),py(D.t0),DET.cv.width*DET.P*sc,DET.cv.height*DET.P*sc);cx.restore()}
 var DETLITE=false;
 var TOUCH=window.matchMedia('(pointer:coarse)'),mob=window.matchMedia('(max-width:820px),(max-height:520px)');
 var growG=1,lastSig=-1;function growFor(y){return 1+.9*Math.max(0,Math.min(1,(y-1945)/81))}
@@ -2875,16 +2986,19 @@ function plantStatus(p){var S=J.getState();if(p.dead)return'Rusak total, siap di
 function labelTxt(c,t,x,y,size,col,rot){c.save();c.translate(x,y);if(rot)c.rotate(rot);c.font='italic '+size+'px Barlow,system-ui,sans-serif';c.textAlign='center';c.fillStyle=col;c.fillText(window.TR?window.TR(t):t,0,0);c.restore()}
 function drawNet(S,t,k){
  cx.lineCap='round';
- NET.forEach(function(l){var G=S.grid[l.g],st=G.blk?'bad':G.A<G.D?'bad':G.A<G.D*1.15?'warn':'ok',col={ok:'#1d4aa8',warn:'#d68a0c',bad:'#e0372e'}[st];if(G.blk&&Math.sin(t*8)<0)col='#7a1a16';
-  var x1=px(l.a.lon),y1=py(l.a.lat),x2=px(l.b.lon),y2=py(l.b.lat);cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=3.6*k+1;cx.stroke();cx.strokeStyle=col;cx.lineWidth=1.7*k+.5;cx.stroke();if(!G.blk&&G.A>0&&G.D>0){cx.save();cx.setLineDash([2*k+2,9*k+6]);cx.lineDashOffset=-animT*26*k;cx.strokeStyle='rgba(196,227,38,.95)';cx.lineWidth=2.2*k+.6;cx.stroke();cx.restore()}});
+ NET.forEach(function(l){var G=S.grid[l.g],N_=(S.net&&S.net[l.g])||{},r_=N_[l.a.n+'>'+l.b.n]||N_[l.b.n+'>'+l.a.n]||{},ld_=r_.ld||0,cb_={sutt:'#1d4aa8',sutet:'#6a2fb8',sktt:'#0f8f86'}[r_.cls||'sutt'],st=G.blk?'bad':G.A<G.D?'bad':G.A<G.D*1.15?'warn':'ok',col=ld_>1?'#e0372e':ld_>.7?'#d68a0c':cb_;if(r_.cls==='sutet'){}if(G.blk&&Math.sin(t*8)<0)col='#7a1a16';
+  var x1=px(l.a.lon),y1=py(l.a.lat),x2=px(l.b.lon),y2=py(l.b.lat);cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.strokeStyle='rgba(255,255,255,.85)';var wk_=r_.cls==='sutet'?1.45:1;cx.lineWidth=(3.6*k+1)*wk_;cx.stroke();cx.strokeStyle=col;cx.lineWidth=(1.7*k+.5)*wk_;if(r_.cls==='sktt')cx.setLineDash([5*k+2,3*k+2]);cx.stroke();cx.setLineDash([]);if(!G.blk&&G.A>0&&G.D>0){cx.save();cx.setLineDash([2*k+2,9*k+6]);cx.lineDashOffset=-animT*26*k;cx.strokeStyle='rgba(196,227,38,.95)';cx.lineWidth=2.2*k+.6;cx.stroke();cx.restore()}});
+ (J.seaLines?J.seaLines():[]).forEach(function(l){var x1=px(l.a.lon),y1=py(l.a.lat),x2=px(l.b.lon),y2=py(l.b.lat),col=l.ld>1?'#e0372e':l.ld>.7?'#d68a0c':'#0a7fa8';cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.setLineDash([]);cx.strokeStyle='rgba(255,255,255,.8)';cx.lineWidth=3.4*k+1;cx.stroke();cx.setLineDash([6*k+3,3*k+2]);cx.strokeStyle=col;cx.lineWidth=1.9*k+.6;cx.stroke();if(l.f>.05){cx.setLineDash([2*k+2,9*k+6]);var fw=(l.ex===l.ga)?1:-1;cx.lineDashOffset=-fw*animT*26*k;cx.strokeStyle='rgba(196,227,38,.95)';cx.lineWidth=2.2*k+.6;cx.stroke()}cx.setLineDash([]);cx.lineDashOffset=0});
  S.plants.forEach(function(p){if(p.bl>0&&p.co!==J.me())return;if(layers.hid[p.co])return;var c=nearCity(p);if(!c)return;var me=p.co===J.me()||p.id===selId;cx.beginPath();cx.moveTo(px(p.lon),py(p.lat));cx.lineTo(px(c.lon),py(c.lat));cx.setLineDash([3,3]);cx.strokeStyle=me?S.cos[p.co].col:'rgba(60,70,90,.45)';cx.lineWidth=me?1.8:1;cx.globalAlpha=me?.95:.8;cx.stroke();if(p.bl<=0&&!p.dead&&(p.last||0)>1e-3){cx.setLineDash([2,6]);cx.lineDashOffset=-animT*24;cx.strokeStyle='rgba(196,227,38,.95)';cx.lineWidth=2;cx.globalAlpha=1;cx.stroke()}cx.setLineDash([]);cx.lineDashOffset=0;cx.globalAlpha=1});
 }
+var TCACHE={};function tierOf(c){var kk=c.g+'|'+c.n+'|'+c.pop,t=TCACHE[kk];if(!t){t=TCACHE[kk]=J.cityTier(c)}return t}
+function cityVis(c){return tierOf(c)===1||view.z>DZ0}
 function drawCities(k,zf){
  var ez=view.z*growG,big=ez>=2.1,all=ez>=3.2;
- J.CITIES.forEach(function(c){if(!J.cityOn(c))return;var x=px(c.lon),y=py(c.lat);if(x<-30||y<-10||x>CW+30||y>CH+10)return;var m=c.big||MAJOR[c.n];
-  cx.fillStyle='#fff';cx.strokeStyle='#27304a';cx.lineWidth=1.2;cx.beginPath();if(m||big){cx.rect(x-(2.6*k+1.2),y-(2.6*k+1.2),(2.6*k+1.2)*2,(2.6*k+1.2)*2)}else cx.arc(x,y,1.8*k+.8,0,6.283);cx.fill();cx.stroke();
-  if(m||big&&(c.n.length>0)){if(!m&&!big)return;if(!m&&!all&&['Bandung','Semarang','Yogyakarta','Pekanbaru','Padang','Bandar Lampung','Samarinda'].indexOf(c.n)<0&&ez<3.2)return;
-   cx.font='400 '+(8*k*zf+2)+'px Silkscreen,Barlow,system-ui,sans-serif';cx.textAlign='left';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=3.4;cx.strokeStyle='rgba(255,255,255,.9)';cx.strokeText(c.n,x+7,y+1);cx.fillStyle='#2a3140';cx.fillText(c.n,x+7,y+1);cx.textBaseline='alphabetic'}});
+ J.CITIES.forEach(function(c){if(!J.cityOn(c)||!cityVis(c))return;var x=px(c.lon),y=py(c.lat);if(x<-30||y<-10||x>CW+30||y>CH+10)return;var t1=tierOf(c)===1,m=t1||c.big||MAJOR[c.n];
+  cx.fillStyle='#fff';cx.strokeStyle='#27304a';cx.lineWidth=1.2;cx.beginPath();if(t1){cx.rect(x-(2.6*k+1.2),y-(2.6*k+1.2),(2.6*k+1.2)*2,(2.6*k+1.2)*2)}else cx.arc(x,y,(tierOf(c)===2?2.4:1.7)*k+.8,0,6.283);cx.fill();cx.stroke();
+  if(true){
+   cx.font='400 '+((t1?8:tierOf(c)===2?7:6)*k*zf*(t1&&view.z>DZ0?1.5:1)+2)+'px Silkscreen,Barlow,system-ui,sans-serif';cx.textAlign='left';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=3.4;cx.strokeStyle='rgba(255,255,255,.9)';cx.strokeText(c.n,x+7,y+1);cx.fillStyle='#2a3140';cx.fillText(c.n,x+7,y+1);cx.textBaseline='alphabetic'}});
 }
 
 function zsc(){return Math.min(1.5,1+.12*(view.z-1))}
@@ -2947,7 +3061,7 @@ function draw(now){
  /* pembangkit */
  var order=S.plants.filter(function(p){return !layers.hid[p.co]}).sort(function(a,b){return(a.co===J.me())-(b.co===J.me())});
  order.forEach(function(p){var c=S.cos[p.co],pp=plantPos(p),me=p.co===J.me(),R=(me?10:7)*k*zsc()*(.88+.12*(p.s==null?1:p.s))+(me?2:1.5);
-  var run_=p.bl<=0&&!p.dead&&!p.off&&!(p.mt>0)&&!(p.out>0)&&!(p.su>0)&&(p.last||0)>1e-3,stop_=p.bl<=0&&!run_;var isoI=(p.t==='coal'&&view.z*growG>=9&&window.vecMapImg)?window.vecMapImg(p.t,p.s==null?1:p.s,p.dead?'dead':p.bl>0?'build':run_?'run':'off'):null;
+  var run_=p.bl<=0&&!p.dead&&!p.off&&!(p.mt>0)&&!(p.out>0)&&!(p.su>0)&&(p.last||0)>1e-3,stop_=p.bl<=0&&!run_;var isoI=(view.z*growG>=9&&window.vecMapImg&&p.t!=='sto'&&p.t!=='fts')?window.vecMapImg(p.t,p.s==null?1:p.s,p.dead?'dead':p.bl>0?'build':run_?'run':'off'):null;
   cx.save();cx.globalAlpha=p.bl>0?.65:(stop_?.55:1);
   if(isoI){var iw=R*3.6,ih=iw*46/78;cx.fillStyle='rgba(247,248,250,.94)';cx.strokeStyle=c.col;cx.lineWidth=me?2.6:1.9;if(p.bl>0)cx.setLineDash([3,2.5]);cx.beginPath();cx.ellipse(pp[0],pp[1]+ih*.2,iw*.36,ih*.19,0,0,6.283);cx.fill();cx.stroke();cx.setLineDash([]);cx.drawImage(isoI,pp[0]-iw/2,pp[1]-ih*.7,iw,ih)}
   else{cx.fillStyle='#F7F8FA';cx.strokeStyle='#fff';cx.lineWidth=me?3.4:2.6;cx.beginPath();cx.rect(pp[0]-R-1.4,pp[1]-R-1.4,2*R+2.8,2*R+2.8);cx.stroke();cx.fill();
@@ -3003,9 +3117,9 @@ function afterDay(){var S=J.getState();perumNotice(S);protPoll(S);corrPoll(S);va
  if(S.weekPop&&!S.over){S.weekPop=false;if(S.rt&&window.RTCATCH){doSave(false)}else if(S.mp||S.rt){wkNP=true;doSave(false);showWeek(S.weekSum)}else{wkNP=false;var sp=spd;if(!paused)prevSpd=sp;setSpeed(0);doSave(false);showWeek(S.weekSum)}}
  if(S.over){gameOver();paused=true}dirty=true}
 var RTS=1/30,RTMS=30000;function rtOn(){var S_=J.getState();return !!(S_&&S_.rt&&!S_.mp)}
-window.JLN_RTAPPLY=function(){document.body.classList.toggle('rt',rtOn());var b1=document.querySelector('#speed button[data-s="1"]');if(b1){b1.title=rtOn()?'Waktu nyata: 1 bulan sekitar 15 menit':'Kecepatan 1\u00d7: 1 hari per detik';b1.setAttribute('aria-label',b1.title)}setSpeed(paused?0:1)};
+window.JLN_RTAPPLY=function(){document.body.classList.toggle('wnyata',rtOn());var b1=document.querySelector('#speed button[data-s="1"]');if(b1){b1.title=rtOn()?'Waktu nyata: 1 bulan sekitar 15 menit':'Kecepatan 1\u00d7: 1 hari per detik';b1.setAttribute('aria-label',b1.title)}setSpeed(paused?0:1)};
 function rtResume(){var S_=J.getState();if(!S_||!S_.rt||S_.mp)return;if(S_.rtRun&&S_.rtT){var due=(Date.now()-S_.rtT)/RTMS;if(due>1095){S_.rtT=Date.now()-1095*RTMS;due=1095}setSpeed.keep=1;setSpeed(1);setSpeed.keep=0;if(due>=2)toast('Waktu nyata: '+Math.floor(due)+' hari berlalu saat Anda pergi, sedang dikejar.')}else{S_.rtT=Date.now()}}
-function setSpeed(s){document.body.classList.toggle('rt',rtOn());var b1_=document.querySelector('#speed button[data-s="1"]');if(b1_){b1_.title=rtOn()?'Waktu nyata: 1 bulan sekitar 15 menit':'Kecepatan 1\u00d7: 1 hari per detik'}var wasP_=paused;if(s===0){paused=true}else{paused=false;spd=rtOn()?RTS:Math.min(8,s)}var Sx_=J.getState();if(Sx_&&Sx_.rt&&!Sx_.mp){if(wasP_&&!paused&&!setSpeed.keep)Sx_.rtT=Date.now();Sx_.rtRun=paused?0:1}$('speed').classList.toggle('wait',paused&&!J.getState().day);var b=document.querySelectorAll('#speed button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',(+b[i].getAttribute('data-s'))===(paused?0:(rtOn()?1:spd)))}
+function setSpeed(s){document.body.classList.toggle('wnyata',rtOn());var b1_=document.querySelector('#speed button[data-s="1"]');if(b1_){b1_.title=rtOn()?'Waktu nyata: 1 bulan sekitar 15 menit':'Kecepatan 1\u00d7: 1 hari per detik'}var wasP_=paused;if(s===0){paused=true}else{paused=false;spd=rtOn()?RTS:Math.min(8,s)}var Sx_=J.getState();if(Sx_&&Sx_.rt&&!Sx_.mp){if(wasP_&&!paused&&!setSpeed.keep)Sx_.rtT=Date.now();Sx_.rtRun=paused?0:1}$('speed').classList.toggle('wait',paused&&!J.getState().day);var b=document.querySelectorAll('#speed button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',(+b[i].getAttribute('data-s'))===(paused?0:(rtOn()?1:spd)))}
 function renderHud(){var S=J.getState(),me=S.cos[J.me()],n30=S.net30.length?S.net30.reduce(function(a,b){return a+b},0)/S.net30.length:0;
  $('date').textContent=J.dateStr(S.day);$('ticker').textContent=S.log.length?J.dateStr(S.log[0].day)+' · '+S.log[0].text:'';$('cash').textContent=(me.cash<0?'−':'')+'Rp '+fm(Math.abs(me.cash));$('cash').className=me.cash<0?'bad':'';
  $('net').textContent=fmd(n30)+'/hari';$('net').className=n30<0?'bad':'ok';
@@ -3273,10 +3387,12 @@ function gChart(h){if(!h||h.length<2)return '<p class="note">Grafik muncul setel
  return '<svg class="chart" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Grafik kebutuhan dan pasokan">'+g+ln(1,'#7aa7ff',1.4)+ln(0,'#ffb547',1.6,true)+ln(2,'#36d399',1.2)+'</svg><div class="lg"><span><i style="background:#ffb547"></i>Kebutuhan</span><span><i style="background:#7aa7ff"></i>Pasokan tersedia</span><span><i style="background:#36d399"></i>Terlayani</span></div>'}
 function gridPRow(p,G,S){var c=S.cos[p.co],on=p.bl<=0&&!p.dead,pot=on?(p.pot||0):0,ld=pot>0.001?Math.min(100,(p.last||0)/pot*100):0,tag=p.dead?'<span class="pill bad">Rusak</span>':p.bl>0?'<span class="pill info">Dibangun '+Math.ceil(p.bl)+' hr</span>':p.mt>0?'<span class="pill warn">Perawatan</span>':p.out>0?'<span class="pill bad">Berhenti</span>':G.blk?'<span class="pill bad">Blackout</span>':'';
  return '<div class="prow'+(p.co===J.me()?' mine':'')+'"'+(p.co===J.me()?' data-act="gsel" data-id="'+p.id+'"':'')+'><div class="pr1"><b>'+pName(p)+'</b>'+tag+(p.off&&!p.dead&&p.bl<=0?'<span class="pill">Dimatikan</span>':'')+'</div><div class="pr2"><span>'+(on&&pot>0?'#'+(p.rank||'-')+' urutan':'')+'</span><span>'+(on?'Biaya BBM ±'+Math.round((p.mcv||0)*1000)+' Rp/kWh':'')+'</span><span>'+J.fmw(p.last||0)+' / '+J.fmw(pot)+' MW</span></div><div class="lbar"><i style="width:'+ld.toFixed(0)+'%;background:'+c.col+'"></i></div></div>'}
+function seaLine(g){var S=J.getState(),L=J.seaOfGrid?J.seaOfGrid(g):[];if(!L.length)return'';var G=S.grid[g]||{},x=G.xf||0;return'<div class="note"><b>Kabel laut:</b> '+L.length+' sambungan ke '+L.map(function(l){return GN(l.ga===g?l.gb:l.ga)}).join(', ')+(Math.abs(x)>.05?'. Saat ini '+(x>0?'mengirim ':'menerima ')+J.fmw(Math.abs(x))+' MW':'. Saat ini tidak ada kiriman')+'. Kabel saling membantu saat satu pulau kekurangan pasokan.</div>'}
+function netLine(g){var S=J.getState(),N=S.ng&&S.ng[g];if(!N)return'';var L=J.netLines(g),m=L.filter(function(l){return l.ld>1}).length,s=L.filter(function(l){return l.cls==='sutet'}).length;return'<div class="note"><b>Jaringan transmisi:</b> '+L.length+' saluran ('+s+' SUTET), rugi '+(N.loss*100).toFixed(1).replace('.',',')+'%'+(m?', <span class="bad">'+m+' saluran macet</span>':'')+'. Rugi saluran menambah kebutuhan jaringan.</div>'}
 function paintGrid(){var g=gOpen;if(!g)return;var S=J.getState(),G=S.grid[g];if(!G){gOpen=null;return}var D=G.D,A=G.A,sv=D-G.un,res=D>0?(A-D)/D:0,st=G.blk?'Blackout':A<D?'Kurang':A<D*1.15?'Ketat':'Cukup',cl=G.blk||A<D?'bad':A<D*1.15?'warn':'ok';
  var old=$('gmodal').querySelector('.gbox'),sc=old?old.scrollTop:0;
  var h='<div class="mbox gbox"><div class="ph"><b>'+esc(GN(g))+'</b><span class="pill '+cl+'">'+st+'</span></div>';
- h+='<div class="bsum"><div><span>Kebutuhan</span><b>'+J.fmw(D)+' MW</b></div><div><span>Pasokan tersedia</span><b>'+J.fmw(A)+' MW</b></div><div><span>Terlayani</span><b>'+J.fmw(sv)+' MW</b></div><div><span>Cadangan</span><b class="'+(res<0?'bad':res<.15?'warn':'ok')+'">'+(res>=0?'+':'−')+Math.abs(Math.round(res*100))+'%</b></div></div>'+gridMonHtml(g)+(stoGridLine(g)?'<div class="note"><b>'+stoGridLine(g)+'</b>. Baterai menutup kekurangan jaringan saat pasokan kurang, lalu diisi ulang dari surplus pembangkit atau dari jaringan sampai 90%.</div>':'');
+ h+='<div class="bsum"><div><span>Kebutuhan</span><b>'+J.fmw(D)+' MW</b></div><div><span>Pasokan tersedia</span><b>'+J.fmw(A)+' MW</b></div><div><span>Terlayani</span><b>'+J.fmw(sv)+' MW</b></div><div><span>Cadangan</span><b class="'+(res<0?'bad':res<.15?'warn':'ok')+'">'+(res>=0?'+':'−')+Math.abs(Math.round(res*100))+'%</b></div></div>'+gridMonHtml(g)+netLine(g)+seaLine(g)+(stoGridLine(g)?'<div class="note"><b>'+stoGridLine(g)+'</b>. Baterai menutup kekurangan jaringan saat pasokan kurang, lalu diisi ulang dari surplus pembangkit atau dari jaringan sampai 90%.</div>':'');
  if(G.un>.05)h+='<div class="wal"><div class="bad">Belum terlayani '+J.fmw(G.un)+' MW. '+(J.graceLeft(J.getState().cos[J.me()])>0?'Masa tenggang pemain baru, denda padam belum berlaku (sisa '+J.graceLeft(J.getState().cos[J.me()])+' hari).':'Perusahaan kena denda padam.')+'</div></div>';
  var cp=J.peakDemand(g),f1=J.fcDemand(g,60),f2=J.fcDemand(g,120),f3=J.fcDemand(g,365);
  var hs0=h.length;var dg_=J.dgOf(g),rr_=J.baseDem(g)>0?J.capReady(g)/J.baseDem(g):1;h+='<div class="note">Pengaruh pasokan pada pertumbuhan permintaan: <b>×'+dg_.toFixed(2).replace('.',',')+'</b> (daya siap ÷ kebutuhan = '+rr_.toFixed(2).replace('.',',')+'). Pasokan melimpah menarik industri dan menaikkan permintaan, kekurangan pasokan menahannya (batas 0,85 sampai 1,25).</div>';h+='<div class="note">Prakiraan permintaan puncak: <b>'+J.fmw(f1)+'</b> MW dalam 60 hari (PLTS/PLTG), <b>'+J.fmw(f2)+'</b> MW dalam 120 hari (PLTU/PLTP), <b>'+J.fmw(f3)+'</b> MW dalam 1 tahun ('+(f3>=cp?'+':'−')+Math.abs(Math.round((f3/cp-1)*1000)/10)+'%). Mulailah membangun sebelum angka ini terlampaui, karena mesin butuh waktu bangun.</div>';
@@ -3674,10 +3790,14 @@ function showVolc(v){var S=J.getState(),me=J.me(),er=S.act.some(function(e){retu
  var h='<div class="mbox ibox"><h2>Gunung '+esc(v[0])+'</h2><p class="note">'+(er?'<b class="bad">Sedang erupsi.</b> ':'Tidak sedang erupsi. ')+'Posisi '+Math.abs(v[1]).toFixed(2)+'°BT, '+Math.abs(v[2]).toFixed(2)+(v[2]<0?'°LS':'°LU')+'.</p><p>PLTP hanya bisa dibangun maksimal ±75 km dari gunung api. Bila gunung meletus: pembangkit dalam ±44 km berhenti 60–90 hari, dalam ±133 km berhenti 14–44 hari.</p>';
  if(near.length){h+='<h4>Pembangkit Anda dalam jangkauan erupsi:</h4><ul>';near.forEach(function(q){h+='<li>'+esc(J.plantName(q[0]))+' · '+Math.round(q[1])+' km</li>'});h+='</ul>'}else h+='<p class="note">Tidak ada pembangkit Anda dalam jangkauan erupsi.</p>';
  h+='<div class="cb"><button class="btn" data-act="closeInfo">Tutup</button></div></div>';$('imodal').innerHTML=h;$('imodal').className='show'}
-function cityHit(m){var best=null,bd=1e9;J.CITIES.forEach(function(c){if(!J.cityOn(c))return;var x=px(c.lon),y=py(c.lat),d=Math.hypot(x-m[0],y-m[1]);if(d<16&&d<bd){bd=d;best=c}});return best}
-function showCity(c){var S=J.getState(),I=J.cityInfo(c),G=S.grid[c.g]||{},h='<div class="mbox ibox"><h2>'+esc(c.n)+'</h2><div class="bsum"><div><span>Kebutuhan rata-rata</span><b>'+J.fmw(I.avg)+' MW</b></div><div><span>Kebutuhan puncak</span><b>'+J.fmw(I.peak)+' MW</b></div><div><span>Penduduk</span><b>'+(I.pop<1?Math.round(I.pop*1000)+' rb':I.pop.toFixed(1).replace('.',',')+' jt')+'</b></div><div><span>Porsi di '+GN(c.g)+'</span><b>'+Math.round(I.share*100)+'%</b></div></div>';
- h+='<p class="note">Kebutuhan kota = kebutuhan jaringan '+GN(c.g)+' dibagi menurut jumlah penduduk dari '+I.n+' kota yang sudah aktif. Jaringan saat ini: kebutuhan '+J.fmw(G.D||0)+' MW, pasokan '+J.fmw(G.A||0)+' MW.</p>';
+function cityHit(m){var best=null,bd=1e9;J.CITIES.forEach(function(c){if(!J.cityOn(c)||!cityVis(c))return;var x=px(c.lon),y=py(c.lat),d=Math.hypot(x-m[0],y-m[1]);if(d<16&&d<bd){bd=d;best=c}});return best}
+function showCity(c){var S=J.getState(),I=J.cityInfo(c),G=S.grid[c.g]||{},h='<div class="mbox ibox"><h2>'+esc(c.n)+'</h2><div class="bsum"><div><span>Kebutuhan rata-rata</span><b>'+J.fmw(I.avg)+' MW</b></div><div><span>Kebutuhan puncak</span><b>'+J.fmw(I.peak)+' MW</b></div><div><span>Penduduk</span><b>'+(I.pop<1?Math.round(I.pop*1000)+' rb':I.pop.toFixed(1).replace('.',',')+' jt')+'</b></div><div><span>Porsi di '+GN(c.g)+'</span><b>'+Math.round(I.share*100)+'%</b></div><div><span>Kelas kota</span><b>'+J.TIERN[I.tier]+'</b></div><div><span>Sektor</span><b>'+I.sec+'</b></div><div><span>Intensitas listrik</span><b>×'+I.ind.toFixed(1).replace('.',',')+'</b></div></div>';
+ h+='<p class="note">Kebutuhan kota = kebutuhan jaringan '+GN(c.g)+' dibagi menurut penduduk dan sektor (industri dan tambang memakai lebih banyak listrik per penduduk) dari '+I.n+' kota yang sudah aktif. Jaringan saat ini: kebutuhan '+J.fmw(G.D||0)+' MW, pasokan '+J.fmw(G.A||0)+' MW.</p>';
  var near=S.plants.filter(function(p){return p.g===c.g&&p.bl<=0&&!p.dead}).map(function(p){return{p:p,d:J.dist(p.lon,p.lat,c.lon,c.lat)*111}}).sort(function(a,b){return a.d-b.d}).slice(0,5);
+ if(I.sd)h+='<p class="note"><b>'+I.sec+'.</b> '+I.sd+'</p>';
+ var sl=(J.seaLines?J.seaLines():[]).filter(function(l){return l.a===c||l.b===c});if(sl.length){h+='<h4>Kabel laut</h4><div class="plist">';sl.forEach(function(l){var o=l.a===c?l.b:l.a,ld=Math.round(l.ld*100);h+='<div class="prow"><div class="pr1"><b>'+esc(o.n)+'</b></div><div class="own">SKLT'+(l.n>1?' ×'+l.n:'')+' · '+GN(o.g)+'</div><div class="pr2"><span>'+l.km+' km</span><span>'+J.fmw(l.cap)+' MW</span><span class="'+(ld>100?'bad':ld>70?'warn':'ok')+'">Beban '+ld+'%</span></div></div>'});h+='</div>'}
+ var ln=J.netOfCity?J.netOfCity(c):[];if(ln.length){h+='<h4>Saluran</h4><div class="plist">';ln.forEach(function(l){var o=l.a===c?l.b:l.a,cl=J.LCLS[l.cls],ld=Math.round(l.ld*100);h+='<div class="prow"><div class="pr1"><b>'+esc(o.n)+'</b></div><div class="own">'+cl.n+(l.n>1?' ×'+l.n:'')+' · '+cl.kv+'</div><div class="pr2"><span>'+l.km+' km</span><span>'+J.fmw(l.cap)+' MW</span><span class="'+(ld>100?'bad':ld>70?'warn':'ok')+'">Beban '+ld+'%</span></div></div>'});h+='</div><p class="note">Saluran dibangun regulator mengikuti kebutuhan. Sambungan pembangkit ke gardu terdekat jadi tanggungan pemilik.</p>'}
+
  h+='<h4>Pembangkit terdekat</h4>';if(!near.length)h+='<p class="note">Belum ada pembangkit di jaringan ini.</p>';else{h+='<div class="plist">';near.forEach(function(o){var p=o.p,cc=S.cos[p.co];h+='<div class="prow"><div class="pr1"><i class="dot" style="background:'+cc.col+'"></i><b>'+pName(p)+'</b></div><div class="own" style="color:'+cc.col+'">'+esc(cc.name)+(p.co===J.me()?' (Anda)':'')+'</div><div class="pr2"><span>'+Math.round(o.d)+' km</span><span></span><span>'+J.fmw(p.last||0)+' MW</span></div></div>'});h+='</div>'}
  h+='<div class="cb"><button class="btn ghost" data-act="cityGrid" data-g="'+c.g+'">Lihat jaringan</button> <button class="btn" data-act="closeInfo">Tutup</button></div></div>';$('imodal').innerHTML=h;$('imodal').className='show'}
 function isoRows(keys,c){var h='';keys.forEach(function(k){var I=J.ISOS[k],have=c.iso&&c.iso[k],cost=Math.round(I.cost*J.sf(J.yNow())*10)/10,hv=c.iso&&c.iso[k]?J.isoHas(c,k):false,ex=hv?J.isoExp(c,k):0,lf=hv?ex-J.getState().day:0,can=!hv||lf<=J.ISOWARN,ren=hv&&can,rq=(hv&&!can)?null:J.isoReq(k),cost=ren?Math.round(cost*J.ISOREN[k]*10)/10:cost;h+='<div class="arow"><div class="ab"><div class="ah"><b>'+I.n+'</b>'+(hv?'<span class="pill ok">Berlaku '+(Math.round(lf/36.5)/10)+' th</span>':'')+'</div><div class="am">'+I.d+'</div>'+(J.isoaOn()?'<label class="chk"><input type="checkbox" data-iak="'+k+'"'+(c.ia||(c.iak&&c.iak[k])?' checked':'')+'> Otomatis: ambil dan perpanjang (+'+Math.round(J.ISOAF*100)+'% biaya)</label>':'')+(hv?'<div class="am"><b>Berlaku sampai '+J.dateStr(ex)+'</b></div>':'')+(rq?'<div class="am'+(rq.ok?'':' warn')+'">Butuh staf '+J.HRN[rq.b]+' Lv '+rq.need+' (sekarang '+rq.have+')'+(rq.ok?' ✔':'')+'</div>':'')+(hv&&!can?'<div class="am">Masa berlaku '+J.ISOYR[k]+' tahun. Perpanjangan dibuka '+J.ISOWARN+' hari sebelum habis.</div>':'<button class="btn sm" data-act="iso" data-id="'+k+'"'+(c.cash>=cost&&(!rq||rq.ok)?'':' disabled')+'>'+(ren?'Perpanjang · ':'Ambil · ')+fm(cost)+'</button>')+'</div></div>'});return h}
