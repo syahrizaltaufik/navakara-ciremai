@@ -233,7 +233,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1797869210";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1797891520";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -552,7 +552,7 @@ function clearObj(o){for(var k in o)delete o[k]}
 var MTY={arch:{n:'Kepulauan & Pesisir',d:'Banyak pulau terpisah. Angin dan surya kuat, bahan bakar lewat laut.',n0:6,nr:3,sz:[[5.5,8,2.2,3.4],[4,5.8,1.6,2.5],[3.2,5,1.5,2.6]],xs:[1.4,3,.7,1.5],nv:[5,5],rm:1,dm:1,cap:0,sun:.08,hn:1,pOff:.5,coal:6,gas:6,oil:3},
  plain:{n:'Dataran & Sungai',d:'Daratan besar, banyak sungai dan cekungan batubara. Biaya bangun murah.',n0:3,nr:2,sz:[[7,9.5,3,4],[5,7,2.2,3.2],[3.8,5.5,1.8,2.8]],xs:[2.2,3.8,1.1,2],nv:[3,3],rm:.5,dm:1.2,cap:-.08,sun:0,hn:2,pOff:.25,coal:12,gas:8,oil:4},
  mount:{n:'Pegunungan & Dataran Tinggi',d:'Banyak gunung berapi dan lembah. PLTP dan PLTA kuat, bahan bakar jauh.',n0:4,nr:2,sz:[[5.2,7.5,2.2,3.3],[4.2,6,1.8,2.7],[3.4,5.2,1.6,2.5]],xs:[2,3.5,1,1.9],nv:[9,5],rm:1.35,dm:.85,cap:.1,sun:.05,hn:1,pOff:.15,coal:5,gas:3,oil:2}};
-var THEMES={trop:{n:'Tropis Basah',d:'Hujan lebat. PLTA kuat, surya lebih lemah.',rain:1.25,hyd:1.25,sun:.88,wind:1},kering:{n:'Musim Kering',d:'Surya dan angin kuat. PLTA sering kekurangan air.',rain:.75,hyd:.75,sun:1.15,wind:1.1},batubara:{n:'Kaya Batubara',d:'Sumber batubara dua kali lebih banyak dan lebih murah.'},cincin:{n:'Cincin Api',d:'Banyak gunung berapi. Panas bumi melimpah.'},bbm:{n:'BBM Langka',d:'Sumber minyak sedikit. Harga bahan bakar naik 30%.'},kota:{n:'Kota Raksasa',d:'Permintaan listrik 35% lebih tinggi.'}};
+var THEMES={trop:{n:'Tropis Basah',d:'Hujan lebat. PLTA kuat, surya lebih lemah.',rain:1.25,hyd:1.25,sun:.88,wind:1},kering:{n:'Musim Kering',d:'Surya dan angin kuat. PLTA sering kekurangan air.',rain:.75,hyd:.75,sun:1.15,wind:1.1},batubara:{n:'Kaya Batubara',d:'Sumber batubara dua kali lebih banyak dan lebih murah.'},cincin:{n:'Cincin Api',d:'Banyak gunung berapi. Panas bumi melimpah.'},bbm:{n:'BBM Langka',d:'Sumber minyak sedikit. Harga bahan bakar naik 30%.'},kota:{n:'Kota Raksasa',d:'Permintaan listrik 35% lebih tinggi. Kota lebih banyak dan jauh lebih besar, beban terpusat di kota-kota raksasa.'}};
 function genMap(seed,opt){
  var legacy=!opt;opt=opt||{};var T=MTY[opt.type]?opt.type:'arch',TH=THEMES[opt.theme]?opt.theme:'',TY=MTY[T];
  var rng=mb((seed>>>0)||1),R=function(a,b){return a+rng()*(b-a)},used={},N=legacy?5+Math.floor(rng()*3):TY.n0+Math.floor(rng()*TY.nr),szb=legacy?[[6.5,9,2.6,3.8],[4.5,6.5,1.6,2.6],[3.5,5.5,1.6,2.8]]:TY.sz,sz=szb.map(function(a){return [R(a[0],a[1]),R(a[2],a[3])]}),i,k,xs=legacy?[1.8,3.4,.9,1.8]:TY.xs;
@@ -613,18 +613,19 @@ function genMap(seed,opt){
   function pickName(k,old){var q=CITY_DB[k].filter(function(x){return !used[x]});if(!q.length)return old==='~'?genName(rc,used):old;var nm=q[Math.floor(rc()*q.length)];used[nm]=1;return nm}
   function near(list,x,y,xi,yi,max,pred){var b=null,bd=max;list.forEach(function(f){if(pred&&!pred(f))return;var d=dist(x,y,f[xi],f[yi]);if(d<bd){bd=d;b=f}});return b}
   /* kota tambahan: sedang dan kecil, untuk hierarki SUTET (kota besar) dan SUTT (kota sedang dan kecil) */
-  mains.forEach(function(o){var tgt=o.rx>5?11:o.rx>3?8:o.rx>1.8?5:3,have=cities.filter(function(c){return c.g===o.key}).length,tot=grids[o.key].d;
+  mains.forEach(function(o){var tgt=Math.round((o.rx>5?11:o.rx>3?8:o.rx>1.8?5:3)*(TH==='kota'?1.5:1)),have=cities.filter(function(c){return c.g===o.key}).length,tot=grids[o.key].d;
    for(var t=0,added=0;added<tgt-have&&t<500;t++){var x=o.x+(rc()*2-1)*o.rx*1.1,y=o.y+(rc()*2-1)*o.ry*1.1;if(!inLand(x,y,o.key,.25))continue;var okp=true;for(var q=0;q<cities.length;q++)if(dist(x,y,cities[q].lon,cities[q].lat)<.5){okp=false;break}if(!okp)continue;
     var gy=grids[o.key].y0;cities.push({n:'~',g:o.key,lon:+x.toFixed(2),lat:+y.toFixed(2),big:false,pop:Math.max(.03,+(tot/100*(.12+.2*rc())).toFixed(2)),y0:Math.min(2018,gy+10+Math.floor(rc()*50))});added++}});
   gkeys.forEach(function(g){var cs=cities.filter(function(c){return c.g===g}).sort(function(a,b){return b.pop-a.pop});
    cs.forEach(function(c,rank){var coast=!inLand(c.lon,c.lat,g,.6),k;
     var mine=near(fuel,c.lon,c.lat,2,3,1.1,function(f){return f[1]==='coal'&&f[0].indexOf('Depo ')!==0}),gas=near(fuel,c.lon,c.lat,2,3,1.1,function(f){return(f[1]==='gas'||f[1]==='oil')&&f[0].indexOf('Depo ')!==0}),vol=near(volc,c.lon,c.lat,1,2,.9);
-    if(rank===0)k=grids[g].d>=45?'metro':coast?'pelabuhan':'kampus';
+    if(TH==='kota'&&rank<2&&grids[g].d>=30)k='metro';
+    else if(rank===0)k=grids[g].d>=45?'metro':coast?'pelabuhan':'kampus';
     else if(rank===1&&coast)k='pelabuhan';
     else if(mine)k='tambang';else if(gas)k='migas';else if(vol)k='wisata';else if(coast)k='pelabuhan';
     else{var r=rc();k=r<.3?'industri':r<.5?'kampus':'agraris'}
     var K=KLAS[k],old=c.n;c.k=k;c.n=pickName(k,old);if(c.n!==old)ren[old]=c.n;
-    c.pop=Math.max(.05,+(c.pop*K.pm/(c.big?1.2:.4)*(c.big?1.2:.4)).toFixed(2));c.ind=+(K.ind*(.9+.2*rc())).toFixed(2);c.gx=+(K.gx*(.95+.1*rc())).toFixed(2);
+    c.pop=Math.max(.05,+(c.pop*K.pm/(c.big?1.2:.4)*(c.big?1.2:.4)*(TH==='kota'?[2.2,1.6,1.3][rank]||1:1)).toFixed(2));c.ind=+(K.ind*(.9+.2*rc())).toFixed(2);c.gx=+(K.gx*(.95+.1*rc())).toFixed(2);
     if(rank>0&&(k==='tambang'||k==='migas')){var src=k==='tambang'?mine:gas;if(src)c.y0=Math.min(2010,Math.max(c.y0,src[4]-3))}})});
   fuel.forEach(function(f){var m=/^Depo (.+)$/.exec(f[0]);if(m&&ren[m[1]])f[0]='Depo '+ren[m[1]]})})();
  /* nama gunung, sungai, dan danau: nama dunia yang diplesetkan (rng terpisah, peta tidak berubah) */
@@ -746,7 +747,7 @@ function cityOn(c){return yNow()>=(c.y0||1945)}
 function cHash(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return (h%1000)/1000}
 function cityGx(c){var p=c.pop||.1,K=KLAS[c.k],b=c.gx||(K?K.gx:(p<.5?1.3:p<2?1.1:.9));return b*(.92+.16*cHash(c.n))}
 function popOf(c){return (c.pop||.1)*Math.pow(dgrow(yNow()),.45*cityGx(c))}
-function cityTier(c){if(c.cap)return 1;var n=0,r=0,p=c.pop||0;for(var i=0;i<CITIES.length;i++){var x=CITIES[i];if(x.g!==c.g)continue;n++;if(x!==c&&((x.pop||0)>p||((x.pop||0)===p&&x.n<c.n)))r++}var f=n?r/n:0;return r<Math.max(1,Math.ceil(n*.2))?1:f<.55?2:3}
+function cityTier(c){if(c.cap)return 1;var n=0,r=0,p=c.pop||0;for(var i=0;i<CITIES.length;i++){var x=CITIES[i];if(x.g!==c.g)continue;n++;if(x!==c&&((x.pop||0)>p||((x.pop||0)===p&&x.n<c.n)))r++}var f=n?r/n:0;return r<Math.max(1,Math.ceil(n*.25))?1:f<.55?2:3}
 var TIERN={1:'Ibu kota provinsi',2:'Kota sedang',3:'Kota kecil'};
 function cityInd(c){return c.ind||(c.big?1.15:1)}
 function cityW(c){return popOf(c)*cityInd(c)}
@@ -2992,7 +2993,7 @@ function drawNet(S,t,k){
  S.plants.forEach(function(p){if(p.bl>0&&p.co!==J.me())return;if(layers.hid[p.co])return;var c=nearCity(p);if(!c)return;var me=p.co===J.me()||p.id===selId;cx.beginPath();cx.moveTo(px(p.lon),py(p.lat));cx.lineTo(px(c.lon),py(c.lat));cx.setLineDash([3,3]);cx.strokeStyle=me?S.cos[p.co].col:'rgba(60,70,90,.45)';cx.lineWidth=me?1.8:1;cx.globalAlpha=me?.95:.8;cx.stroke();if(p.bl<=0&&!p.dead&&(p.last||0)>1e-3){cx.setLineDash([2,6]);cx.lineDashOffset=-animT*24;cx.strokeStyle='rgba(196,227,38,.95)';cx.lineWidth=2;cx.globalAlpha=1;cx.stroke()}cx.setLineDash([]);cx.lineDashOffset=0;cx.globalAlpha=1});
 }
 var TCACHE={};function tierOf(c){var kk=c.g+'|'+c.n+'|'+c.pop,t=TCACHE[kk];if(!t){t=TCACHE[kk]=J.cityTier(c)}return t}
-function cityVis(c){return tierOf(c)===1||view.z>DZ0}
+function cityVis(c){var t=tierOf(c);return t===1||(t===2?view.z>DZ0-5.5:view.z>DZ0)}
 function drawCities(k,zf){
  var ez=view.z*growG,big=ez>=2.1,all=ez>=3.2;
  J.CITIES.forEach(function(c){if(!J.cityOn(c)||!cityVis(c))return;var x=px(c.lon),y=py(c.lat);if(x<-30||y<-10||x>CW+30||y>CH+10)return;var t1=tierOf(c)===1,m=t1||c.big||MAJOR[c.n];
