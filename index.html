@@ -233,7 +233,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1797936956";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1797943236";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -3658,7 +3658,7 @@ var KSOP={};document.addEventListener('toggle',function(e){var t=e.target;if(t&&
   var d=document.createElement('details');d.className='rg ks';d.innerHTML='<summary>Keterangan</summary>';var tp_=e.closest('[id^="p-"]'),kk_=(tp_?tp_.id:'')+'|'+e.textContent.trim().slice(0,40);d.setAttribute('data-kk',kk_);if(KSOP[kk_])d.open=true;if(e.style.display==='none'){d.style.display='none';d.setAttribute('data-hh','1')}par.insertBefore(d,e);d.appendChild(e)})}catch(x){}}
  function sched(){if(!tm)tm=setTimeout(scan,60)}
  document.addEventListener('click',function(ev){var n=ev.target.closest&&ev.target.closest('.note.kn');if(n&&!ev.target.closest('button,a,input,select'))n.classList.toggle('open')});
- new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});sched()})();
+ new MutationObserver(function(){scan()}).observe(document.body,{childList:true,subtree:true});sched()})();
 var bxSel=null;
 function bxSlider(k,id,V,mx,val,lbl){var mn=5,pr=Math.round(V*(val/100)*(k==='buy'?1+J.BX_SPR:1-J.BX_SPR)*100)/100;return '<div class="bxs"><input type="range" class="bxr" data-k="'+k+'" data-id="'+id+'" data-v="'+V+'" min="'+mn+'" max="'+Math.max(mx,mn)+'" step="5" value="'+val+'"><div class="bxl"><span><b>'+val+'%</b> · '+fm(pr)+'</span><button class="btn sm" data-act="'+(k==='buy'?'bxPick':'bxSell')+'" data-id="'+id+'">'+lbl+'</button></div></div>'}
 document.addEventListener('input',function(e){var el=e.target;if(!el||!el.classList||!el.classList.contains('bxr'))return;var v=+el.value,V=+el.getAttribute('data-v'),k=el.getAttribute('data-k'),pr=Math.round(V*(v/100)*(k==='buy'?1+J.BX_SPR:1-J.BX_SPR)*100)/100,sp=el.parentNode.querySelector('.bxl span');if(sp)sp.innerHTML='<b>'+v+'%</b> · '+fm(pr)});
