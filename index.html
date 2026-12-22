@@ -233,7 +233,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1797914472";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1797933751";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -1526,10 +1526,10 @@ function ipoAI(){var d=dateOf(S.day),y=d.getUTCFullYear(),q=Math.floor(d.getUTCM
   if(!o.ok||o.V<=0||ipoH(c.id*13,qk+57)>=.3)return;
   var pc=[.1,.2,.3][Math.floor(ipoH(c.id,qk+3)*3)],pr=Math.round(o.V*pc*(1-IPO_FEE)*100)/100;ipoPut(c,pc,pr,o.V);
   noteFor(ME,'IPO: '+c.name+' melepas '+Math.round(pc*100)+'% saham perusahaannya ke bursa. Lihat di Bank, Bursa saham.','ok')});
- S.cos.forEach(function(b){if(b.h||b.bk||b.gone||b.mn)return;var done=0;
+ S.cos.forEach(function(b){if(b.h||b.bk||b.gone)return;var done=0;
   S.cos.forEach(function(t){if(done||t.id===b.id||t.gone||!t.ipo)return;var o=ipoInfo(t.id),f=.05;if(!o||o.V<=0||o.base<=0)return;var held=(b.hs&&b.hs[t.id]&&b.hs[t.id].f)||0;if(held+f>BOT_HOLD+1e-9)return;
    var botH=0;S.cos.forEach(function(x){if(!x.h&&x.hs&&x.hs[t.id])botH+=x.hs[t.id].f});if(botH+f>t.ipo.pct*BOT_FLOAT+1e-9)return;if(o.float-o.held<f-1e-9)return;
-   var pr=Math.round(o.V*f*(1+BX_SPR)*100)/100;if(b.cash<pr*5||o.base/(o.V*(1+BX_SPR))<.05)return;if(ipoH(b.id*31+t.id,qk+211)>=.12)return;
+   var pr=Math.round(o.V*f*(1+BX_SPR)*100)/100;if(b.cash<pr*(b.mn?8:3)||o.base/(o.V*(1+BX_SPR))<.025)return;if(ipoH(b.id*31+t.id,qk+211)>=.3)return;
    b.cash-=pr;ipoLog(b,'buy',pr);ipoInj(t,pr);b.hs=b.hs||{};var h=b.hs[t.id]||(b.hs[t.id]={f:0,c:0,dv:0,d:S.day});h.f=Math.round((h.f+f)*1000)/1000;h.c=Math.round((h.c+pr)*100)/100;h.d=S.day;done=1;
    if(t.id===ME)note(b.name+' membeli '+Math.round(f*100)+'% saham perusahaan Anda.','info')})})}
 
