@@ -221,7 +221,7 @@ header #speed,header .hbtns{gap:5px}
 .ftk{display:grid;gap:4px}
 .ftl{display:flex;gap:8px;align-items:flex-start;font-size:13px;opacity:1!important}
 .ftl input{margin-top:3px}
-.ftc label{font-size:13px;opacity:.9;font-weight:600}.fti{display:inline-block;width:1.4em;text-align:center}
+.ftc label{font-size:13px;opacity:.9;font-weight:600}.fti{display:inline-block;width:1.4em;text-align:center}.lr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.08)}.lr b{font-weight:700;text-align:right}.ld{margin:6px 0 2px;border:1px solid var(--line,#ccc);border-radius:10px;padding:4px 8px}.ldr{display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.35;padding:2px 0}.ldr i{font-style:normal;width:1.4em;text-align:center;flex:none}
 .ftc>*,.ftk>*,.ftr>*{min-width:0}
 .ftc,.ftk{grid-template-columns:minmax(0,1fr)}
 .arow .ab{overflow-wrap:anywhere}
@@ -728,7 +728,7 @@ function landStep(){if(!S.land)S.land={};var ks;
   if(!A.ap.length){delete S.lapp[k];return}
   var pl=k.split(','),lon=(+pl[0]+.5)*GC,lat=(+pl[1]+.5)*GC,base=landRentNow(lon,lat)||.05;
   if(A.ph==='a'){if(!A.j&&R()<.012*(1+Math.min(6,base*6))){var bots=S.cos.filter(function(c){return !c.h&&!c.gov&&!c.gone&&!c.bk&&c.cash>base*4&&A.ap.indexOf(c.id)<0});if(bots.length){var bt=bots[Math.floor(R()*bots.length)];A.ap.push(bt.id);A.bid[bt.id]=base;A.val[bt.id]=base*(1.4+R()*1.2);A.j=1}}
-   if(S.day>=A.end){if(A.ap.length===1){var q=A.ap[0];if(!lAward(k,q,base))nLand(q,k,'Pengajuan sewa lahan batal: kas tidak cukup.');delete S.lapp[k]}else{A.ph='b';A.end=S.day+180;A.ap.forEach(function(q){nLand(q,k,'Lahan yang Anda ajukan diperebutkan beberapa pemain. Lelang berjalan 6 bulan di tab Bank, bagian Sewa lahan.')})}}}
+   if(S.day>=A.end){if(A.ap.length===1){var q=A.ap[0];if(!lAward(k,q,base))nLand(q,k,'Pengajuan sewa lahan batal: kas tidak cukup.');delete S.lapp[k]}else{A.ph='b';A.end=S.day+90;A.ap.forEach(function(q){nLand(q,k,'Lahan yang Anda ajukan diperebutkan beberapa pemain. Lelang berjalan 3 bulan di tab Bank, bagian Sewa lahan.')})}}}
   else{A.ap.forEach(function(q){var c=S.cos[q];if(c.h)return;if(R()<.03){var mx=0;A.ap.forEach(function(z){mx=Math.max(mx,A.bid[z]||0)});var nb=mx*(1.04+R()*.1);if((A.bid[q]||0)<mx&&nb<=A.val[q]&&c.cash>nb)A.bid[q]=nb}});
    if(S.day>=A.end){var order=A.ap.slice().sort(function(x,y){return(A.bid[y]||0)-(A.bid[x]||0)}),won=false;order.forEach(function(q){if(!won&&lAward(k,q,A.bid[q])){won=true;A.ap.forEach(function(z){if(z!==q)nLand(z,k,'Anda kalah lelang lahan. Pemenang menawar '+fmM(A.bid[q])+'.')})}});delete S.lapp[k]}}})}
  Object.keys(S.land).forEach(function(k){var L=S.land[k],c=S.cos[L.co];if(!c||c.gone){delete S.land[k];return}
@@ -4462,33 +4462,36 @@ function endDrag(e){clearTimeout(probeT);if(probe&&e&&e.pointerId===probe.id){va
 cv.addEventListener('wheel',function(e){e.preventDefault();var m=mapPos(e);zoomAt(e.deltaY<0?1.25:.8,m[0],m[1])},{passive:false});
 function placeAt(ll){
  if(relocId){var rp=myP(relocId);if(!rp){relocId=null;return true}var rs_=J.site(rp.t,ll[0],ll[1]);if(!rs_.ok){toast(rs_.why,'warn');return true}var rq_=J.relocQ(rp,ll[0],ll[1],J.relocModes(rp,rs_)[0]);if(!rq_.ok){toast(rq_.msg,'warn');return true}showReloc(rp,ll[0],ll[1]);return true}
- if(build){var s=J.site(build,ll[0],ll[1]);if(!s.ok){if(s.land&&s.land.need){var lx=ll[0],ly=ll[1];askOpen('Ajukan sewa lahan?','<p>Lahan 10×10 km ini belum disewa. Sewa tahun pertama <b>'+fm(s.land.rent)+'</b>, dibayar saat disetujui. Anda bisa membangun hingga 4 bangunan di sini, dan hanya Anda yang boleh membangun.</p><p class="am">Pengajuan diproses 30 hari. Bila hanya Anda yang mengajukan, sewa langsung disetujui. Bila ada pemain lain yang ikut, dilanjutkan lelang 6 bulan.</p>'+landDet(J.landInfo(lx,ly)),'Ajukan sewa',function(){var r=J.applyLand(lx,ly);toast(r.msg,r.ok?'ok':'warn')});return true}toast(s.why,'warn');return true}var sc_=J.slotC(ll[0],ll[1]),s2_=J.site(build,sc_[0],sc_[1]);if(s2_.ok){ll=sc_;s=s2_}pending={t:build,lon:ll[0],lat:ll[1],s:s};showConfirm();return true}
+ if(build){var s=J.site(build,ll[0],ll[1]);if(!s.ok){if(s.land&&s.land.need){var lx=ll[0],ly=ll[1];askOpen('Ajukan sewa lahan?','<p>Lahan 10×10 km ini belum disewa. Sewa tahun pertama <b>'+fm(s.land.rent)+'</b>, dibayar saat disetujui. Anda bisa membangun hingga 4 bangunan di sini, dan hanya Anda yang boleh membangun.</p><p class="am">Pengajuan diproses 30 hari. Bila hanya Anda yang mengajukan, sewa langsung disetujui. Bila ada pemain lain yang ikut, dilanjutkan lelang 3 bulan.</p>'+landDet(J.landInfo(lx,ly)),'Ajukan sewa',function(){var r=J.applyLand(lx,ly);toast(r.msg,r.ok?'ok':'warn')});return true}toast(s.why,'warn');return true}var sc_=J.slotC(ll[0],ll[1]),s2_=J.site(build,sc_[0],sc_[1]);if(s2_.ok){ll=sc_;s=s2_}pending={t:build,lon:ll[0],lat:ll[1],s:s};showConfirm();return true}
  return false}
-function landDet(I){var D=I.det;if(!D)return '';var r=function(a,b){return '<div class="fi"><span>'+a+'</span><b>'+b+'</b></div>'},x=D.coal&&D.coal.loss!=null?D.coal:D.gas&&D.gas.loss!=null?D.gas:D.hydro&&D.hydro.loss!=null?D.hydro:null,h='<h4>Kondisi lokasi</h4>',f1=function(v){return v.toFixed(2).replace('.',',')};
- if(!x)return '';h+=r('Rugi transmisi','±'+Math.round(x.loss*100)+'% ('+(x.dCity*111).toFixed(0)+' km ke '+esc(x.city)+')');
- var fu=function(nm,q){return q&&q.fuelM!=null?r('BBM '+nm,q.fsrc?esc(q.fsrc)+', '+(q.fd*111).toFixed(0)+' km'+(q.fsea?' (lewat laut)':'')+' · biaya ×'+f1(q.fuelM):'Belum ada sumber · biaya ×'+f1(q.fuelM)):''};
- h+=fu('batubara',D.coal)+fu('gas',D.gas);
- var q=D.hydro;if(q&&q.hname!=null&&q.hq!=null){h+=r('Debit air',q.hname?esc(q.hname)+', '+(q.hd*111).toFixed(0)+' km · debit ×'+f1(q.hq)+(q.hd>.3?' (terlalu jauh untuk PLTA)':''):'Tidak ada sungai atau danau dekat')+(q.wl!=null&&q.hname?r('Retribusi air','Rp '+Math.round(q.wl*1000)+'/kWh'):'')}else h+=r('Debit air','Tidak ada sungai atau danau dekat');
- var q2=function(t){var z=D[t];return z&&z.g?z:null},z;
- if(x){h+=r('Medan',x.terr+(x.tf>1.12?' · biaya bangun ×'+f1(x.tf):' · mudah dibangun'))}
- if(z=q2('sun'))h+=r('Surya (PLTS)','Penyinaran '+(z.sunQ>=1.1?'sangat baik':z.sunQ>=.95?'baik':'sedang')+' (×'+f1(z.sunQ)+')');
- if(z=q2('wind'))h+=r('Angin (PLTB)',(z.coast?'pesisir, baik':'daratan, lemah')+' (×'+f1(z.windQ)+')');
- if(z=D.geo){if(z.vname)h+=r('Panas bumi (PLTP)','Gunung '+esc(z.vname)+', '+(z.dv*111).toFixed(0)+' km · uap ×'+f1(z.gq)+(z.ok?'':' (terlalu jauh)')+(z.haz?' · rawan erupsi':''))}
- if(z=D.tid){h+=r('Arus laut (PLTAL)',z.tname&&z.td!=null?esc(z.tname)+', '+(z.td*111).toFixed(0)+' km · arus ×'+f1(z.tq||1)+(z.ok?'':' (tidak memenuhi syarat pantai)'):'Tidak ada selat berarus kuat dekat')}
- if(z=D.bm)if(z.fuelM!=null)h+=r('Biomassa (PLTBm)','Limbah lokal · biaya BBM ×'+f1(z.fuelM));
- if(z=D.ws)if(z.city)h+=r('Sampah (PLTSa)',z.wcap!=null?esc(z.city)+': terpakai '+J.fmw(z.wused||0)+' dari ±'+J.fmw(z.wcap)+' MW':'Kota '+esc(z.city)+' terlalu kecil atau jauh');
- return h}
+function landDet(I){var D=I.det;if(!D)return '';var f1=function(v){return v.toFixed(2).replace('.',',')},km=function(v){return (v*111).toFixed(0)+' km'},o=[],z,q,
+ x=D.coal&&D.coal.loss!=null?D.coal:D.gas&&D.gas.loss!=null?D.gas:D.hydro&&D.hydro.loss!=null?D.hydro:null;
+ if(!x)return '';
+ var r=function(e,t){o.push('<div class="ldr"><i>'+e+'</i><span>'+t+'</span></div>')};
+ r('⚡','Rugi transmisi <b>±'+Math.round(x.loss*100)+'%</b> · '+km(x.dCity)+' ke '+esc(x.city));
+ if(x.terr)r('⛰️',esc(x.terr)+(x.tf>1.12?' · biaya bangun <b>×'+f1(x.tf)+'</b>':' · mudah dibangun'));
+ var fu=function(e,nm,q){if(q&&q.fuelM!=null)r(e,nm+': '+(q.fsrc?esc(q.fsrc)+' '+km(q.fd)+(q.fsea?' (laut)':''):'belum ada sumber')+' · BBM <b>×'+f1(q.fuelM)+'</b>')};
+ fu('🪨','Batubara',D.coal);fu('🔥','Gas',D.gas);
+ q=D.hydro;if(q&&q.hname!=null&&q.hq!=null&&q.hname)r('💧','Air: '+esc(q.hname)+' '+km(q.hd)+' · debit <b>×'+f1(q.hq)+'</b>'+(q.hd>.3?' · terlalu jauh':'')+(q.wl!=null?' · Rp '+Math.round(q.wl*1000)+'/kWh':''));else r('💧','Tidak ada sungai atau danau dekat');
+ var g=function(t){var w=D[t];return w&&w.g?w:null};
+ if(z=g('sun'))r('☀️','Surya: '+(z.sunQ>=1.1?'sangat baik':z.sunQ>=.95?'baik':'sedang')+' <b>×'+f1(z.sunQ)+'</b>');
+ if(z=g('wind'))r('💨','Angin: '+(z.coast?'pesisir':'daratan')+' <b>×'+f1(z.windQ)+'</b>');
+ if((z=D.geo)&&z.vname)r('🌋','Panas bumi: '+esc(z.vname)+' '+km(z.dv)+' · uap <b>×'+f1(z.gq)+'</b>'+(z.ok?'':' · terlalu jauh')+(z.haz?' · rawan erupsi':''));
+ if((z=D.tid)&&z.tname&&z.td!=null)r('🌊','Arus laut: '+esc(z.tname)+' '+km(z.td)+' · <b>×'+f1(z.tq||1)+'</b>'+(z.ok?'':' · tidak memenuhi syarat'));
+ if((z=D.bm)&&z.fuelM!=null)r('🌿','Biomassa · BBM <b>×'+f1(z.fuelM)+'</b>');
+ if((z=D.ws)&&z.city)r('♻️',z.wcap!=null?'Sampah: '+esc(z.city)+' terpakai '+J.fmw(z.wused||0)+' / ±'+J.fmw(z.wcap)+' MW':'Sampah: kota '+esc(z.city)+' terlalu kecil atau jauh');
+ return '<div class="ld">'+o.join('')+'</div>'}
 function landCard(ll){var I=J.landInfo(ll[0],ll[1]),S=J.getState(),me=J.me(),k=I.k,nm=k.replace(',','/');
  if(I.water){toast('Laut atau wilayah asing tidak bisa disewa.','info');return}
  if(I.nb&&I.owner<0&&!I.app){toast('Lahan ini tidak bisa dibangun pembangkit apa pun, jadi tidak bisa disewa. '+I.nb,'info');return}
  if(I.res&&I.owner<0){toast('Lahan ini berisi '+I.res+' (tambang atau kilang). Hanya perusahaan tambang atau kilang yang boleh menyewanya, bukan perusahaan pembangkit.','info');return}
- var row=function(a,b){return '<div class="fi"><span>'+a+'</span><b>'+b+'</b></div>'},h='',ok='OK',fn=function(){},no='Tutup',dis=0;
+ var row=function(a,b){return '<div class="lr"><span>'+a+'</span><b>'+b+'</b></div>'},h='',ok='OK',fn=function(){},no='Tutup',dis=0;
  var A=S.lapp&&S.lapp[k];
  if(I.owner===me){var L=S.land[k];h=row('Status','<span style="color:#1d8a4a">Disewa Anda</span>')+row('Slot bangunan',I.n+' / 4')+row('Sewa',fm(I.rent)+' / tahun')+row(I.late?'Tagihan dicabut':'Jatuh tempo',J.dateStr(I.late?L.ar+365:I.until))+row('Perpanjang otomatis',L.auto?'Aktif':'Mati');ok=I.late?'Bayar tunggakan':'Perpanjang sekarang';fn=function(){var r=J.renewLand(k);toast(r.ok?'Sewa dibayar dan diperpanjang.':r.msg,r.ok?'ok':'warn');renderPanels&&renderPanels(true)}}
  else if(I.owner>=0){h=row('Status','Disewa '+esc(I.name))+row('Slot bangunan',I.n+' / 4')+row('Sewa',fm(I.rent)+' / tahun')+row('Jatuh tempo',J.dateStr(I.until))+'<p class="am">Hanya penyewa yang boleh membangun di lahan ini.</p>'}
  else if(A&&A.ap.indexOf(me)>=0){var au=A.ph==='b',top=0;A.ap.forEach(function(q){top=Math.max(top,A.bid[q]||0)});h=row('Status',au?'Lelang berlangsung':'Pengajuan sewa Anda')+row(au?'Lelang selesai':'Keputusan',J.dateStr(A.end))+row('Peserta',A.ap.length)+(au?row('Tawaran Anda',fm(A.bid[me]||0))+row('Tertinggi',fm(top)):row('Sewa tahun pertama',fm(I.rent)));if(au){ok='Tawar +10%';fn=function(){var r=J.bidLand(k,Math.round(top*1.1*1000)/1000);toast(r.ok?'Tawaran dikirim.':r.msg,r.ok?'ok':'warn')};no='Tutup'}else{ok='Tarik pengajuan';fn=function(){var r=J.withdrawLand(k);toast(r.ok?'Pengajuan ditarik.':r.msg,r.ok?'ok':'warn')}}}
  else if(A){h=row('Status',A.ph==='b'?'Sedang dilelang':'Ada pengajuan sewa')+row(A.ph==='b'?'Lelang selesai':'Keputusan',J.dateStr(A.end))+row('Peserta',A.ap.length)+row('Sewa',fm(I.rent)+' / tahun');ok='Ikut mengajukan';fn=function(){var r=J.applyLand(ll[0],ll[1]);toast(r.msg,r.ok?'ok':'warn')}}
- else{h=row('Status','Belum disewa')+row('Sewa tahun pertama',fm(I.rent)+' / tahun')+row('Slot bangunan','0 / 4')+'<p class="am">Pengajuan diproses 30 hari. Bila hanya Anda yang mengajukan, sewa langsung disetujui. Bila ada pemain lain yang ikut, dilanjutkan lelang 6 bulan.</p>';ok='Ajukan sewa';fn=function(){var r=J.applyLand(ll[0],ll[1]);toast(r.msg,r.ok?'ok':'warn')}}
+ else{h=row('Belum disewa · 4 slot kosong','<span>'+fm(I.rent)+' / tahun</span>')+'<p class="am" style="margin:4px 0;font-size:12px">Diproses 30 hari. Bila hanya Anda yang mengajukan, langsung disetujui. Bila ada pesaing, lelang 3 bulan.</p>';ok='Ajukan sewa';fn=function(){var r=J.applyLand(ll[0],ll[1]);toast(r.msg,r.ok?'ok':'warn')}}
  askOpen('Lahan '+nm,h+(I.owner===me?'':landDet(I)),ok,fn,dis,no)}
 cv.addEventListener('click',function(e){if(dragMoved){dragMoved=false;return}var m=mapPos(e),ll=toLL(m[0],m[1]);
  if(placeAt(ll))return;
