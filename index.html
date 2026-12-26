@@ -1023,10 +1023,9 @@ function newGame(opts){
   weather:{},stress:{},grid:{},cos:[],plants:[],net30:[],peak:0,lastDay:null,spd:1,loans:[],nlid:1,hist:{m:[],acc:{rev:0,fuel:0,fix:0,mnt:0,pen:0,int:0,sv:0,tt:0}}};
  var k0=sf(yNow());
  GKEYS.forEach(function(g){S.weather[g]={sun:1,wind:1,hyd:1};S.stress[g]=.6;S.grid[g]={D:0,A:0,sv:[0,0,0,0],un:0,blk:false}});
- var rs4=STRATKEYS.slice().sort(function(){return R()-.5});COMPDEF.forEach(function(c,i){var sk=i?(CURMAP&&CURMAP.mode==='random'?rs4[i-1]:STORYSTRAT[i]):null,sd=sk?STRAT[sk]:null;S.cos.push({id:i,name:c.name,col:c.col,logo:c.logo,strat:sk,bias:sd?sd.bias:c.bias,mix:sd?sd.mix:c.mix,cash:(i?900:1200)*k0,price:i?1500+c.bias:1500,d:{rev:0,fuel:0,fix:0,mnt:0,pen:0,int:0,loan:0},util:[1,1,1,1,1,1,1],servedSum:0,availSum:0})});
+ var rs4=STRATKEYS.slice().sort(function(){return R()-.5});COMPDEF.forEach(function(c,i){var sk=i?(CURMAP&&CURMAP.mode==='random'?rs4[i-1]:STORYSTRAT[i]):null,sd=sk?STRAT[sk]:null;S.cos.push({id:i,name:c.name,col:c.col,logo:c.logo,strat:sk,bias:sd?sd.bias:c.bias,mix:sd?sd.mix:c.mix,cash:(i?900:1200)*k0,born:0,price:i?1500+c.bias:1500,d:{rev:0,fuel:0,fix:0,mnt:0,pen:0,int:0,loan:0},util:[1,1,1,1,1,1,1],servedSum:0,availSum:0})});
  S.cos[0].h=true;S.mn=null;mnInit();adopt();S.peak=S.cos[0].cash;
  if(opts.name)S.cos[0].name=String(opts.name).slice(0,28);if(opts.col)S.cos[0].col=opts.col;if(opts.logo!=null)S.cos[0].logo=opts.logo;
- GKEYS.forEach(function(g){var guard=0;while(guard++<14&&capOf(g)<peakDemand(g)*1.7){var c=S.cos[1+Math.floor(R()*3)],t=pickType(c),pos=randPos(t,g);if(!pos)continue;var av=availB(t,yNow());addPlant(c.id,t,pos[0],pos[1],true,{b:av[Math.floor(R()*av.length)],s:R()<.25?0:1})}});
  S.cos.forEach(function(c){c.d={rev:0,fuel:0,fix:0,mnt:0,pen:0,int:0,loan:0}});GKEYS.forEach(dispatchGrid);S.cos.forEach(function(c){c.d={rev:0,fuel:0,fix:0,mnt:0,pen:0,int:0,loan:0};c.servedSum=0;c.availSum=0;c.net=0});
  note(CURMAP.mode==='random'?'Tahun 1945. Sebuah negeri kepulauan baru berdiri. Listrik masih langka. Anda mendirikan perusahaan pembangkit baru, belum punya satu pun mesin.':'17 Agustus 1945. Indonesia merdeka. Listrik masih langka dan peninggalan zaman kolonial rusak. Anda mendirikan perusahaan pembangkit baru, belum punya satu pun mesin.','info');
  S.dir=null;S.prot=[];S.cy=Math.floor(yNow());S.cand=genCands(S.cy);S.ny=S.cy;
@@ -1630,7 +1629,8 @@ function dispatchGrid(g){var Yn=yNow();
  if(!S.gh)S.gh={};var gh=S.gh[g]||(S.gh[g]=[]);gh.push([+D.toFixed(2),+S.grid[g].A.toFixed(2),+(D-rem).toFixed(2)]);if(gh.length>90)gh.shift();
 }
 
-function compThink(c){
+function compThink(c){var o_=SCO;SCO=c.id;try{return compThink_(c)}finally{SCO=o_}}
+function compThink_(c){
  if(c.bk)return;
  var best=null,bestR=9,y=yNow(),k=sf(y);
  GKEYS.forEach(function(g){var r=capOf(g)/fcDemand(g,100);if(r<bestR){bestR=r;best=g}});
@@ -1654,14 +1654,16 @@ function botDz(t,tmw){var d=DZ[t];if(!d)return null;var y=yT(t,yNow()),dz=[],i;f
  dz[dz.length-1]=n;return dzValid(t,dz)?null:dz}
 function siteScore(t,s,ST,g){var G=GRIDS[g]||{},r=s.fuelM*(t==='sun'||t==='wind'?0:1)+.4*s.capM+(ST.zone?(s.zr||0)*.5:0);
  if(t==='sun')r-=((s.sunQ||1)*(G.sun||1)-1)*1.2;else if(t==='wind')r-=((s.windQ||1)-1)*1.2;else if(t==='geo')r-=((s.gq||1)-1)*1.2;else if(t==='coal')r+=((G.coal||1)-1)*.6;else if(t==='gas'||t==='mg')r+=((G.gas||1)-1)*.6;return r}
-function compThink2(c){
+function compThink2(c){var o_=SCO;SCO=c.id;try{return compThink2_(c)}finally{SCO=o_}}
+function compThink2_(c){
  if(c.bk)return;
  var D=dif(),best=null,bestR=9,y=yNow();
  GKEYS.forEach(function(g){var r=capOf(g)/fcDemand(g,100);if(r<bestR){bestR=r;best=g}});
  var ST=stOf(c),trig=ST.trig*(D>=3&&botDom()?1.1:1);if(bestR>trig)return;var shortage=bestR<1.05;if(c.cash<=0&&(!shortage||c.gov))return;
  var bt=null,bs=1e9,bpos=null,bsite=null,n,t,pos,s,tr;
- for(n=0;n<3;n++){t=pickType(c);pos=randPos(t,best);if(!pos&&(t==='geo'||t==='hydro')){t='dsl';pos=randPos(t,best)}if(!pos)continue;s=site(t,pos[0],pos[1]);if(!s.ok)continue;
-  for(tr=0;tr<9;tr++){var p2=randPos(t,best);if(!p2)continue;var s2=site(t,p2[0],p2[1]);if(s2.ok&&siteScore(t,s2,ST,best)<siteScore(t,s,ST,best)){s=s2;pos=p2}}
+ var own=[];if(!c.gov&&S.land)for(var lk in S.land){var LL=S.land[lk];if(LL.co!==c.id||LL.ar)continue;var ab=lk.split(','),cx=(+ab[0]+.5)*GC,cy=(+ab[1]+.5)*GC,il=landAt(cx,cy);if(il&&il.g===best&&cellCount(cx,cy)<4)own.push([cx,cy])}
+ for(n=0;n<3;n++){var uo=own.length>0&&R()<.7;t=pickType(c);if(uo){var oc=own[Math.floor(R()*own.length)];pos=slotC(oc[0],oc[1])}else{pos=randPos(t,best);if(!pos&&(t==='geo'||t==='hydro')){t='dsl';pos=randPos(t,best)}}if(!pos)continue;s=site(t,pos[0],pos[1]);if(!s.ok)continue;
+  for(tr=0;tr<(uo?0:9);tr++){var p2=randPos(t,best);if(!p2)continue;var s2=site(t,p2[0],p2[1]);if(s2.ok&&siteScore(t,s2,ST,best)<siteScore(t,s,ST,best)){s=s2;pos=p2}}
   var sc=siteScore(t,s,ST,best);if(sc<bs){bs=sc;bt=t;bpos=pos;bsite=s}}
  if(!bt)return;t=bt;pos=bpos;s=bsite;
  var av=availB(t,y),rs=R(),eg={b:av[Math.floor(R()*av.length)],s:rs<.25*(1-ST.big)?0:rs<1-ST.big*.9?1:2};
