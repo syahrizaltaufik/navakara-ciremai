@@ -236,7 +236,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798199329";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798476941";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -4374,7 +4374,7 @@ function mgProps(){var S=J.getState(),P=S.prop||[];var h='<h4>Usulan manajer'+(P
 function mgHtml(){var S=J.getState(),h=mgProps()+'<h4>Ringkasan manajer</h4>';
  h+='<div class="am">Efek manajer saat ini: '+mgFx(J.dirE())+'</div>'+mgBrf();
  J.MGK.forEach(function(k){var cur=(S.mgr||{})[k],pool=J.mgPool(k),t=MGD[k];
-  h+='<h4>'+J.MGN[k]+'</h4><p class="am" style="font-weight:700;font-size:1.05em">'+J.MGN[k]+'</p><p class="am">'+ico(t[0])+' '+(cur?'Menjabat: <b>'+esc(cur.name)+'</b>':'<b>Posisi kosong</b>')+'</p><p class="am">'+t[1]+'</p>';
+  h+='<h4>'+J.MGN[k]+'</h4><p class="am" style="font-weight:700;font-size:1.05em">'+J.MGN[k]+'</p><p class="am">'+ico(t[0])+' '+(cur?'Menjabat: <b>'+esc(cur.name)+'</b>':'<b>Posisi kosong</b>')+'</p>'+fold('mgd'+k,'Tugas manajer','<p class="note">'+t[1]+'</p>');
   if(cur)h+='<div class="dcard cur">'+mgBody(cur,k,true)+'<div class="ac"><button type="button" class="btn sm ghost" data-act="fireMgr" data-k="'+k+'" aria-label="Berhentikan '+esc(cur.name)+'">'+ico('trash')+'<span>Berhentikan</span></button></div></div>';
   h+='<div class="am"><b>'+(cur?'Ganti dengan':'Kandidat tahun ini')+'</b></div><div class="cand2">';
   pool.forEach(function(c){h+='<div class="dcard">'+mgBody(c,k,false)+'<div class="ac"><button type="button" class="btn sm" data-act="hireMgr" data-k="'+k+'" data-id="'+c.id+'" aria-label="Angkat '+esc(c.name)+'">'+ico('key')+'<span>Angkat</span></button></div></div>'});
