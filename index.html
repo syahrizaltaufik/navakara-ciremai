@@ -236,7 +236,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798478401";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798478701";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -1402,8 +1402,8 @@ function finInvest(c,b){var P=c.P,m=P.mgr&&P.mgr.fin;if(!m)return;var d=dateOf(S
   var tgt={usd:n3>=2?f3/n3*3:0,gold:.12*Math.max(0,worth(c))},ks2=['usd','gold'];
   for(var j=0;j<2;j++){var kk=ks2[j],cur=fxRate(kk),have=(c[kk]||0)*cur,t=tgt[kk],nm=kk==='usd'?'dolar AS':'emas',why=kk==='usd'?'Target simpanan dolar sebesar biaya bahan bakar sekitar 90 hari ('+fmM(t)+'). Biaya bahan bakar ikut naik saat kurs naik, jadi dolar melindungi dari itu.':'Target simpanan emas sekitar 12% kekayaan ('+fmM(t)+') sebagai penyimpan nilai terhadap inflasi.';
    if(have>1.25*t&&have-t>=minTx&&mgProp(c,'fin','fx','fxs'+kk+tag,'Kurangi '+nm+' '+fmM(have-t),'Simpanan '+nm+' ('+fmM(have)+') melebihi target lebih dari 25%. '+why,0,{k:kk,amt:-(have-t)}))return;
-   var amt=Math.round(Math.min(t-have,.5*sur)*10)/10;
-   if(sur>0&&t>=minTx&&have<.75*t&&amt>=minTx&&mgProp(c,'fin','fx','fxb'+kk+tag,'Beli '+nm+' '+fmM(amt),'Simpanan '+nm+' ('+fmM(have)+') di bawah 75% target dan kas berlebih. '+why+' Selisih beli-jual 1%.',amt,{k:kk,amt:amt}))return}}
+   var amt=Math.round(Math.min(t-have,.5*sur)*10)/10,H2=P.fxh||[],av=0;H2.forEach(function(r){av+=(r&&r[kk==='usd'?'u':'g'])||0});av=H2.length?av/H2.length:cur;
+   if(sur>0&&t>=minTx&&have<.75*t&&amt>=minTx&&(H2.length<12||cur<=1.1*av)&&mgProp(c,'fin','fx','fxb'+kk+tag,'Beli '+nm+' '+fmM(amt),'Simpanan '+nm+' ('+fmM(have)+') di bawah 75% target dan kas berlebih. '+why+' Selisih beli-jual 1%.',amt,{k:kk,amt:amt}))return}}
  /* saham perusahaan lain */
  if(sur>0){var L=bxList().filter(function(x){return !x.mine&&x.avail>=.02&&x.V>0&&x.yld>=.06&&(x.chg==null||x.chg>-.15)&&((c.hs&&c.hs[x.id]&&c.hs[x.id].f)||0)<.15}).sort(function(a,b2){return b2.yld-a.yld});
   if(L.length){var x=L[0],f=Math.min(x.avail,.05),cost=Math.round(x.V*f*(1+BX_SPR)*100)/100;if(cost>=minTx&&cost<=.3*sur&&mgProp(c,'fin','stk','skb'+x.id+tag,'Beli '+Math.round(f*100)+'% saham '+x.name,'Perkiraan laba per saham sekitar '+Math.round(x.yld*100)+'% dari harga, dan nilainya '+(x.chg==null?'belum punya riwayat':(x.chg>=0?'naik ':'turun ')+Math.round(Math.abs(x.chg)*100)+'% sejak IPO')+'. Dividen menambah pemasukan.',cost,{id:x.id,f:f,buy:1},false,x.base*f))return}
