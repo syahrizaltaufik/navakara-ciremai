@@ -236,7 +236,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798482001";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798482601";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -2212,9 +2212,9 @@ function agcStep(g,lists,served,A,D,rem,blk){if(blk)return;var Atot=0,i;for(i=0;
   if(onP)agcGo(onP,true,onW);else if(offP)agcGo(offP,false,offW)}}
 var ACT={sup:setSup,csr:csrDo,ftp:ftSetSup,ftb:ftBuy,ftx:ftSell,fts:ftSet,fta:ftAuto,mk:setMk,hrAdj:hrAdj,hrTrain:hrTrain,hrHire:hrHire,amo:function(v){if(!v8On())return{ok:false};S.amo=!!v;return{ok:true}},v8:setV8,v7:setV7,sch:setSch,v6:setV6,v5:setV5,fx:fxTrade,stl:linkSto,sts:sellSto,v4:setV4,mo:setMO,cren:renameCo,crm:removeCo,ren:renameP,iso:function(k){return isoP(k)},isoa:function(v){if(!isoaOn())return{ok:false};var c=S.cos[ME];if(!c)return{ok:false};c.ia=!!v;return{ok:true}},isoak:function(k,v){if(!isoaOn())return{ok:false};var c=S.cos[ME];if(!c||ISOK.indexOf(k)<0)return{ok:false};c.iak=c.iak||{};if(c.ia){ISOK.forEach(function(q){c.iak[q]=1});c.ia=false}c.iak[k]=v?1:0;return{ok:true}},pa:function(v){var c=S.cos[ME];if(!c)return{ok:false};c.pa=!!v;return{ok:true}},lab:buildLab,ipo:ipoDo,ipob:ipoBuy,bxb:bxBuy,bxs:bxSell,autog:function(g,v,mo){var P=bagOf(ME);if(!P||!GRIDS[g])return{ok:false};var k=mo?'mon':'aon';P[k]=P[k]||{};if(v)P[k][g]=1;else delete P[k][g];return{ok:true}},labs:function(v){var c=S.cos[ME];if(!c||!c.lab)return{ok:false};var cur=c.lbs==null?1:c.lbs;if(v==='p'){if(cur>0){c.lbp=cur;c.lbs=0}else c.lbs=c.lbp||1;return{ok:true}}v=Math.max(0,Math.min(1,Math.round(+v*10)/10));if(!(v>=0))return{ok:false};c.lbs=v;if(v>0)c.lbp=v;return{ok:true}},res:doRes,rqc:rqCancel,rps:rpSell,rrs:rsReset,as:autoP,ag:setAgc,build:buildP,upg:upgradeP,rep:repowerP,tariff:setTariff,maint:maintP,sell:sellP,reloc:relocP,scrap:scrapP,refurb:refurbP,loan:takeLoan,repay:repayLoan,pawn:pawnP,redeem:redeemP,pext:pawnExt,bid:bidP,hire:hireDir,fire:fireDir,hmgr:hireMgr,fmgr:fireMgr,msal:setMgrSal,pacc:propAcc,prej:propRej,prot:resolveProt,corr:resolveCorr,tog:togP,buyAuc:buyAuc,auto:function(v){S.auto=!!v;return{ok:true}},ca:function(v){S.ca=!!v;return{ok:true}}};
 function W(k){var fn=ACT[k];return function(){var a=[].slice.call(arguments);if(k==='build'&&S&&S.mp&&!INREP){a[3]=a[3]==null?null:a[3];a[4]=(ME+1)*1e6+((S.cos[ME].np||0)+1)}var r=fn.apply(null,a);if(S&&S.mp&&!INREP&&HOOK&&!(r&&r.ok===false))HOOK(k,JSON.parse(JSON.stringify(a)),S.day);return r}}
-function newMPState(seed){
- seedR(seed);setMap({mode:'story'});
- S={v:2,mp:1,mk:1,dm:1,dmm:1,map:{mode:'story',seed:0},day:0,tariff:1500,fuelBase:.55,fuelEv:null,demEv:null,act:[],log:[],fresh:[],nid:1,auto:true,over:false,heat:false,
+function newMPState(seed,mc){
+ seedR(seed);setMap(mc&&mc.mode==='random'&&(mc.seed|0)>0?{mode:'random',seed:mc.seed|0}:{mode:'story'});
+ S={v:2,mp:1,mk:1,dm:1,dmm:1,map:{mode:CURMAP.mode,seed:CURMAP.seed,type:CURMAP.type,theme:CURMAP.theme,hl:CURMAP.hl},day:0,tariff:1500,fuelBase:.55,fuelEv:null,demEv:null,act:[],log:[],fresh:[],nid:1,auto:true,over:false,heat:false,
   weather:{},stress:{},grid:{},cos:[],plants:[],net30:[],peak:0,lastDay:null,spd:1,loans:[],nlid:1,hist:{m:[],acc:{rev:0,fuel:0,fix:0,mnt:0,pen:0,int:0,sv:0,tt:0}}};
  GKEYS.forEach(function(g){S.weather[g]={sun:1,wind:1,hyd:1};S.stress[g]=.6;S.grid[g]={D:0,A:0,sv:[0,0,0,0],un:0,blk:false}});
  S.ny=Math.floor(yNow());return S}
@@ -2245,7 +2245,7 @@ function applyEv(e){
  var o=ME;ME=co;INREP=true;try{fn.apply(null,e.a||[])}catch(x){}finally{ME=o;INREP=false}}
 var MPC={cps:[],i:0,done:{},seed:1};
 function mpSnap(){return{day:S.day,j:JSON.stringify(S),rs:RS}}
-function mpStart(seed){MPC={cps:[],i:0,done:{},seed:seed};newMPState(seed);MPC.cps.push(mpSnap())}
+function mpStart(seed,mc){MPC={cps:[],i:0,done:{},seed:seed};newMPState(seed,mc);MPC.cps.push(mpSnap())}
 function mpRestore(cp){S=JSON.parse(cp.j);RS=cp.rs;RDET=true;adopt();MPC.done={}}
 /* evs: urut (d,o). Mengembalikan hari terakhir yang tercapai. maxDays: batas langkah per panggilan. */
 function mpRollback(day){var cp=MPC.cps[0];for(var i=0;i<MPC.cps.length;i++)if(MPC.cps[i].day<=day)cp=MPC.cps[i];if(cp.day===0)cp=MPC.cps[0];
@@ -3301,7 +3301,7 @@ var NET=[],ncache={},chipR={};
 function buildNet(){NET.length=0;ncache={};AG().forEach(function(g){var cs=J.CITIES.filter(function(c){return c.g===g&&J.cityOn(c)});if(!cs.length)return;var inT=[cs[0]],rest=cs.slice(1);while(rest.length){var best=null;inT.forEach(function(a){rest.forEach(function(b){var d=J.dist(a.lon,a.lat,b.lon,b.lat);if(!best||d<best.d)best={a:a,b:b,d:d}})});NET.push({g:g,a:best.a,b:best.b});inT.push(best.b);rest.splice(rest.indexOf(best.b),1)}})}
 buildNet();
 function nearCity(p){var kk=p.id+':'+p.lon+':'+p.lat,c=ncache[kk];if(!c){var b=null,bd=1e9;J.CITIES.forEach(function(x){if(x.g!==p.g||!J.cityOn(x))return;var d=J.dist(p.lon,p.lat,x.lon,x.lat);if(d<bd){bd=d;b=x}});c=ncache[kk]=b}return c}
-function fit(){var w=$('mapwrap').clientWidth,hh=$('mapwrap').clientHeight;DPR=Math.min(2,window.devicePixelRatio||1);CW=w;CH=(mob.matches&&hh>80)?hh:Math.round(w*J.LH/J.LW);cv.style.height=CH+'px';cv.width=Math.round(CW*DPR);cv.height=Math.round(CH*DPR);setView(view.z,view.cx,view.cy);dirty=true}
+function fit(){var w=$('mapwrap').clientWidth,hh=$('mapwrap').clientHeight;DPR=Math.min(mob.matches?1.5:2,window.devicePixelRatio||1);CW=w;CH=(mob.matches&&hh>80)?hh:Math.round(w*J.LH/J.LW);cv.style.height=CH+'px';cv.width=Math.round(CW*DPR);cv.height=Math.round(CH*DPR);setView(view.z,view.cx,view.cy);dirty=true}
 function glyph(c,t,x,y,s,col){c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=1.7;c.lineCap='round';
  if(t==='sun'){c.beginPath();c.arc(0,0,2.8,0,6.283);c.fill();for(var i=0;i<8;i++){var a=i*Math.PI/4;c.beginPath();c.moveTo(Math.cos(a)*4.6,Math.sin(a)*4.6);c.lineTo(Math.cos(a)*6.4,Math.sin(a)*6.4);c.stroke()}}
  else if(t==='wind'){c.beginPath();c.moveTo(0,0);c.lineTo(0,7);c.stroke();for(var k=0;k<3;k++){var b=-Math.PI/2+k*2.094;c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(b)*6.5,Math.sin(b)*6.5);c.stroke()}}
@@ -3445,7 +3445,7 @@ function loop(now){if(!loop.last)loop.last=now;var dt=Math.min(250,now-loop.last
  else if(!paused&&J.getState()&&!J.getState().over&&rtOn()){var Sr_=J.getState();if(!Sr_.rtT)Sr_.rtT=Date.now();var due_=Math.floor((Date.now()-Sr_.rtT)/RTMS),nr_=0;window.RTCATCH=due_>3;while(due_>0&&nr_<40&&!paused){Sr_.rtT+=RTMS;due_--;nr_++;J.dayStep();afterDay()}}
  else if(!paused&&J.getState()&&!J.getState().over){loop.acc=(loop.acc||0)+dt*spd;var n=0;while(loop.acc>=1000&&n<40&&!paused){loop.acc-=1000;J.dayStep();n++;afterDay()}}
  var gs_=J.getState();if(!paused&&gs_&&!gs_.over&&!(gs_.mp&&window.ONL&&ONL.catching))animT+=dt/1000*(spd>=8?2.2:spd>=4?1.8:spd>=2?1.4:1);
- if(n_ready){if(!loop.fr||now-loop.fr>30){loop.fr=now;try{var mw_=$('mapwrap');if(mw_&&mw_.clientWidth>0&&(Math.abs(mw_.clientWidth-CW)>1||cv.width!==Math.round(CW*DPR)||!isFinite(view.cx)||!isFinite(view.cy)||!(view.z>0))){if(!isFinite(view.cx)||!isFinite(view.cy)||!(view.z>0))defView();fit()}draw(now);loop.bad=0}catch(e){window.__drawErr=String(e&&e.stack||e);loop.bad=(loop.bad||0)+1;if(loop.bad===3){try{buildTerrain();fit()}catch(e2){}}}}}
+ if(n_ready){var iv_=document.hidden?1000:(now-(draw.lm||0)<500||hov||build||pending?33:(paused?110:55));if(!loop.fr||now-loop.fr>iv_){loop.fr=now;try{var mw_=$('mapwrap');if(mw_&&mw_.clientWidth>0&&(Math.abs(mw_.clientWidth-CW)>1||cv.width!==Math.round(CW*DPR)||!isFinite(view.cx)||!isFinite(view.cy)||!(view.z>0))){if(!isFinite(view.cx)||!isFinite(view.cy)||!(view.z>0))defView();fit()}draw(now);loop.bad=0}catch(e){window.__drawErr=String(e&&e.stack||e);loop.bad=(loop.bad||0)+1;if(loop.bad===3){try{buildTerrain();fit()}catch(e2){}}}}}
  requestAnimationFrame(loop)}
 var n_ready=false;
 
@@ -5531,8 +5531,8 @@ if(ST.lang==='en')applyLang();else observe();
 'use strict';
 /* Mode Online: lobi room (tahap 1). Data di db: players/<uid> = {room,name,col,logo,joinedAt,host,t0,qh,max} */
 var $=function(i){return document.getElementById(i)};
-var AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MAXP=4,MAXH=12,SIMV=1,ED='ciremai',QH=[[.5,'30 menit'],[.75,'45 menit'],[1,'1 jam']];
-var S={db:null,uid:null,ready:false,state:'init',err:'',room:null,code:'',me:null,list:[],unsub:null,qh:.75,mx:4,busy:false,tick:0};
+var AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MAXP=4,MAXH=12,SIMV=2,ED='ciremai',QH=[[.5,'30 menit'],[.75,'45 menit'],[1,'1 jam']];
+var S={db:null,uid:null,ready:false,state:'init',err:'',room:null,code:'',me:null,list:[],unsub:null,qh:.75,mx:4,mapm:'story',busy:false,tick:0};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function withTimeout(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r(undefined)},ms)})])}
 
@@ -5699,7 +5699,7 @@ function create(){
   var code='',i;for(i=0;i<6;i++)code+=AL[Math.floor(Math.random()*AL.length)];
   wipeMine().then(function(){return S.db.collection('players').where('room','==',code).limit(1).get()}).then(function(q){
     if(!q.empty){S.busy=false;S.err='Kode bentrok, coba lagi.';paint();return}
-    var p=prof(),v={room:code,name:p.name,logo:p.logo,col:p.col,joinedAt:Date.now(),host:true,t0:null,qh:S.qh,max:S.mx||MAXP,req:SIMV,ed:ED};
+    var p=prof(),v={room:code,name:p.name,logo:p.logo,col:p.col,joinedAt:Date.now(),host:true,t0:null,qh:S.qh,max:S.mx||MAXP,req:SIMV,ed:ED};if(S.mapm==='random')v.map={m:'random',s:1+Math.floor(Math.random()*99998)};
     return S.db.doc('players/'+S.uid).set(v).then(function(){S.code=code;S.me=v;watch(code)})
   }).catch(function(e){S.err=wErr(e)}).then(function(){S.busy=false;paint()})
 }
@@ -5747,7 +5747,7 @@ function paint(){
     h+='<div class="prof"><label class="t">Perusahaanmu</label><div class="am"><i class="dot" style="background:'+esc(prof().col)+'"></i> <b>'+esc(prof().name)+'</b> (diatur di layar awal)</div></div>';
     h+='<p class="note"><b>Aturan waktu:</b> 1 triwulan = 91 hari game, dan lamanya ditentukan pembuat room (pilihan 30 menit, 45 menit, atau 1 jam nyata). Itu berarti 1 tahun game = 4 triwulan: 2 jam nyata (pilihan 30 menit), 3 jam (45 menit), atau 4 jam (1 jam). Dunia mulai tahun 1945 dan tetap dijeda sampai pembuat room menekan Mulai; sebelum itu pemain lain sudah bisa masuk dan menyiapkan perusahaan. Setelah dimulai, dunia terus berjalan menurut jam nyata tanpa jeda, dan perusahaan yang ditinggal offline dirawat otomatis dengan tarif tetap. Ruangan menampung sampai '+MAXH+' pemain tanpa pemain komputer.</p><h4>Buat room baru</h4><div class="seg" role="group" aria-label="Lama satu triwulan">';
     QH.forEach(function(q){h+='<button type="button" class="btn sm'+(S.qh===q[0]?' on':'')+'" data-on="qh" data-v="'+q[0]+'">'+q[1]+' = 1 triwulan</button>'});h+='</div><h4>Jumlah pemain maksimal</h4><div class="seg" role="group" aria-label="Jumlah pemain maksimal">';for(var mp=4;mp<=MAXH;mp++)h+='<button type="button" class="btn sm'+(S.mx===mp?' on':'')+'" data-on="mx" data-v="'+mp+'">'+mp+' pemain</button>';
-    h+='</div><div class="cb"><button class="btn" data-on="create"'+(S.busy?' disabled':'')+'>Buat room</button></div>';
+    h+='</div><h4>Peta</h4><div class="seg" role="group" aria-label="Peta"><button type="button" class="btn sm'+(S.mapm!=='random'?' on':'')+'" data-on="mapm" data-v="story">Indonesia nyata</button><button type="button" class="btn sm'+(S.mapm==='random'?' on':'')+'" data-on="mapm" data-v="random">Peta acak</button></div><p class="note">'+(S.mapm==='random'?'Pulau dan kota fiktif yang dibuat acak saat room dibuat. Semua pemain di room melihat peta yang sama.':'Peta Indonesia dengan 7 jaringan listrik, mulai tahun 1945.')+'</p><div class="cb"><button class="btn" data-on="create"'+(S.busy?' disabled':'')+'>Buat room</button></div>';
     h+='<h4>Gabung dengan kode</h4><div class="prof"><input type="text" id="oCode" maxlength="6" placeholder="KODE 6 KARAKTER" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em"></div><div class="cb"><button class="btn ghost" data-on="join"'+(S.busy?' disabled':'')+'>Gabung</button></div>';
   }else{
     var host=S.room;
@@ -5759,7 +5759,7 @@ function paint(){
     if(host&&S.me&&host.uid===S.uid&&rmax()<MAXH)h+='<div class="cb"><button class="btn sm" data-on="morep"'+(S.busy?' disabled':'')+'>Naikkan batas pemain ke '+(rmax()+1)+'</button></div><p class="note">Hanya pembuat room yang bisa menaikkan batas. Pastikan semua pemain sudah memakai versi terbaru sebelum pemain baru masuk.</p>';
     if(host&&S.me&&need()>SIMV)h+='<p class="note bad"><b>Versi game Anda terlalu lama untuk room ini.</b> Room butuh versi simulasi '+need()+' (milik Anda '+SIMV+'). </p><button type="button" class="btn" onclick="location.reload()">Muat ulang</button>';
     if(host&&S.me&&host.uid===S.uid&&SIMV>need())h+='<div class="cb"><button class="btn sm" data-on="reqv"'+(S.busy?' disabled':'')+'>Wajibkan versi simulasi '+SIMV+' untuk room ini</button></div><p class="note">Pemain dengan versi lebih lama tidak bisa masuk dan dunia mereka berhenti sampai memperbarui. Umumkan dulu ke semua pemain supaya mereka memperbarui sebelum ini ditekan.</p>';
-    if(host&&S.me&&host.uid===S.uid&&t0Of(host.v)==null)h+='<div class="cb"><button class="btn big" data-on="start"'+(S.busy||need()>SIMV?' disabled':'')+'>▶ Mulai waktu dunia</button></div><p class="note">Setelah ditekan, waktu berjalan terus dan tidak bisa dijeda lagi.</p>';
+    if(host&&host.v)h+='<p class="note">Peta: '+(host.v.map&&host.v.map.m==='random'?'peta acak #'+(host.v.map.s|0):'Indonesia nyata')+'.</p>';     if(host&&S.me&&host.uid===S.uid&&t0Of(host.v)==null)h+='<div class="cb"><button class="btn big" data-on="start"'+(S.busy||need()>SIMV?' disabled':'')+'>▶ Mulai waktu dunia</button></div><p class="note">Setelah ditekan, waktu berjalan terus dan tidak bisa dijeda lagi.</p>';
     if(host&&S.me)h+='<div class="cb"><button class="btn big" data-on="play"'+(need()>SIMV?' disabled':'')+'>'+(need()>SIMV?'Perbarui game dulu':'Masuk ke dunia bersama')+'</button></div>';
     h+='<p class="note">Keluar dari room tidak menghapus perusahaanmu. Ia tetap berjalan otomatis di dunia bersama, dan kamu bisa masuk lagi dengan kode yang sama. Pemain lain tidak terpengaruh. Membuat atau bergabung ke room lain menghapus perusahaanmu di room ini.</p>';
     h+='<p class="note">Dunia berjalan terus menurut jam nyata, tanpa jeda. Saat kamu offline, perusahaanmu dirawat otomatis dengan tarif tetap.</p>';
@@ -5780,6 +5780,7 @@ document.addEventListener('click',function(e){
   if(a==='close')close();
   else if(a==='qh'){S.qh=+b.getAttribute('data-v');paint()}
   else if(a==='mx'){S.mx=+b.getAttribute('data-v');paint()}
+   else if(a==='mapm'){S.mapm=b.getAttribute('data-v')==='random'?'random':'story';paint()}
   else if(a==='create')create();
   else if(a==='join')join($('oCode')&&$('oCode').value);
   else if(a==='leave')leave();
@@ -5887,10 +5888,10 @@ function hook(k,a,d){
   if(!D.myLoaded)return;
   var i=D.mine.length;D.mine.push([d,k,a]);D.known[S.uid+':'+i]=1;J().mpMark(S.uid+':'+i);lsSave();persist();
 }
-function startWorld(){
+function mapCfg(){var m=S.room&&S.room.v&&S.room.v.map;return m&&m.m==='random'&&(m.s|0)>0?{mode:'random',seed:m.s|0}:null} function startWorld(){
   if(!S.room||!S.me||need()>SIMV)return;
   D.seedN=J().hstr?J().hstr(S.code):1;
-  J().mpStart(D.seedN);D.known={};D.init=0;D.started=true;D.cpDone=0;D.cpLoaded=false;D.cpRec=null;D.cpWait=Date.now();D.cpSaved=0;D.cpSaveT=Date.now();cpGet('room_'+S.code).then(function(r){D.cpRec=r;D.cpLoaded=true});D.catching=true;D.lateMin=1e9;
+  J().mpStart(D.seedN,mapCfg());D.known={};D.init=0;D.started=true;D.cpDone=0;D.cpLoaded=false;D.cpRec=null;D.cpWait=Date.now();D.cpSaved=0;D.cpSaveT=Date.now();cpGet('room_'+S.code).then(function(r){D.cpRec=r;D.cpLoaded=true});D.catching=true;D.lateMin=1e9;
   subLogs();
   window.ONL.on=true;ONL.catching=true;
   var m=$('mbusy');
