@@ -238,7 +238,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798486501";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798487401";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -1787,12 +1787,14 @@ function dispatchGrid(g){var Yn=yNow();
  if(!S.gh)S.gh={};var gh=S.gh[g]||(S.gh[g]=[]);gh.push([+D.toFixed(2),+S.grid[g].A.toFixed(2),+(D-rem).toFixed(2)]);if(gh.length>90)gh.shift();
 }
 
+function botLock(g){var d=S.bld&&S.bld[g];return d!=null&&S.day-d<20}
+function anyShort(){var s=false;GKEYS.forEach(function(g){if(capOf(g)/fcDemand(g,100)<1.25)s=true});return s}
 function compThink(c){var o_=SCO;SCO=c.id;try{return compThink_(c)}finally{SCO=o_}}
 function compThink_(c){
  if(c.bk)return;
  var best=null,bestR=9,y=yNow(),k=sf(y);
  GKEYS.forEach(function(g){var r=capOf(g)/fcDemand(g,100);if(r<bestR){bestR=r;best=g}});
- var ST=stOf(c);var none=!c.gov&&c.sub==null&&!S.plants.some(function(p){return p.co===c.id&&!p.dead});if(bestR>ST.trig&&!none)return;var shortage=bestR<1.05;if(c.cash<=0&&(!shortage||c.gov))return;
+ var ST=stOf(c);var none=!c.gov&&c.sub==null&&!S.plants.some(function(p){return p.co===c.id&&!p.dead});if(bestR>ST.trig*(none?1.6:1))return;var shortage=bestR<1.1;if(c.cash<=0&&(!shortage||c.gov))return;if(!shortage&&botLock(best))return;
  var t=pickType(c),g=best,pos=randPos(t,g);
  if(!pos&&(t==='geo'||t==='hydro')){t='dsl';pos=randPos(t,g)}
  if(!pos)return;
@@ -1800,8 +1802,8 @@ function compThink_(c){
  for(var tr=0;tr<7;tr++){var p2=randPos(t,g);if(!p2)continue;var s2=site(t,p2[0],p2[1]);if(s2.ok&&((ST.zone&&(s2.zr||0)<(s.zr||0))||(s2.fuelM*(t==='sun'||t==='wind'?0:1)+.4*s2.capM)<(s.fuelM*(t==='sun'||t==='wind'?0:1)+.4*s.capM))){s=s2;pos=p2}}
  var av=availB(t,y),rs=R(),eg={b:av[Math.floor(R()*av.length)],s:rs<.25*(1-ST.big)?0:rs<1-ST.big*.9?1:2};
  var cost=engCapex(t,eg)*s.capM;
- if(c.cash<cost*ST.cm&&!((shortage||none)&&!c.gov&&c.cash>-ST.debt*cost)){eg.s=0;cost=engCapex(t,eg)*s.capM;if(c.cash<cost*ST.cm&&!((shortage||none)&&!c.gov&&c.cash>-ST.debt*cost))return}
- var p=addPlant(c.id,t,pos[0],pos[1],false,eg);if(p){c.cash-=p.paid}
+ if(c.cash<cost*ST.cm&&!(shortage&&!c.gov&&c.cash>-ST.debt*cost*Math.max(0,Math.min(1,worth(c)/(cost*2))))){eg.s=0;cost=engCapex(t,eg)*s.capM;if(c.cash<cost*ST.cm&&!(shortage&&!c.gov&&c.cash>-ST.debt*cost*Math.max(0,Math.min(1,worth(c)/(cost*2)))))return}
+ var p=addPlant(c.id,t,pos[0],pos[1],false,eg);if(p){c.cash-=p.paid;if(!c.gov)(S.bld||(S.bld={}))[p.g]=S.day}
 }
 
 function botDom(){if(S.bdd==null||S.day-S.bdd>=30){S.bdd=S.day;var h=null,mx=0;S.cos.forEach(function(c){if(c.gone||c.mn||c.gov)return;var w=worth(c);if(c.h){if(h==null)h=w}else if(!c.bk&&w>mx)mx=w});S.bdomv=h!=null&&mx>0&&h>1.4*mx}return !!S.bdomv}
@@ -1817,7 +1819,7 @@ function compThink2_(c){
  if(c.bk)return;
  var D=dif(),best=null,bestR=9,y=yNow();
  GKEYS.forEach(function(g){var r=capOf(g)/fcDemand(g,100);if(r<bestR){bestR=r;best=g}});
- var ST=stOf(c),trig=ST.trig*(D>=3&&botDom()?1.1:1);var none=!c.gov&&c.sub==null&&!S.plants.some(function(p){return p.co===c.id&&!p.dead});if(bestR>trig&&!none)return;var shortage=bestR<1.05;if(c.cash<=0&&(!shortage||c.gov))return;
+ var ST=stOf(c),trig=ST.trig*(D>=3&&botDom()?1.1:1);var none=!c.gov&&c.sub==null&&!S.plants.some(function(p){return p.co===c.id&&!p.dead});if(bestR>trig*(none?1.6:1))return;var shortage=bestR<1.1;if(c.cash<=0&&(!shortage||c.gov))return;if(!shortage&&botLock(best))return;
  var bt=null,bs=1e9,bpos=null,bsite=null,n,t,pos,s,tr;
  var own=[];if(!c.gov&&S.land)for(var lk in S.land){var LL=S.land[lk];if(LL.co!==c.id||LL.ar)continue;var ab=lk.split(','),cx=(+ab[0]+.5)*GC,cy=(+ab[1]+.5)*GC,il=landAt(cx,cy);if(il&&il.g===best&&cellCount(cx,cy)<4)own.push([cx,cy])}
  for(n=0;n<3;n++){var uo=own.length>0&&R()<.7;t=pickType(c);if(uo){var oc=own[Math.floor(R()*own.length)];pos=slotC(oc[0],oc[1])}else{pos=randPos(t,best);if(!pos&&(t==='geo'||t==='hydro')){t='dsl';pos=randPos(t,best)}}if(!pos)continue;s=site(t,pos[0],pos[1]);if(!s.ok)continue;
@@ -1827,15 +1829,15 @@ function compThink2_(c){
  var av=availB(t,y),rs=R(),eg={b:av[Math.floor(R()*av.length)],s:rs<.25*(1-ST.big)?0:rs<1-ST.big*.9?1:2};
  if(D>=3&&DZ[t]&&R()<.6){var dz=botDz(t,ps({t:t,b:eg.b,s:eg.s}).mw);if(dz)eg={b:eg.b,s:1,dz:dz}}
  var cost=engCapex(t,eg)*s.capM;
- if(c.cash<cost*(none?1:ST.cm)&&!((shortage||none)&&!c.gov&&c.cash>-ST.debt*cost)){if(eg.dz)eg={b:eg.b,s:0};else eg.s=0;cost=engCapex(t,eg)*s.capM;if(c.cash<cost*(none?1:ST.cm)&&!((shortage||none)&&!c.gov&&c.cash>-ST.debt*cost))return}
- var p=addPlant(c.id,t,pos[0],pos[1],false,eg);if(p){c.cash-=p.paid}
+ if(c.cash<cost*(none?1:ST.cm)&&!(shortage&&!c.gov&&c.cash>-ST.debt*cost*Math.max(0,Math.min(1,worth(c)/(cost*2))))){if(eg.dz)eg={b:eg.b,s:0};else eg.s=0;cost=engCapex(t,eg)*s.capM;if(c.cash<cost*(none?1:ST.cm)&&!(shortage&&!c.gov&&c.cash>-ST.debt*cost*Math.max(0,Math.min(1,worth(c)/(cost*2)))))return}
+ var p=addPlant(c.id,t,pos[0],pos[1],false,eg);if(p){c.cash-=p.paid;if(!c.gov)(S.bld||(S.bld={}))[p.g]=S.day}
 }
 var BRS={murah:['coale','dsle','gase','coalr','hydroe'],hijau:['sune','winde','hydroe','geoe','sunr','geor'],ekspansif:['coale','gase','dsle','coalr','sune'],konservatif:['gasr','hydror','geor','gase','coalr']};
 function botStep(c){
  var D=dif(),o=ME,d=S.day,id=c.id,y=yNow(),k=sf(y),i,p;
  ME=id;BOTQ=1;
  try{
-  if(!c.gov&&!c.mn&&c.sub==null&&d%30===id%30){var hasP=S.plants.some(function(p){return p.co===id&&!p.dead});if(hasP)c.z0=0;else{c.z0=(c.z0||0)+30;if(c.z0>=360&&c.cash<60*k){c.z0=0;c.cash=Math.max(c.cash,0)+120*k;note('Investor baru menyuntik modal ke '+c.name+' agar kembali membangun pembangkit.','info')}}}
+  if(!c.gov&&!c.mn&&c.sub==null&&d%30===id%30){var hasP=S.plants.some(function(p){return p.co===id&&!p.dead});if(hasP)c.z0=0;else{c.z0=(c.z0||0)+30;if(c.z0>=360&&c.cash<60*k&&anyShort()){c.z0=0;c.cash=Math.max(c.cash,0)+120*k;note('Investor baru menyuntik modal ke '+c.name+' agar kembali membangun pembangkit.','info')}}}
   if((d+id*3)%30===0){var lc=c.lab||0;if(lc<(D>=3?3:2)&&y>=1950+12*lc&&c.cash>LABCOST[lc]*6)buildLab()}
   if(c.lab&&(d+id*5)%20===0){var ks=BRS[c.strat]||BRS.konservatif;for(i=0;i<ks.length;i++)if(doRes(ks[i]).ok)break}
   if(plnOn()&&(d+id*9)%90===0&&c.cash>150*k){for(var ik in ISOS)if(isoP(ik).ok)break}
@@ -5627,7 +5629,7 @@ if(ST.lang==='en')applyLang();else observe();
 'use strict';
 /* Mode Online: lobi room (tahap 1). Data di db: players/<uid> = {room,name,col,logo,joinedAt,host,t0,qh,max} */
 var $=function(i){return document.getElementById(i)};
-var AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MAXP=4,MAXH=12,SIMV=7,ED='ciremai',QH=[[.5,'30 menit'],[.75,'45 menit'],[1,'1 jam']];
+var AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MAXP=4,MAXH=12,SIMV=9,ED='ciremai',QH=[[.5,'30 menit'],[.75,'45 menit'],[1,'1 jam']];
 document.addEventListener('input',function(e){var t=e.target;if(!t||!t.getAttribute||t.getAttribute('data-ctx')!=='on')return;var i=+t.getAttribute('data-gs');if(!(i>=0))return;S.geo[i]=+t.value;var g=S.geo,s=g[0]+g[1]+g[2]||1;for(var k=0;k<4;k++){var el=document.getElementById('gsvon'+k);if(el)el.textContent=(k<3?Math.round(g[k]/s*100):g[3])+'%'}});
 var S={db:null,uid:null,ready:false,state:'init',err:'',room:null,code:'',me:null,list:[],unsub:null,qh:.75,mx:4,mapm:'story',mapt:'arch',mapth:'',maphl:2,geo:[40,35,25,50],cl:'tropis',busy:false,tick:0};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -5774,7 +5776,13 @@ function init(){
   }).catch(function(){S.state='off'})
 }
 function dayMs(qh){return qh*3600e3/91}
-function t0Of(h){return h&&h.t0!=null?h.t0:null}
+function t0Of(h){return h&&h.t0!=null?h.t0:(h&&h.st!=null&&Date.now()>=h.st?h.st:null)}
+function p2(n){return ('0'+n).slice(-2)}
+function dtLocal(ms){var d=new Date(ms);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes())}
+function defST(){return Math.ceil((Date.now()+30*60000)/300000)*300000}
+function fmtDT(ms){try{return new Date(ms).toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(/\./g,':')}catch(e){return dtLocal(ms)}}
+function cdTxt(st){var ms=st-Date.now();if(ms<=0)return 'sekarang';var s=Math.floor(ms/1000),d=Math.floor(s/86400);s-=d*86400;var hh=Math.floor(s/3600);s-=hh*3600;var mm=Math.floor(s/60);s-=mm*60;return (d?d+' hari ':'')+p2(hh)+':'+p2(mm)+':'+p2(s)}
+function stParse(v){var t=v?new Date(v).getTime():NaN;return isFinite(t)?t:null}
 function worldDay(h){var t=t0Of(h);return t==null?0:Math.max(0,Math.floor((Date.now()-t)/dayMs(h.qh||24)))}
 /* ---------- room ---------- */
 function watch(code){
@@ -5792,11 +5800,11 @@ function prof(){
 }
 function wErr(e){var c=e&&e.code;return c==='invalid_argument'&&S.fb?(sbOn()?'Ditolak server. Periksa kebijakan RLS di Supabase.':'Ditolak server. Periksa aturan keamanan Firestore.'):c==='invalid_argument'?'Akunmu belum boleh menulis data. Minta pemilik artifact memberi akses Kontributor, atau undang lewat email.':c==='quota_exceeded'?'Penyimpanan penuh.':'Gagal menyimpan ('+(c||'?')+'). Coba lagi.'}
 function create(){
-  if(S.busy)return;S.busy=true;S.err='';paint();
+  if(S.busy)return;var stv_=stParse($('oStc')&&$('oStc').value);S.busy=true;S.err='';paint();
   var code='',i;for(i=0;i<6;i++)code+=AL[Math.floor(Math.random()*AL.length)];
   wipeMine().then(function(){return S.db.collection('players').where('room','==',code).limit(1).get()}).then(function(q){
     if(!q.empty){S.busy=false;S.err='Kode bentrok, coba lagi.';paint();return}
-    var p=prof(),v={room:code,name:p.name,logo:p.logo,col:p.col,joinedAt:Date.now(),host:true,t0:null,qh:S.qh,max:S.mx||MAXP,req:SIMV,ed:ED};if(S.mapm==='random')v.map={m:'random',s:1+Math.floor(Math.random()*99998),g:S.geo.slice(),c:S.cl,hl:2};
+    var p=prof(),v={room:code,name:p.name,logo:p.logo,col:p.col,joinedAt:Date.now(),host:true,t0:null,st:stv_!=null?stv_:Date.now(),qh:S.qh,max:S.mx||MAXP,req:SIMV,ed:ED};if(S.mapm==='random')v.map={m:'random',s:1+Math.floor(Math.random()*99998),g:S.geo.slice(),c:S.cl,hl:2};
     return S.db.doc('players/'+S.uid).set(v).then(function(){S.code=code;S.me=v;watch(code)})
   }).catch(function(e){S.err=wErr(e)}).then(function(){S.busy=false;paint()})
 }
@@ -5844,19 +5852,19 @@ function paint(){
     h+='<div class="prof"><label class="t">Perusahaanmu</label><div class="am"><i class="dot" style="background:'+esc(prof().col)+'"></i> <b>'+esc(prof().name)+'</b> (diatur di layar awal)</div></div>';
     h+='<p class="note"><b>Aturan waktu:</b> 1 triwulan = 91 hari game, dan lamanya ditentukan pembuat room (pilihan 30 menit, 45 menit, atau 1 jam nyata). Itu berarti 1 tahun game = 4 triwulan: 2 jam nyata (pilihan 30 menit), 3 jam (45 menit), atau 4 jam (1 jam). Dunia mulai tahun 1945 dan tetap dijeda sampai pembuat room menekan Mulai; sebelum itu pemain lain sudah bisa masuk dan menyiapkan perusahaan. Setelah dimulai, dunia terus berjalan menurut jam nyata tanpa jeda, dan perusahaan yang ditinggal offline dirawat otomatis dengan tarif tetap. Ruangan menampung sampai '+MAXH+' pemain tanpa pemain komputer.</p><h4>Buat room baru</h4><div class="seg" role="group" aria-label="Lama satu triwulan">';
     QH.forEach(function(q){h+='<button type="button" class="btn sm'+(S.qh===q[0]?' on':'')+'" data-on="qh" data-v="'+q[0]+'">'+q[1]+' = 1 triwulan</button>'});h+='</div><h4>Jumlah pemain maksimal</h4><div class="seg" role="group" aria-label="Jumlah pemain maksimal">';for(var mp=4;mp<=MAXH;mp++)h+='<button type="button" class="btn sm'+(S.mx===mp?' on':'')+'" data-on="mx" data-v="'+mp+'">'+mp+' pemain</button>';
-    h+='</div><h4>Peta</h4><div class="seg" role="group" aria-label="Peta"><button type="button" class="btn sm'+(S.mapm!=='random'?' on':'')+'" data-on="mapm" data-v="story">Indonesia nyata</button><button type="button" class="btn sm'+(S.mapm==='random'?' on':'')+'" data-on="mapm" data-v="random">Peta acak</button></div><p class="note">'+(S.mapm==='random'?'Pulau dan kota fiktif yang dibuat acak saat room dibuat. Semua pemain di room melihat peta yang sama.':'Peta Indonesia dengan 7 jaringan listrik, mulai tahun 1945.')+'</p>'+(S.mapm==='random'?mapOpts():'')+'<div class="cb"><button class="btn" data-on="create"'+(S.busy?' disabled':'')+'>Buat room</button></div>';
+    h+='</div><h4>Peta</h4><div class="seg" role="group" aria-label="Peta"><button type="button" class="btn sm'+(S.mapm!=='random'?' on':'')+'" data-on="mapm" data-v="story">Indonesia nyata</button><button type="button" class="btn sm'+(S.mapm==='random'?' on':'')+'" data-on="mapm" data-v="random">Peta acak</button></div><p class="note">'+(S.mapm==='random'?'Pulau dan kota fiktif yang dibuat acak saat room dibuat. Semua pemain di room melihat peta yang sama.':'Peta Indonesia dengan 7 jaringan listrik, mulai tahun 1945.')+'</p>'+(S.mapm==='random'?mapOpts():'')+'<h4>Jadwal mulai</h4><div class="prof"><input type="datetime-local" id="oStc" value="'+dtLocal(defST())+'"></div><p class="note">Waktu dunia mulai berjalan otomatis pada tanggal dan jam ini (waktu perangkat Anda). Pemain bisa masuk lebih awal untuk menyiapkan perusahaan. Isi waktu yang sudah lewat untuk memulai langsung.</p><div class="cb"><button class="btn" data-on="create"'+(S.busy?' disabled':'')+'>Buat room</button></div>';
     h+='<h4>Gabung dengan kode</h4><div class="prof"><input type="text" id="oCode" maxlength="6" placeholder="KODE 6 KARAKTER" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em"></div><div class="cb"><button class="btn ghost" data-on="join"'+(S.busy?' disabled':'')+'>Gabung</button></div>';
   }else{
     var host=S.room;
     h+='<p>Kode room: <b style="font-size:1.4rem;letter-spacing:.25em">'+esc(S.code)+'</b></p><p class="note">Bagikan kode ini ke temanmu. '+(S.fb?'Mereka mendaftar dengan email di menu Main Online, lalu memasukkan kode ini.':'Mereka perlu masuk akun Claude dan membuka game ini.')+'</p>';
-    if(host){var hv=host.v,d=worldDay(hv),qh=hv.qh||24;if(t0Of(hv)==null)h+='<p><b>Waktu dunia belum dimulai (jeda).</b><br><span class="note">'+(host.uid===S.uid?'Pemain lain sudah bisa masuk dan menyiapkan perusahaan. Tekan Mulai setelah semua siap; waktu dunia baru berjalan sejak itu.':'Kamu sudah bisa masuk dan menyiapkan perusahaan. Waktu dunia berhenti sampai pembuat room menekan Mulai.')+'</span></p>';h+='<p>Tanggal dunia sekarang: <b>'+(window.JLN&&JLN.dateStr?JLN.dateStr(d):'hari ke-'+d)+'</b><br><span class="note">1 triwulan = '+(qh>=24?(qh/24)+' hari':qh<1?Math.round(qh*60)+' menit':qh+' jam')+' nyata (1 hari game ≈ '+Math.round(dayMs(qh)/6e3)/10+' menit; PLTD standar selesai ±'+Math.round(46*dayMs(qh)/6e4)+' menit).</span></p>'}
+    if(host){var hv=host.v,d=worldDay(hv),qh=hv.qh||24;if(t0Of(hv)==null&&hv.st!=null){h+='<p><b>Waktu dunia belum dimulai.</b><br>Mulai '+fmtDT(hv.st)+'<br>Hitung mundur: <b id="oCd">'+cdTxt(hv.st)+'</b><br><span class="note">Kamu sudah bisa masuk dan menyiapkan perusahaan. Waktu dunia berjalan otomatis saat jadwal tiba.</span></p>';if(host.uid===S.uid)h+='<h4>Ubah jadwal mulai</h4><div class="prof"><input type="datetime-local" id="oSt" value="'+dtLocal(hv.st)+'"></div><div class="cb"><button class="btn sm" data-on="sched"'+(S.busy?' disabled':'')+'>Simpan jadwal</button></div>'}else if(t0Of(hv)==null)h+='<p><b>Waktu dunia belum dimulai (jeda).</b><br><span class="note">'+(host.uid===S.uid?'Pemain lain sudah bisa masuk dan menyiapkan perusahaan. Tekan Mulai setelah semua siap; waktu dunia baru berjalan sejak itu.':'Kamu sudah bisa masuk dan menyiapkan perusahaan. Waktu dunia berhenti sampai pembuat room menekan Mulai.')+'</span></p>';h+='<p>Tanggal dunia sekarang: <b>'+(window.JLN&&JLN.dateStr?JLN.dateStr(d):'hari ke-'+d)+'</b><br><span class="note">1 triwulan = '+(qh>=24?(qh/24)+' hari':qh<1?Math.round(qh*60)+' menit':qh+' jam')+' nyata (1 hari game ≈ '+Math.round(dayMs(qh)/6e3)/10+' menit; PLTD standar selesai ±'+Math.round(46*dayMs(qh)/6e4)+' menit).</span></p>'}
     h+='<h4>Pemain ('+S.list.length+'/'+rmax()+')</h4>';
     S.list.slice().sort(function(a,b){return (b.uid===S.uid?1:0)-(a.uid===S.uid?1:0)}).forEach(function(x){h+='<div class="lnrow"><div><i class="dot" style="background:'+esc(x.v.col||'#888')+'"></i> <b>'+esc(x.v.name||'?')+'</b>'+(x.v.host?' <span class="tr">pembuat</span>':'')+(x.uid===S.uid?' <span class="tr tM">kamu</span>':'')+'</div></div>'});
     if(!host)h+='<p class="note">Menunggu data room…</p>';
     if(host&&S.me&&host.uid===S.uid&&rmax()<MAXH)h+='<div class="cb"><button class="btn sm" data-on="morep"'+(S.busy?' disabled':'')+'>Naikkan batas pemain ke '+(rmax()+1)+'</button></div><p class="note">Hanya pembuat room yang bisa menaikkan batas. Pastikan semua pemain sudah memakai versi terbaru sebelum pemain baru masuk.</p>';
     if(host&&S.me&&need()>SIMV)h+='<p class="note bad"><b>Versi game Anda terlalu lama untuk room ini.</b> Room butuh versi simulasi '+need()+' (milik Anda '+SIMV+'). </p><button type="button" class="btn" onclick="location.reload()">Muat ulang</button>';
     if(host&&S.me&&host.uid===S.uid&&SIMV>need())h+='<div class="cb"><button class="btn sm" data-on="reqv"'+(S.busy?' disabled':'')+'>Wajibkan versi simulasi '+SIMV+' untuk room ini</button></div><p class="note">Pemain dengan versi lebih lama tidak bisa masuk dan dunia mereka berhenti sampai memperbarui. Umumkan dulu ke semua pemain supaya mereka memperbarui sebelum ini ditekan.</p>';
-    if(host&&host.v)h+='<p class="note">Peta: '+(host.v.map&&host.v.map.m==='random'?'peta acak #'+(host.v.map.s|0)+(J().MTY[host.v.map.t]?', '+J().MTY[host.v.map.t].n:'')+(J().THEMES[host.v.map.th]?', tema '+J().THEMES[host.v.map.th].n:'')+(J().CLIM[host.v.map.c]?', iklim '+J().CLIM[host.v.map.c].n.toLowerCase():''):'Indonesia nyata')+'.</p>'+(host.v.map&&host.v.map.m==='random'?lobbySum(host.v.map):'');     if(host&&S.me&&host.uid===S.uid&&t0Of(host.v)==null)h+='<div class="cb"><button class="btn big" data-on="start"'+(S.busy||need()>SIMV?' disabled':'')+'>▶ Mulai waktu dunia</button></div><p class="note">Setelah ditekan, waktu berjalan terus dan tidak bisa dijeda lagi.</p>';
+    if(host&&host.v)h+='<p class="note">Peta: '+(host.v.map&&host.v.map.m==='random'?'peta acak #'+(host.v.map.s|0)+(J().MTY[host.v.map.t]?', '+J().MTY[host.v.map.t].n:'')+(J().THEMES[host.v.map.th]?', tema '+J().THEMES[host.v.map.th].n:'')+(J().CLIM[host.v.map.c]?', iklim '+J().CLIM[host.v.map.c].n.toLowerCase():''):'Indonesia nyata')+'.</p>'+(host.v.map&&host.v.map.m==='random'?lobbySum(host.v.map):'');     if(host&&S.me&&host.uid===S.uid&&t0Of(host.v)==null&&host.v.st==null)h+='<div class="cb"><button class="btn big" data-on="start"'+(S.busy||need()>SIMV?' disabled':'')+'>▶ Mulai waktu dunia</button></div><p class="note">Setelah ditekan, waktu berjalan terus dan tidak bisa dijeda lagi.</p>';
     if(host&&S.me)h+='<div class="cb"><button class="btn big" data-on="play"'+(need()>SIMV?' disabled':'')+'>'+(need()>SIMV?'Perbarui game dulu':'Masuk ke dunia bersama')+'</button></div>';
     h+='<p class="note">Keluar dari room tidak menghapus perusahaanmu. Ia tetap berjalan otomatis di dunia bersama, dan kamu bisa masuk lagi dengan kode yang sama. Pemain lain tidak terpengaruh. Membuat atau bergabung ke room lain menghapus perusahaanmu di room ini.</p>';
     h+='<p class="note">Dunia berjalan terus menurut jam nyata, tanpa jeda. Saat kamu offline, perusahaanmu dirawat otomatis dengan tarif tetap.</p>';
@@ -5866,7 +5874,7 @@ function paint(){
   if(S.inf)h+='<p class="note" style="color:#7be0a8">'+esc(S.inf)+'</p>';
   if(S.err)h+='<p class="note" style="color:#ff8a8a">'+esc(S.err)+'</p>';
   h+='<div class="cb"><button class="btn ghost" data-on="close">Tutup</button></div></div>';
-  var keep=$('oCode')?$('oCode').value:'',kn1=$('oNew')?$('oNew').value:'',kn2=$('oNew2')?$('oNew2').value:'';m.innerHTML=h;if($('oCode')&&keep)$('oCode').value=keep;if($('oNew')&&kn1)$('oNew').value=kn1;if($('oNew2')&&kn2)$('oNew2').value=kn2;
+  var kst_=$('oStc')?$('oStc').value:'',ksv_=$('oSt')?$('oSt').value:'',keep=$('oCode')?$('oCode').value:'',kn1=$('oNew')?$('oNew').value:'',kn2=$('oNew2')?$('oNew2').value:'';m.innerHTML=h;if($('oStc')&&kst_)$('oStc').value=kst_;if($('oSt')&&ksv_)$('oSt').value=ksv_;if($('oCode')&&keep)$('oCode').value=keep;if($('oNew')&&kn1)$('oNew').value=kn1;if($('oNew2')&&kn2)$('oNew2').value=kn2;
 }
 function open(){var m=$('omodal');m.className='show';paint();init().then(paint)}
 function close(){$('omodal').className=''}
@@ -5925,6 +5933,7 @@ document.addEventListener('click',function(e){
   else if(a==='morep'){var hh=S.room&&S.room.v;if(hh&&S.room.uid===S.uid&&rmax()<MAXH){S.busy=true;S.err='';var nv2={};for(var k2 in hh)nv2[k2]=hh[k2];nv2.max=rmax()+1;S.db.doc('players/'+S.uid).set(nv2).then(function(){S.me=nv2;if(S.room&&S.room.uid===S.uid)S.room.v=nv2;S.inf='Batas pemain dinaikkan menjadi '+nv2.max+'.'}).catch(function(){S.err='Gagal menaikkan batas. Coba lagi.'}).then(function(){S.busy=false;paint()});paint()}}
   else if(a==='reqv'){var h3=S.room&&S.room.v;if(h3&&S.room.uid===S.uid&&SIMV>need()){S.busy=true;S.err='';var n3={};for(var k3 in h3)n3[k3]=h3[k3];n3.req=SIMV;S.db.doc('players/'+S.uid).set(n3).then(function(){S.me=n3;if(S.room&&S.room.uid===S.uid)S.room.v=n3;S.inf='Room kini mewajibkan versi simulasi '+SIMV+'.'}).catch(function(){S.err='Gagal menyimpan. Coba lagi.'}).then(function(){S.busy=false;paint()});paint()}}
   else if(a==='start'){if(S.room&&S.room.uid===S.uid&&S.room.v.t0==null){var nv={};for(var k in S.room.v)nv[k]=S.room.v[k];nv.t0=Date.now();S.busy=true;paint();S.db.doc('players/'+S.uid).set(nv).catch(function(){S.err='Gagal memulai. Coba lagi.'}).then(function(){S.busy=false;paint()})}}
+  else if(a==='sched'){var sv_=stParse($('oSt')&&$('oSt').value);if(sv_!=null&&S.room&&S.room.uid===S.uid&&S.room.v.t0==null&&t0Of(S.room.v)==null){var ns={};for(var kk in S.room.v)ns[kk]=S.room.v[kk];ns.st=sv_;S.busy=true;paint();S.db.doc('players/'+S.uid).set(ns).then(function(){S.room.v=ns;S.inf='Jadwal mulai disimpan.'}).catch(function(){S.err='Gagal menyimpan jadwal. Coba lagi.'}).then(function(){S.busy=false;paint()})}}
   else if(a==='play'){if(need()>SIMV){S.err='Perbarui game dulu (versi simulasi '+SIMV+' < '+need()+').';paint()}else window.ONL.start()}
 });
 $('omodal').addEventListener('click',function(e){if(e.target===this)close()});
@@ -5938,7 +5947,8 @@ function resetD(){for(var k in D.subs){try{D.subs[k]&&D.subs[k]()}catch(e){}}D.l
 function wipeMine(){var q0=D.q,uid=S.uid;resetD();return q0.catch(function(){}).then(function(){return S.db.collection('players/'+uid+'/logs').get()}).then(function(q){var ps=[];q.docs.forEach(function(d){ps.push(S.db.doc('players/'+uid+'/logs/'+d.id).delete().catch(function(){}))});return Promise.all(ps)}).catch(function(){})}
 function J(){return window.JLN}
 function dMs(){var h=S.room&&S.room.v;return dayMs(h&&h.qh||24)}
-function pauseBar(){var h=S.room&&S.room.v,p=!!(h&&D.entered&&t0Of(h)==null),b=document.getElementById('mpPause');if(p&&!b){b=document.createElement('div');b.id='mpPause';b.style.cssText='position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9999;background:#b45309;color:#fff;padding:5px 14px;border-radius:0 0 10px 10px;font:600 13px sans-serif;pointer-events:none';b.textContent='⏸ Waktu dunia dijeda — menunggu pembuat room menekan Mulai';document.body.appendChild(b)}else if(!p&&b)b.remove()}
+function pauseBar(){var h=S.room&&S.room.v,p=!!(h&&D.entered&&t0Of(h)==null),b=document.getElementById('mpPause');if(p&&!b){b=document.createElement('div');b.id='mpPause';b.style.cssText='position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9999;background:#b45309;color:#fff;padding:5px 14px;border-radius:0 0 10px 10px;font:600 13px sans-serif;pointer-events:none';document.body.appendChild(b)}else if(!p&&b)b.remove();b=document.getElementById('mpPause');if(b&&p)b.textContent=h.st!=null?'⏸ Waktu dunia dimulai dalam '+cdTxt(h.st):'⏸ Waktu dunia dijeda — menunggu pembuat room menekan Mulai'}
+setInterval(function(){try{var hh=S.room&&S.room.v;if(!hh||hh.st==null)return;var e=document.getElementById('oCd');if(e)e.textContent=cdTxt(hh.st);if(e&&t0Of(hh)!=null)paint();pauseBar()}catch(x){}},1000);
 function curWorldDay(){var h=S.room&&S.room.v;return h?worldDay(h):0}
 function pad(n){return ('000'+n).slice(-3)}
 function need(){var h=S.room&&S.room.v;return(h&&h.req)||1}
