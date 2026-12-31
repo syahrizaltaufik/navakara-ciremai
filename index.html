@@ -238,7 +238,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798491401";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798492501";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -3528,7 +3528,7 @@ function loop(now){if(!loop.last)loop.last=now;var dt=Math.min(250,now-loop.last
  if(J.getState()&&J.getState().mp){if(window.ONL&&ONL.on){try{var d0=J.getState().day;ONL.tick();if(J.getState().day!==d0&&!ONL.catching)afterDay()}catch(e){window.__loopErr=String(e&&e.stack||e)}}}
  else if(!paused&&J.getState()&&!J.getState().over&&rtOn()){var Sr_=J.getState();if(!Sr_.rtT)Sr_.rtT=Date.now();var due_=Math.floor((Date.now()-Sr_.rtT)/RTMS),nr_=0;window.RTCATCH=due_>3;while(due_>0&&nr_<40&&!paused){Sr_.rtT+=RTMS;due_--;nr_++;J.dayStep();afterDay()}}
  else if(!paused&&J.getState()&&!J.getState().over){loop.acc=(loop.acc||0)+dt*spd;var n=0;while(loop.acc>=1000&&n<40&&!paused){loop.acc-=1000;J.dayStep();n++;afterDay()}}
- var gs_=J.getState();if(!paused&&gs_&&!gs_.over)animT+=dt/1000*(spd>=8?2.2:spd>=4?1.8:spd>=2?1.4:1);
+ var gs_=J.getState();if(gs_&&!gs_.over&&(!paused||gs_.mp))animT+=dt/1000*(spd>=8?2.2:spd>=4?1.8:spd>=2?1.4:1);
  if(n_ready){var iv_=document.hidden?1000:(now-(draw.lm||0)<500||hov||build||pending?33:(paused?110:55));if(!loop.fr||now-loop.fr>iv_){loop.fr=now;try{var mw_=$('mapwrap');if(mw_&&mw_.clientWidth>0&&(Math.abs(mw_.clientWidth-CW)>1||cv.width!==Math.round(CW*DPR)||!isFinite(view.cx)||!isFinite(view.cy)||!(view.z>0))){if(!isFinite(view.cx)||!isFinite(view.cy)||!(view.z>0))defView();fit()}draw(now);loop.bad=0}catch(e){window.__drawErr=String(e&&e.stack||e);loop.bad=(loop.bad||0)+1;if(loop.bad===3){try{buildTerrain();fit()}catch(e2){}}}}}
  requestAnimationFrame(loop)}
 var n_ready=false;
@@ -3557,7 +3557,7 @@ function afterDay(){var S=J.getState();perumNotice(S);protPoll(S);corrPoll(S);va
 var RTS=1/30,RTMS=30000;function rtOn(){var S_=J.getState();return !!(S_&&S_.rt&&!S_.mp)}
 window.JLN_RTAPPLY=function(){document.body.classList.toggle('wnyata',rtOn());var b1=document.querySelector('#speed button[data-s="1"]');if(b1){b1.title=rtOn()?'Waktu nyata: 1 bulan sekitar 15 menit':'Kecepatan 1\u00d7: 1 hari per detik';b1.setAttribute('aria-label',b1.title)}setSpeed(paused?0:1)};
 function rtResume(){var S_=J.getState();if(!S_||!S_.rt||S_.mp)return;if(S_.rtRun&&S_.rtT){var due=(Date.now()-S_.rtT)/RTMS;if(due>1095){S_.rtT=Date.now()-1095*RTMS;due=1095}setSpeed.keep=1;setSpeed(1);setSpeed.keep=0;if(due>=2)toast('Waktu nyata: '+Math.floor(due)+' hari berlalu saat Anda pergi, sedang dikejar.')}else{S_.rtT=Date.now()}}
-function setSpeed(s){document.body.classList.toggle('wnyata',rtOn());var b1_=document.querySelector('#speed button[data-s="1"]');if(b1_){b1_.title=rtOn()?'Waktu nyata: 1 bulan sekitar 15 menit':'Kecepatan 1\u00d7: 1 hari per detik'}var wasP_=paused;if(s===0){paused=true}else{paused=false;spd=rtOn()?RTS:Math.min(8,s)}var Sx_=J.getState();if(Sx_&&Sx_.rt&&!Sx_.mp){if(wasP_&&!paused&&!setSpeed.keep)Sx_.rtT=Date.now();Sx_.rtRun=paused?0:1}$('speed').classList.toggle('wait',paused&&!J.getState().day);var b=document.querySelectorAll('#speed button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',(+b[i].getAttribute('data-s'))===(paused?0:(rtOn()?1:spd)))}
+function setSpeed(s){document.body.classList.toggle('wnyata',rtOn());var b1_=document.querySelector('#speed button[data-s="1"]');if(b1_){b1_.title=rtOn()?'Waktu nyata: 1 bulan sekitar 15 menit':'Kecepatan 1\u00d7: 1 hari per detik'}var wasP_=paused;if(s===0){var gm_=J.getState();paused=!(gm_&&gm_.mp)}else{paused=false;spd=rtOn()?RTS:Math.min(8,s)}var Sx_=J.getState();if(Sx_&&Sx_.rt&&!Sx_.mp){if(wasP_&&!paused&&!setSpeed.keep)Sx_.rtT=Date.now();Sx_.rtRun=paused?0:1}$('speed').classList.toggle('wait',paused&&!J.getState().day);var b=document.querySelectorAll('#speed button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',(+b[i].getAttribute('data-s'))===(paused?0:(rtOn()?1:spd)))}
 function renderHud(){var S=J.getState(),me=S.cos[J.me()],n30=S.net30.length?S.net30.reduce(function(a,b){return a+b},0)/S.net30.length:0;
  $('date').textContent=J.dateStr(S.day);$('ticker').textContent=S.log.length?J.dateStr(S.log[0].day)+' · '+S.log[0].text:'';$('cash').textContent=(me.cash<0?'−':'')+'Rp '+fm(Math.abs(me.cash));$('cash').className=me.cash<0?'bad':'';
  $('net').textContent=fmd(n30)+'/hari';$('net').className=n30<0?'bad':'ok';
@@ -6047,7 +6047,7 @@ function tick(){
   if(D.entered&&need()===7&&S.room&&S.room.uid===S.uid&&jl.v7Need&&jl.v7Need()&&(!D.v7Sent||Date.now()-D.v7Sent>90000)){D.v7Sent=Date.now();jl.v7Start()}
   if(D.entered&&need()===6&&S.room&&S.room.uid===S.uid&&jl.v6Need&&jl.v6Need()&&(!D.v6Sent||Date.now()-D.v6Sent>90000)){D.v6Sent=Date.now();jl.v6Start()}
   if(D.entered&&need()>=4&&S.room&&S.room.uid===S.uid&&jl.v4Need&&jl.v4Need()&&(!D.v4Sent||Date.now()-D.v4Sent>90000)){D.v4Sent=Date.now();jl.v4Start()}
-  var target=curWorldDay(),day=jl.mpRun(evs,target,D.entered?40:60);
+  var target=curWorldDay(),day,t1_=performance.now();if(D.entered){do{day=jl.mpRun(evs,target,5)}while(day<target&&performance.now()-t1_<14)}else day=jl.mpRun(evs,target,60);
   jl.mpViewer(S.uid);
   if(D.entered&&day>=target&&Date.now()-D.cpSaveT>60000){D.cpSaveT=Date.now();var cp=jl.mpCp(30);if(cp&&cp.day!==D.cpSaved){var sg2=evSig(evs,cp.day);D.cpSaved=cp.day;cpPut('room_'+S.code,{ver:window.JLN_BUILD,need:need(),day:cp.day,j:cp.j,rs:cp.rs,n:sg2.n,h:sg2.h})}}
   pauseBar();
