@@ -238,7 +238,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798489601";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798490801";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -3544,7 +3544,7 @@ function condBar(p){var wr=J.wearOf(p),cd=Math.round((1-wr)*100);return '<div cl
 function hydLine(p){var W={hydro:['Debit','debit',.5,'hq','hyd',1.93,'sungai'],mh:['Debit','debit',.5,'hq','hyd',1.93,'sungai'],sun:['Sinar','sinar',.25,'sunQ','sun',1.95,'lokasi'],wind:['Angin','angin',.3,'windQ','wind',2.5,'lokasi']}[p.t];if(!W||p.dead||p.bl>0||p.off)return'';var q=J.ps(p),w=J.weatherNow(p.g)[W[4]],eff=J.perfOf(p),ov=p.age-q.mi;if(ov>0)eff*=ov>30?.7:.88;var per=q.mw*q.cf*W[2]*(p[W[3]]||1)*eff*(1-(p.loss||0)),pot=per*w,need=per>0?q.mw/per:0,mx=per*W[5],f=function(v){return v.toFixed(2).replace('.',',')};
  var tip=W[4]==='hyd'?'Debit 1,00 = rata-rata sungai. Naik turun menurut musim dan cuaca (kira-kira 0,3 sampai 1,9). Kualitas lokasi sudah ikut dihitung pada kapasitas.':W[4]==='sun'?'Sinar 1,00 = rata-rata tahunan. Naik turun menurut musim dan cuaca (kira-kira 0,25 sampai 1,9). Terendah di musim hujan. Kualitas lokasi sudah ikut dihitung pada kapasitas.':'Angin 1,00 = rata-rata tahunan. Naik turun menurut musim dan cuaca (kira-kira 0,05 sampai 2,5). Terkuat sekitar Juli sampai Agustus. Kualitas lokasi sudah ikut dihitung pada kapasitas.';
  return '<div class="am" title="'+tip+'">'+W[0]+' sekarang ×'+f(w)+' · keluaran potensial '+J.fmw(pot)+' dari '+J.fmw(q.mw)+' MW pasang · beban penuh butuh '+W[1]+' ×'+f(need)+(need>W[5]?' (tidak pernah tercapai, batas '+W[6]+' ini ±'+Math.round(mx/q.mw*100)+'% dari kapasitas)':'')+'</div>'}
-function brief(p){var b=J.bppOf(p),tf=J.getState().cos[J.me()].price,mg=tf-b.total,q=pst(p);return '<div class="am">'+GN(p.g)+' · '+q.B.n+' · Lv '+(p.up||0)+'/3</div>'+ldBar(p)+condBar(p)+hydLine(p)+'<div class="chips2"><span class="chip2" title="Biaya pokok produksi per kWh">BPP Rp '+rp(b.total)+'</span><span class="chip2 '+(mg<0?'neg':'pos')+'" title="Selisih tarif dengan BPP">'+(mg<0?'Rugi':'Margin')+' Rp '+rp(Math.abs(mg))+'</span><span class="chip2" title="Rawat berikutnya">Rawat '+(pst(p).mi-p.age>=0?Math.ceil(pst(p).mi-p.age)+' hr':'telat')+'</span></div>'}
+function brief(p){var b=J.bppOf(p),S0_=J.getState(),tf=(S0_.mk&&S0_.mkP&&S0_.mkP[p.g]>0)?Math.round(S0_.mkP[p.g]):S0_.cos[J.me()].price,mg=tf-b.total,q=pst(p);return '<div class="am">'+GN(p.g)+' · '+q.B.n+' · Lv '+(p.up||0)+'/3</div>'+ldBar(p)+condBar(p)+hydLine(p)+'<div class="chips2"><span class="chip2" title="Biaya pokok produksi per kWh">BPP Rp '+rp(b.total)+'</span><span class="chip2 '+(mg<0?'neg':'pos')+'" title="Selisih harga jual (harga pasar grid bila mode pasar) dengan BPP">'+(mg<0?'Rugi':'Margin')+' Rp '+rp(Math.abs(mg))+'</span><span class="chip2" title="Rawat berikutnya">Rawat '+(pst(p).mi-p.age>=0?Math.ceil(pst(p).mi-p.age)+' hr':'telat')+'</span></div>'}
 function bppLine(p){if(p.dead||p.bl>0||p.off)return'';var b=J.bppOf(p),S_=J.getState(),mkm=!!S_.mk&&S_.mkP&&S_.mkP[p.g]>0,tf=mkm?Math.round(S_.mkP[p.g]):S_.cos[J.me()].price,mg=tf-b.total;return'<div class="am bpp">BPP <b>Rp '+rp(b.total)+'/kWh</b> · '+(p.t==='sun'||p.t==='wind'?'':p.t==='hydro'?'retribusi air '+rp(b.fuel)+' · ':'bahan bakar '+rp(b.fuel)+' · ')+(b.carbon>=1?'karbon '+rp(b.carbon)+' · ':'')+'tetap '+rp(b.fix)+' · rawat '+rp(b.mnt)+' · modal '+rp(b.cap)+'<br><span class="'+(mg<0?'neg':'pos')+'">'+(mg<0?'Rugi':'Margin')+' Rp '+rp(Math.abs(mg))+'/kWh terhadap '+(mkm?'harga pasar '+GN(p.g)+' hari ini Rp ':'tarif Rp ')+rp(tf)+'</span></div>'}
 function bppAvg(mine){var s=0,w=0;mine.forEach(function(p){if(p.dead||p.bl>0||!(p.last>0))return;var b=J.bppOf(p);s+=b.total*p.last;w+=p.last});return w>0?s/w:0}
 function corrPoll(S){if(!S.corr||$('cmodal').classList.contains('show')||$('modal').className||$('wmodal').className)return;var cr=S.corr;askOpen('Indikasi korupsi di perusahaan','<p>'+cr.who+'. Dana sekitar <b>'+fm(cr.amt)+'</b> dicurigai hilang.</p><p>Audit internal butuh <b>'+fm(cr.aud)+'</b> dan belum tentu menemukan bukti. Bila dibiarkan, uang itu hilang dan kebocoran bisa berlanjut berminggu-minggu. Tanpa jawaban dalam 3 hari, kasus dianggap dibiarkan.</p>','Audit, '+fm(cr.aud),function(){var r=J.resolveCorr(true);toast(r.ok?(r.found?'Pelaku terbongkar, sebagian dana kembali.':'Audit tidak menemukan bukti.'):r.msg,r.ok?(r.found?'ok':'warn'):'warn')},0,'Biarkan',function(){J.resolveCorr(false);toast('Kasus dibiarkan. Dana hilang.','warn')})}
@@ -5945,9 +5945,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('omodal')
 
 /* ---------- Penggerak dunia bersama ---------- */
 document.addEventListener('pointerdown',function(){window._lastAct=Date.now()},true);window._lastAct=Date.now();
-var D={logs:{},mine:[],subs:{},known:{},started:false,q:Promise.resolve(),seedN:1,catching:false,lateMin:1e9,full:false,evs:[],evKey:''};
+var D={logs:{},mine:[],subs:{},known:{},started:false,q:Promise.resolve(),seedN:1,catching:false,lateMin:1e9,full:false,evs:[],evKey:'',ok:0,push:0,fail:0,lt:0};
 var CH=100;
-function resetD(){for(var k in D.subs){try{D.subs[k]&&D.subs[k]()}catch(e){}}D.logs={};D.mine=[];D.myLoaded=false;D.subs={};D.known={};D.started=false;D.init=0;D.entered=false;D.catching=false;D.lateMin=1e9;D.full=false;D.evs=[];D.evKey='';D.q=Promise.resolve();if(window.ONL)window.ONL.on=false}
+function resetD(){for(var k in D.subs){try{D.subs[k]&&D.subs[k]()}catch(e){}}D.logs={};D.mine=[];D.myLoaded=false;D.subs={};D.known={};D.started=false;D.init=0;D.entered=false;D.catching=false;D.lateMin=1e9;D.full=false;D.evs=[];D.evKey='';D.ok=0;D.push=0;D.fail=0;D.lt=0;D.q=Promise.resolve();if(window.ONL)window.ONL.on=false}
 function wipeMine(){var q0=D.q,uid=S.uid;resetD();return q0.catch(function(){}).then(function(){return S.db.collection('players/'+uid+'/logs').get()}).then(function(q){var ps=[];q.docs.forEach(function(d){ps.push(S.db.doc('players/'+uid+'/logs/'+d.id).delete().catch(function(){}))});return Promise.all(ps)}).catch(function(){})}
 function J(){return window.JLN}
 function dMs(){var h=S.room&&S.room.v;return dayMs(h&&h.qh||24)}
@@ -5971,7 +5971,7 @@ function subLogs(){
     D.subs[S.uid]=S.db.collection('players/'+S.uid+'/logs').onSnapshot(function(q){
       if(D.myLoaded||D.mine.length)return;var ds=q.docs.slice().sort(function(a,b){return a.id<b.id?-1:1});
       ds.forEach(function(d){var v=d.data();if(v&&v.a)v.a.forEach(function(r){D.mine.push(r)})});
-      lsMerge();D.myLoaded=true;var u=D.subs[S.uid];D.subs[S.uid]=function(){};try{u&&u()}catch(e){}
+      D.ok=D.mine.length;lsMerge();D.myLoaded=true;var u=D.subs[S.uid];D.subs[S.uid]=function(){};try{u&&u()}catch(e){}
     },function(){D.myErr=1});
   }
 }
@@ -5995,11 +5995,11 @@ function lsSave(){try{localStorage.setItem(lsKey(),JSON.stringify(D.mine))}catch
 function lsMerge(){try{var raw=localStorage.getItem(lsKey());if(!raw)return;var ls=JSON.parse(raw);if(!(ls instanceof Array)||ls.length<=D.mine.length)return;
   for(var i=0;i<D.mine.length;i++)if(JSON.stringify(ls[i])!==JSON.stringify(D.mine[i]))return;
   var from=D.mine.length;D.mine=ls;persistFrom(from)}catch(e){}}
-function persistFrom(from){for(var idx=Math.floor(from/CH);idx<=Math.floor((D.mine.length-1)/CH);idx++){(function(ix){var chunk=D.mine.slice(ix*CH,ix*CH+CH);D.q=D.q.then(function(){return S.db.doc('players/'+S.uid+'/logs/c'+pad(ix)).set({a:chunk})}).catch(function(){})})(idx)}}
-function persist(){
-  var idx=Math.floor((D.mine.length-1)/CH),chunk=D.mine.slice(idx*CH);
-  D.q=D.q.then(function(){return S.db.doc('players/'+S.uid+'/logs/c'+pad(idx)).set({a:chunk})}).catch(function(e){if(window.JLNUI&&window.toastMP)window.toastMP(wErr(e))});
-}
+function pushAll(){if(D.push||!S||!S.uid||D.ok>=D.mine.length)return;var n=D.mine.length,q=D.q;D.push=1;D.lt=Date.now();
+  for(var idx=Math.floor(D.ok/CH);idx<=Math.floor((n-1)/CH);idx++)(function(ix){q=q.then(function(){return S.db.doc('players/'+S.uid+'/logs/c'+pad(ix)).set({a:D.mine.slice(ix*CH,ix*CH+CH)})})})(idx);
+  D.q=q.then(function(){D.ok=Math.max(D.ok,n);D.push=0;if(D.fail){D.fail=0;if(window.toastMP)window.toastMP('Semua aksi sudah terkirim ke server.')}if(D.ok<D.mine.length)setTimeout(pushAll,0)}).catch(function(e){D.push=0;if(!D.fail){D.fail=Date.now();if(window.toastMP)window.toastMP('Aksimu belum terkirim ke pemain lain. Mencoba lagi otomatis…')}})}
+function persistFrom(from){D.ok=Math.min(D.ok,from);pushAll()}
+function persist(){pushAll()}
 function hook(k,a,d){
   if(!D.myLoaded)return;
   var i=D.mine.length;D.mine.push([d,k,a]);D.known[S.uid+':'+i]=1;J().mpMark(S.uid+':'+i);lsSave();persist();
@@ -6023,6 +6023,7 @@ function tick(){
   if(need()>SIMV){var mb2=$('mbusy');if(mb2){mb2.innerHTML='<div class="rlb"><b>Perlu pembaruan game</b><span>Room ini kini butuh versi game yang lebih baru. Muat ulang halaman agar bisa melanjutkan.</span><button type="button" class="btn" onclick="location.reload()">Muat ulang</button></div>';mb2.className='show'}return}
   if(!D.myLoaded){var mb3=$('mbmsg');if(mb3&&!D.entered)mb3.textContent=D.myErr?'Gagal memuat data perusahaanmu dari server. Periksa koneksi lalu muat ulang halaman.':'Memuat data perusahaanmu dari server…';return}
   var jl=J();if(!jl.getState()||!jl.getState().mp)return;
+  if(D.ok<D.mine.length&&!D.push&&Date.now()-D.lt>6000)pushAll();
   var evs=buildEvents(),key=evs.length+':'+(evs.length?evs[evs.length-1].id:'');
   if(!D.cpDone){
     if(!D.cpLoaded&&Date.now()-D.cpWait<4000){var mc=$('mbmsg');if(mc&&!D.entered)mc.textContent='Memeriksa titik simpan…';return}
