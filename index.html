@@ -238,7 +238,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798490801";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1798491401";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -3528,7 +3528,7 @@ function loop(now){if(!loop.last)loop.last=now;var dt=Math.min(250,now-loop.last
  if(J.getState()&&J.getState().mp){if(window.ONL&&ONL.on){try{var d0=J.getState().day;ONL.tick();if(J.getState().day!==d0&&!ONL.catching)afterDay()}catch(e){window.__loopErr=String(e&&e.stack||e)}}}
  else if(!paused&&J.getState()&&!J.getState().over&&rtOn()){var Sr_=J.getState();if(!Sr_.rtT)Sr_.rtT=Date.now();var due_=Math.floor((Date.now()-Sr_.rtT)/RTMS),nr_=0;window.RTCATCH=due_>3;while(due_>0&&nr_<40&&!paused){Sr_.rtT+=RTMS;due_--;nr_++;J.dayStep();afterDay()}}
  else if(!paused&&J.getState()&&!J.getState().over){loop.acc=(loop.acc||0)+dt*spd;var n=0;while(loop.acc>=1000&&n<40&&!paused){loop.acc-=1000;J.dayStep();n++;afterDay()}}
- var gs_=J.getState();if(!paused&&gs_&&!gs_.over&&!(gs_.mp&&window.ONL&&ONL.catching))animT+=dt/1000*(spd>=8?2.2:spd>=4?1.8:spd>=2?1.4:1);
+ var gs_=J.getState();if(!paused&&gs_&&!gs_.over)animT+=dt/1000*(spd>=8?2.2:spd>=4?1.8:spd>=2?1.4:1);
  if(n_ready){var iv_=document.hidden?1000:(now-(draw.lm||0)<500||hov||build||pending?33:(paused?110:55));if(!loop.fr||now-loop.fr>iv_){loop.fr=now;try{var mw_=$('mapwrap');if(mw_&&mw_.clientWidth>0&&(Math.abs(mw_.clientWidth-CW)>1||cv.width!==Math.round(CW*DPR)||!isFinite(view.cx)||!isFinite(view.cy)||!(view.z>0))){if(!isFinite(view.cx)||!isFinite(view.cy)||!(view.z>0))defView();fit()}draw(now);loop.bad=0}catch(e){window.__drawErr=String(e&&e.stack||e);loop.bad=(loop.bad||0)+1;if(loop.bad===3){try{buildTerrain();fit()}catch(e2){}}}}}
  requestAnimationFrame(loop)}
 var n_ready=false;
