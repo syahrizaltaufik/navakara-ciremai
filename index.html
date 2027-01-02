@@ -292,7 +292,7 @@ window.PIK=(function(){var D=window.ICO,css='',P='data:image/webp;base64,';
 document.addEventListener("DOMContentLoaded",function(){try{PIK.skin()}catch(e){}setInterval(function(){try{PIK.skin()}catch(e){}},1500)});</script>
 
 
-<script>window.__t0=Date.now();window.JLN_BUILD="1798911002";</script>
+<script>window.__t0=Date.now();window.JLN_BUILD="1798912002";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -3571,7 +3571,7 @@ function riversOf(){if(DRV)return DRV;DRV=[];J.HYDRO.forEach(function(h){if(h.k!
 function buildDetail(){
  var bw_=RCW?RCW*1.5:CW,bh_=RCH?RCH*1.5:CH,P=Math.max(3,Math.round(bw_/200));if(mob.matches)P=Math.max(P,Math.round(Math.sqrt(bw_*bh_/15000)));var w=Math.ceil(CW/P),h=Math.ceil(CH/P);
  if(!DET.cv)DET.cv=document.createElement('canvas');var c=DET.cv;if(c.width!==w||c.height!==h){c.width=w;c.height=h}DET.P=P;
- var d=c.getContext('2d');d.setTransform(1/P,0,0,1/P,0,0);d.clearRect(0,0,CW+P,CH+P);
+ var d=c.getContext('2d',{willReadFrequently:true});d.setTransform(1/P,0,0,1/P,0,0);d.clearRect(0,0,CW+P,CH+P);
  var TXd=!!(TXU&&TX.ok&&TX.t.length===16&&TX.d.length===24&&window.TILE),cdT=J.LW/(Math.pow(2,Math.floor(Math.log(view.z*growG)/Math.LN2))*34),TL=Math.max(90,cdT*7/(V.w/CW)),TS_=TL*2,ox0=px(0),oy0=py(0);
  d.fillStyle='#78b0c4';d.fillRect(0,0,CW+P,CH+P);
  if(TXd){d.fillStyle=txPat(d,1,TS_,ox0,oy0);d.fillRect(0,0,CW+P,CH+P)}
@@ -3640,7 +3640,7 @@ function buildDetailM0(m){var cw=CW,ch=CH,v=V,mw=v.w*m,mh=v.h*m;V={l0:v.l0-mw,t0
 function drawDetail(){var z=view.z;if(z<=DZ0)return;var a=Math.min(1,(z-DZ0)/(DZ1-DZ0));
  var kb=[RCW||CW,RCH||CH,lastSig,AG().join(',')].join('|'),D=DET.v,ok=false;
  if(DET.cv&&D&&DET.key===kb){var sc0=D.k/(V.w/CW),ex=Math.abs(sc0-1);ok=px(D.l0)<=1&&py(D.t0)<=1&&px(D.l0+D.w)>=CW-1&&py(D.t0-D.h)>=CH-1&&(ex<.002||(DETLITE&&ex<.05))}
- if(!ok){buildDetailM(PCB?0:.25);DET.key=kb;D=DET.v}
+ if(!ok){if(DETLITE&&!PCB&&D&&DET.cv&&DET.key===kb&&Math.abs(D.k/(V.w/CW)-1)<.05&&performance.now()-(DET.bt||0)<350){}else{buildDetailM(PCB?0:.25);DET.key=kb;D=DET.v;DET.bt=performance.now()}}
  var sc=D.k/(V.w/CW);cx.save();cx.globalAlpha=a;cx.imageSmoothingEnabled=false;cx.drawImage(DET.cv,px(D.l0),py(D.t0),DET.cv.width*DET.P*sc,DET.cv.height*DET.P*sc);cx.restore()}
 var DETLITE=false;
 var TOUCH=window.matchMedia('(pointer:coarse)'),mob=window.matchMedia('(max-width:820px),(max-height:520px)');
