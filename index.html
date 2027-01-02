@@ -292,7 +292,7 @@ window.PIK=(function(){var D=window.ICO,css='',P='data:image/webp;base64,';
 document.addEventListener("DOMContentLoaded",function(){try{PIK.skin()}catch(e){}setInterval(function(){try{PIK.skin()}catch(e){}},1500)});</script>
 
 
-<script>window.__t0=Date.now();window.JLN_BUILD="1798909002";</script>
+<script>window.__t0=Date.now();window.JLN_BUILD="1798910002";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -3878,11 +3878,11 @@ function drawGrid(k){if(!layers.grid)return;var cwp=sx(GCELL);if(cwp<7)return;va
 /* ---------- cache bingkai peta: geser tanpa gambar ulang (HP) ---------- */
 var PC={cv:null,cx:null,D:null,key:'',t:0},PCB=0,PCOFF=0,RCW=0,RCH=0,PCM=.35;
 function pcKey(){var S=J.getState();return [view.z,CW,CH,DPR,lastSig,Math.floor(J.yNow()),JSON.stringify(layers),build?1:0,S.plants.length,(S.sto||[]).length,(S.fts||[]).length].join('|')}
-function pcBuild(now){var CW0=CW,CH0=CH,V0=V,cx0=cx,ok=false;
+function pcBuild(now,ox,oy){ox=ox||0;oy=oy||0;var CW0=CW,CH0=CH,V0=V,cx0=cx,ok=false;
  if(!PC.cv){PC.cv=document.createElement('canvas');PC.cx=PC.cv.getContext('2d')}
  var pw=Math.round(CW0*(1+2*PCM)*DPR),ph=Math.round(CH0*(1+2*PCM)*DPR);if(PC.cv.width!==pw||PC.cv.height!==ph){PC.cv.width=pw;PC.cv.height=ph}
  PC.cx.setTransform(1,0,0,1,0,0);PC.cx.clearRect(0,0,pw,ph);
- var cwv=pw/DPR,chv=ph/DPR,Vv={l0:V0.l0-V0.w*(cwv-CW0)/2/CW0,t0:V0.t0+V0.h*(chv-CH0)/2/CH0,w:V0.w*cwv/CW0,h:V0.h*chv/CH0};
+ var cwv=pw/DPR,chv=ph/DPR,Vv={l0:V0.l0-V0.w*(cwv-CW0)/2/CW0+V0.w*ox/CW0,t0:V0.t0+V0.h*(chv-CH0)/2/CH0-V0.h*oy/CH0,w:V0.w*cwv/CW0,h:V0.h*chv/CH0};
  try{RCW=CW0;RCH=CH0;CW=cwv;CH=chv;V=Vv;cx=PC.cx;PCB=1;draw(now);ok=true}catch(e){PCOFF=1;window.__pcErr=String(e&&e.stack||e)}
  finally{PCB=0;CW=CW0;CH=CH0;V=V0;cx=cx0}
  if(ok){PC.D=Vv;PC.key=pcKey();PC.t=now}else PC.key=''}
@@ -3890,7 +3890,17 @@ function pcUse(now){if(!PC.D||PC.key!==pcKey())return false;var D=PC.D;if(D.l0>V
  cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(PC.cv,Math.round(px(D.l0)*DPR),Math.round(py(D.t0)*DPR));cx.setTransform(DPR,0,0,DPR,0,0);return true}
 function drawF(now){if(!PCB){RCW=CW;RCH=CH}
  var vk=view.cx+'|'+view.cy+'|'+view.z,chg=vk!==draw.vk,mv=chg||now-(draw.lm||0)<180,on=mob.matches&&!PCOFF&&view.z>=DZ0-6;
- if(on&&mv&&pcUse(now)){if(chg){draw.vk=vk;draw.lm=now}return}
+ if(draw.pz!==view.z){draw.pz=view.z;draw.zt=now}
+ var vx=0,vy=0,dtv=now-(draw.pt||now);if(dtv>0&&dtv<200&&draw.pl!=null){vx=(V.l0-draw.pl)/V.w*CW/dtv;vy=-(V.t0-draw.ptt)/V.h*CH/dtv;draw.vx=.6*(draw.vx||0)+.4*vx;draw.vy=.6*(draw.vy||0)+.4*vy}else{draw.vx=0;draw.vy=0}
+ draw.pl=V.l0;draw.ptt=V.t0;draw.pt=now;
+ var mx=PCM*CW*.85,my=PCM*CH*.85,ox=Math.max(-mx,Math.min(mx,draw.vx*400)),oy=Math.max(-my,Math.min(my,draw.vy*400));
+ var zst=now-(draw.zt||0)>220&&!build;
+ if(on&&mv){
+  var ok=pcUse(now);
+  if(ok&&zst&&!pending&&now-PC.t>260&&PC.D){var D=PC.D,rl=(V.l0-D.l0)/D.w*(CW*(1+2*PCM)),rr=(D.l0+D.w-V.l0-V.w)/D.w*(CW*(1+2*PCM)),rt=(D.t0-V.t0)/D.h*(CH*(1+2*PCM)),rb=((V.t0-V.h)-(D.t0-D.h))/D.h*(CH*(1+2*PCM)),ed=.14;
+   if((ox>0&&rr<CW*ed)||(ox<0&&rl<CW*ed)||(oy>0&&rb<CH*ed)||(oy<0&&rt<CH*ed)){pcBuild(now,ox,oy)}}
+  else if(!ok&&zst&&!pending&&now-PC.t>260){pcBuild(now,ox,oy);ok=pcUse(now)}
+  if(ok){if(chg){draw.vk=vk;draw.lm=now}return}}
  draw(now);
  if(on&&!mv&&!pending&&now-(draw.lm||0)>300&&now-PC.t>1200&&PC.key!==pcKey())pcBuild(now)}
 function draw(now){
