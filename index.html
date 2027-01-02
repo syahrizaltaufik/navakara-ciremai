@@ -292,7 +292,7 @@ window.PIK=(function(){var D=window.ICO,css='',P='data:image/webp;base64,';
 document.addEventListener("DOMContentLoaded",function(){try{PIK.skin()}catch(e){}setInterval(function(){try{PIK.skin()}catch(e){}},1500)});</script>
 
 
-<script>window.__t0=Date.now();window.JLN_BUILD="1798908002";</script>
+<script>window.__t0=Date.now();window.JLN_BUILD="1798909002";</script>
 <header>
  <div class="logo">Navakara <b>Nusantara</b> <span class="edbadge">EDISI CIREMAI</span></div>
  <div class="co" id="co"></div>
@@ -3569,7 +3569,7 @@ function riversOf(){if(DRV)return DRV;DRV=[];J.HYDRO.forEach(function(h){if(h.k!
   var ax=h.lon+ux,ay=h.lat+uy,nx=-(ey-ay),ny=ex-ax,L=Math.hypot(nx,ny)||1;nx/=L;ny/=L;
   for(var i=0;i<=n;i++){var t=i/n,m=Math.sin(t*9.4+sd)*.045*L*(.4+t*.6);pts.push([ax+(ex-ax)*t+nx*m,ay+(ey-ay)*t+ny*m])}DRV.push(pts)});return DRV}
 function buildDetail(){
- var P=Math.max(3,Math.round(CW/200));if(mob.matches)P=Math.max(P,Math.round(Math.sqrt(CW*CH/15000)));var w=Math.ceil(CW/P),h=Math.ceil(CH/P);
+ var bw_=RCW?RCW*1.5:CW,bh_=RCH?RCH*1.5:CH,P=Math.max(3,Math.round(bw_/200));if(mob.matches)P=Math.max(P,Math.round(Math.sqrt(bw_*bh_/15000)));var w=Math.ceil(CW/P),h=Math.ceil(CH/P);
  if(!DET.cv)DET.cv=document.createElement('canvas');var c=DET.cv;if(c.width!==w||c.height!==h){c.width=w;c.height=h}DET.P=P;
  var d=c.getContext('2d');d.setTransform(1/P,0,0,1/P,0,0);d.clearRect(0,0,CW+P,CH+P);
  var TXd=!!(TXU&&TX.ok&&TX.t.length===16&&TX.d.length===24&&window.TILE),cdT=J.LW/(Math.pow(2,Math.floor(Math.log(view.z*growG)/Math.LN2))*34),TL=Math.max(90,cdT*7/(V.w/CW)),TS_=TL*2,ox0=px(0),oy0=py(0);
@@ -3637,9 +3637,9 @@ function buildDetail(){
 function tintDet(){if(!CPAL||!CPAL.tint)return;var c=DET.cv,d=c.getContext('2d'),im=d.getImageData(0,0,c.width,c.height),a=im.data,t=CPAL.tint,n=a.length,i,r,g,b,L,u;for(i=0;i<n;i+=4){r=a[i];g=a[i+1];b=a[i+2];if(g>=b&&g>r+6){L=.3*r+.59*g+.11*b;u=Math.max(0,Math.min(1,(L-95)/105));a[i]=t[0][0]+(t[1][0]-t[0][0])*u;a[i+1]=t[0][1]+(t[1][1]-t[0][1])*u;a[i+2]=t[0][2]+(t[1][2]-t[0][2])*u}}d.putImageData(im,0,0)}
 function buildDetailM(m){var cw=CW,ch=CH,v=V,mw=v.w*m,mh=v.h*m;V={l0:v.l0-mw,t0:v.t0+mh,w:v.w+2*mw,h:v.h+2*mh};CW=cw*(1+2*m);CH=ch*(1+2*m);try{buildDetail();tintDet()}finally{DET.v=V;V.k=V.w/CW;CW=cw;CH=ch;V=v}}
 function drawDetail(){var z=view.z;if(z<=DZ0)return;var a=Math.min(1,(z-DZ0)/(DZ1-DZ0));
- var kb=[CW,CH,lastSig,AG().join(',')].join('|'),D=DET.v,ok=false;
+ var kb=[RCW||CW,RCH||CH,lastSig,AG().join(',')].join('|'),D=DET.v,ok=false;
  if(DET.cv&&D&&DET.key===kb){var sc0=D.k/(V.w/CW),ex=Math.abs(sc0-1);ok=px(D.l0)<=1&&py(D.t0)<=1&&px(D.l0+D.w)>=CW-1&&py(D.t0-D.h)>=CH-1&&(ex<.002||(DETLITE&&ex<.05))}
- if(!ok){buildDetailM(.25);DET.key=kb;D=DET.v}
+ if(!ok){buildDetailM(PCB?0:.25);DET.key=kb;D=DET.v}
  var sc=D.k/(V.w/CW);cx.save();cx.globalAlpha=a;cx.imageSmoothingEnabled=false;cx.drawImage(DET.cv,px(D.l0),py(D.t0),DET.cv.width*DET.P*sc,DET.cv.height*DET.P*sc);cx.restore()}
 var DETLITE=false;
 var TOUCH=window.matchMedia('(pointer:coarse)'),mob=window.matchMedia('(max-width:820px),(max-height:520px)');
@@ -3874,10 +3874,29 @@ function drawGrid(k){if(!layers.grid)return;var cwp=sx(GCELL);if(cwp<7)return;va
  var path=function(){cx.beginPath();G.vs.forEach(function(s){var x=Math.round(px(s[0]*GCELL))+.5;cx.moveTo(x,py(s[1]*GCELL));cx.lineTo(x,py(s[2]*GCELL))});G.hs.forEach(function(s){var y=Math.round(py(s[0]*GCELL))+.5;cx.moveTo(px(s[1]*GCELL),y);cx.lineTo(px(s[2]*GCELL),y)});cx.stroke()};
  var tz=Math.max(0,Math.min(1,(cwp-7)/35));cx.save();cx.setLineDash([]);cx.lineWidth=(1.2+2*tz)*k;cx.strokeStyle='rgba(255,255,255,'+(.22+.35*tz).toFixed(2)+')';path();
  cx.setLineDash(cwp<16?[]:[(3+4*tz)*k,(3+2*tz)*k]);cx.lineWidth=(.8+.9*tz)*k;cx.strokeStyle='rgba(20,30,50,'+(.3+.5*tz).toFixed(2)+')';path();cx.restore()}
+
+/* ---------- cache bingkai peta: geser tanpa gambar ulang (HP) ---------- */
+var PC={cv:null,cx:null,D:null,key:'',t:0},PCB=0,PCOFF=0,RCW=0,RCH=0,PCM=.35;
+function pcKey(){var S=J.getState();return [view.z,CW,CH,DPR,lastSig,Math.floor(J.yNow()),JSON.stringify(layers),build?1:0,S.plants.length,(S.sto||[]).length,(S.fts||[]).length].join('|')}
+function pcBuild(now){var CW0=CW,CH0=CH,V0=V,cx0=cx,ok=false;
+ if(!PC.cv){PC.cv=document.createElement('canvas');PC.cx=PC.cv.getContext('2d')}
+ var pw=Math.round(CW0*(1+2*PCM)*DPR),ph=Math.round(CH0*(1+2*PCM)*DPR);if(PC.cv.width!==pw||PC.cv.height!==ph){PC.cv.width=pw;PC.cv.height=ph}
+ PC.cx.setTransform(1,0,0,1,0,0);PC.cx.clearRect(0,0,pw,ph);
+ var cwv=pw/DPR,chv=ph/DPR,Vv={l0:V0.l0-V0.w*(cwv-CW0)/2/CW0,t0:V0.t0+V0.h*(chv-CH0)/2/CH0,w:V0.w*cwv/CW0,h:V0.h*chv/CH0};
+ try{RCW=CW0;RCH=CH0;CW=cwv;CH=chv;V=Vv;cx=PC.cx;PCB=1;draw(now);ok=true}catch(e){PCOFF=1;window.__pcErr=String(e&&e.stack||e)}
+ finally{PCB=0;CW=CW0;CH=CH0;V=V0;cx=cx0}
+ if(ok){PC.D=Vv;PC.key=pcKey();PC.t=now}else PC.key=''}
+function pcUse(now){if(!PC.D||PC.key!==pcKey())return false;var D=PC.D;if(D.l0>V.l0+1e-9||D.l0+D.w<V.l0+V.w-1e-9||D.t0<V.t0-1e-9||D.t0-D.h>V.t0-V.h+1e-9)return false;
+ cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(PC.cv,Math.round(px(D.l0)*DPR),Math.round(py(D.t0)*DPR));cx.setTransform(DPR,0,0,DPR,0,0);return true}
+function drawF(now){if(!PCB){RCW=CW;RCH=CH}
+ var vk=view.cx+'|'+view.cy+'|'+view.z,chg=vk!==draw.vk,mv=chg||now-(draw.lm||0)<180,on=mob.matches&&!PCOFF&&view.z>=DZ0-6;
+ if(on&&mv&&pcUse(now)){if(chg){draw.vk=vk;draw.lm=now}return}
+ draw(now);
+ if(on&&!mv&&!pending&&now-(draw.lm||0)>300&&now-PC.t>1200&&PC.key!==pcKey())pcBuild(now)}
 function draw(now){
  var S=J.getState();if(!S)return;
- cx.setTransform(DPR,0,0,DPR,0,0);var vk_=view.cx+'|'+view.cy+'|'+view.z;if(vk_!==draw.vk){draw.vk=vk_;draw.lm=now}var lite=now-(draw.lm||0)<180;drawTerr();DETLITE=lite;drawDetail();DETLITE=false;
- var k=CW/1000,zf=Math.min(1.2,1+.1*(view.z-1));
+ cx.setTransform(DPR,0,0,DPR,0,0);var vk_=view.cx+'|'+view.cy+'|'+view.z;if(!PCB&&vk_!==draw.vk){draw.vk=vk_;draw.lm=now}var lite=!PCB&&now-(draw.lm||0)<180;drawTerr();DETLITE=lite;drawDetail();DETLITE=false;
+ var k=(PCB?RCW:CW)/1000,zf=Math.min(1.2,1+.1*(view.z-1));
  if(!lite){drawWaves(k);drawClouds(k)}
  cx.setLineDash([4*k,3*k]);cx.strokeStyle='rgba(120,100,140,.7)';cx.lineWidth=1.1*k;J.BORDERS.forEach(function(b){cx.beginPath();b.forEach(function(q,i){i?cx.lineTo(px(q[0]),py(q[1])):cx.moveTo(px(q[0]),py(q[1]))});cx.stroke()});cx.setLineDash([]);
  var sea='rgba(70,110,150,.8)',land='rgba(95,90,80,.75)';
@@ -3931,7 +3950,7 @@ function loop(now){if(!loop.last)loop.last=now;var dt=Math.min(250,now-loop.last
  else if(!paused&&J.getState()&&!J.getState().over&&rtOn()){var Sr_=J.getState();if(!Sr_.rtT)Sr_.rtT=Date.now();var due_=Math.floor((Date.now()-Sr_.rtT)/RTMS),nr_=0;window.RTCATCH=due_>3;while(due_>0&&nr_<40&&!paused){Sr_.rtT+=RTMS;due_--;nr_++;J.dayStep();afterDay()}}
  else if(!paused&&J.getState()&&!J.getState().over){loop.acc=(loop.acc||0)+dt*spd;var n=0;while(loop.acc>=1000&&n<40&&!paused){loop.acc-=1000;J.dayStep();n++;afterDay()}}
  var gs_=J.getState();if(gs_&&!gs_.over&&(!paused||gs_.mp))animT+=dt/1000*(spd>=8?2.2:spd>=4?1.8:spd>=2?1.4:1);
- if(n_ready){var iv_=document.hidden?1000:(now-(draw.lm||0)<500||hov||build||pending?33:(paused?110:55));if(!loop.fr||now-loop.fr>iv_){loop.fr=now;try{var mw_=$('mapwrap');if(mw_&&mw_.clientWidth>0&&(Math.abs(mw_.clientWidth-CW)>1||cv.width!==Math.round(CW*DPR)||!isFinite(view.cx)||!isFinite(view.cy)||!(view.z>0))){if(!isFinite(view.cx)||!isFinite(view.cy)||!(view.z>0))defView();fit()}draw(now);loop.bad=0}catch(e){window.__drawErr=String(e&&e.stack||e);loop.bad=(loop.bad||0)+1;if(loop.bad===3){try{buildTerrain();fit()}catch(e2){}}}}}
+ if(n_ready){var iv_=document.hidden?1000:(now-(draw.lm||0)<500||hov||build||pending?33:(paused?110:55));if(!loop.fr||now-loop.fr>iv_){loop.fr=now;try{var mw_=$('mapwrap');if(mw_&&mw_.clientWidth>0&&(Math.abs(mw_.clientWidth-CW)>1||cv.width!==Math.round(CW*DPR)||!isFinite(view.cx)||!isFinite(view.cy)||!(view.z>0))){if(!isFinite(view.cx)||!isFinite(view.cy)||!(view.z>0))defView();fit()}drawF(now);loop.bad=0}catch(e){window.__drawErr=String(e&&e.stack||e);loop.bad=(loop.bad||0)+1;if(loop.bad===3){try{buildTerrain();fit()}catch(e2){}}}}}
  requestAnimationFrame(loop)}
 var n_ready=false;
 
